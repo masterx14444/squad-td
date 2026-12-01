@@ -310,7 +310,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.080</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.081</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -381,7 +381,7 @@ const FACTIONS={
    healer:{name:'Windsänger',names:['Windsänger','Sturmsänger','Himmelssänger'],tag:'Heilender Wind: heilt alle in der Nähe',cost:50,hp:78,dmg:0,heal:12.5,rate:1.6,range:80,kind:'areaheal'},
    mage:{name:'Blitzrufer',names:['Blitzrufer','Donnerrufer','Sturmherr'],tag:'Blitzschlag: Flächenschaden mit langer Ladezeit',cost:58,hp:55,dmg:29,rate:1.8,range:85,aoe:20},
    spec:{name:'Windreiter',names:['Windreiter','Sturmreiter','Wolkenreiter'],tag:'Reitet voran: sehr schnelle Hiebe',cost:40,hp:110,dmg:15.5,rate:0.72,range:26}}},
- bone:{name:'Knochenhorde',style:'Billige Untote in Massen: was fällt, steht wieder auf.',passive:'Wiederkehr: Jede gefallene Einheit steht einmal pro Welle mit 40 Prozent Leben wieder auf.',
+ bone:{name:'Knochenhorde',style:'Billige Untote in Massen: was fällt, steht wieder auf.',passive:'Wiederkehr: Jede gefallene Einheit steht einmal pro Welle mit 35 Prozent Leben wieder auf.',
   units:{
    tank:{name:'Knochenwall',names:['Knochenwall','Schädelwall','Beinhaus-Koloss'],tag:'Haufen aus Schädeln und Rippen: zieht Gegner auf sich',cost:26,hp:235,dmg:7,rate:1.2,range:24,dr:0.05,taunt:1},
    fighter:{name:'Skelettkrieger',names:['Skelettkrieger','Knochenritter','Todesritter'],tag:'Rostige Klinge, endlose Geduld',cost:28,hp:85,dmg:13.5,rate:0.85,range:26},
@@ -432,13 +432,13 @@ const CMERC={
 };
 Object.keys(CMERC).forEach(k=>{const d=CMERC[k];d.names=[d.name,d.name,d.name];d.cost=d.base;d.fz=1;d.mc=1;});
 const mcCost=(g,id)=>CMERC[id].base+5*g.wave;
-function sBonus(g,lane,o){const k='_sb'+(lane.pl?o:0),st=Math.floor((g.fightT||0)*2)+':'+g.wave+':'+lane.units.length;if(lane[k+'s']===st)return lane[k];const P=lane.pl?lane.pl[o]:lane;let v=P.gold;for(const u of lane.units)if(u.fac==='sold'&&(!lane.pl||(u.own||0)===o))v+=0.42*(u.paid||0);lane[k+'s']=st;return lane[k]=Math.min(0.6,Math.floor(v/6)*0.01);}
+function sBonus(g,lane,o){const k='_sb'+(lane.pl?o:0),st=Math.floor((g.fightT||0)*2)+':'+g.wave+':'+lane.units.length;if(lane[k+'s']===st)return lane[k];const P=lane.pl?lane.pl[o]:lane;let v=P.gold;for(const u of lane.units)if(u.fac==='sold'&&(!lane.pl||(u.own||0)===o))v+=0.46*(u.paid||0);lane[k+'s']=st;return lane[k]=Math.min(0.6,Math.floor(v/6)*0.01);}
 function udef(u){const F=FACTIONS[u.fac];return F.units[u.type]||(F.fuse&&F.fuse[u.type])||CMERC[u.type];}
 CFG.KING_DMG=30;CFG.KING_RATE=1;CFG.KING_RANGE=100;CFG.KING_MAX=5;
 CFG.ENDLESS=false;CFG.MINE_MAX=5;CFG.W_MAX=5;CFG.TRIP=13;CFG.CARRY_G=4;CFG.CARRY_W=2;CFG.W_SPD_STEP=0.22;CFG.W_SPD_MAX=3;CFG.BUILD_TIME=45;CFG.ENRAGE=[[40,1.4],[35,1.25],[30,1.1]];
 CFG.MAX_LVL=5;CFG.LVL_BONUS=0.5;
 function uname(u){return udef(u).names[u.lvl>=5?2:u.lvl>=3?1:0];}
-let M4F=false;const FM4={"bestien": {"hp": 0.87, "dmg": 0.85}, "schatten": {"hp": 1.04, "dmg": 1.05}, "natur": {"hp": 1.1, "dmg": 1.12}, "elementar": {"hp": 1.04, "dmg": 1.06}, "fusion": {"hp": 1.12, "dmg": 1.14}, "metal": {"hp": 0.96, "dmg": 0.95}, "sold": {"hp": 1.04, "dmg": 1.04}, "sturm": {"hp": 1.05, "dmg": 1.05}, "bone": {"hp": 1.05, "dmg": 1.04}};
+let M4F=false;const FM4={"bestien": {"hp": 0.87, "dmg": 0.85}, "schatten": {"hp": 1.04, "dmg": 1.05}, "natur": {"hp": 1.1, "dmg": 1.12}, "elementar": {"hp": 1.04, "dmg": 1.06}, "fusion": {"hp": 1.08, "dmg": 1.10}, "mechanisch": {"hp": 1.03, "dmg": 1.03}, "metal": {"hp": 0.96, "dmg": 0.95}, "sold": {"hp": 1.04, "dmg": 1.04}, "sturm": {"hp": 1.05, "dmg": 1.05}, "bone": {"hp": 1.05, "dmg": 1.04}};
 function ustats0(u){const d=udef(u),f=M4F&&FM4[u.fac]||null,m=1+CFG.LVL_BONUS*(u.lvl-1),evo=(u.lvl>=3?1:0)+(u.lvl>=5?1:0);
  return{maxhp:Math.round(d.hp*m*(f?f.hp:1)),dmg:d.dmg*m*(f?f.dmg:1),heal:d.heal?d.heal*m*(f?f.dmg:1):0,rate:d.rate*Math.pow(0.88,evo),range:d.range+(d.range>30?evo*6:0)+(u.fac==='mechanisch'&&d.range>30?15:0)};}
 const BR={
@@ -976,7 +976,7 @@ function step(g,dt){
    if(e.fx>0)e.fx-=dt;
   }
   {const E=lane.enemies.filter(e=>e.hp>0);sep(E,erad,dt);E.forEach(e=>{if(!e.air&&e.y>CFG.GRID_Y+CFG.GRID_H*CFG.CELL&&e.y<CFG.ZONE_Y)e.x=Math.max(CFG.CORR_X0,Math.min(CFG.CORR_X1,e.x));else e.x=Math.max(4,Math.min(CFG.LANE_W-4,e.x));});}
-  lane.units.forEach(u=>{if(u.hp<=0&&!u.dead&&u.fac==='bone'&&!u.rv){u.rv=1;u.hp=ustats(u).maxhp*0.4;u.stun=Math.max(u.stun||0,0.7);return;}if(u.hp<=0&&!u.dead){u.dead=true;{const b2=ubr(u);if(b2&&b2.sg==='lastgasp'){const mh=ustats(u).maxhp;for(const e of lane.enemies)if(e.hp>0&&Math.hypot(e.x-u.x,e.y-u.y)<=42)dealDmg(e,Math.max(20,mh*0.5),false);}}if(u.fac==='bestien')lane.units.forEach(o=>{if(!o.dead&&o!==u)o.rage=Math.max(o.rage||0,4);});}});
+  lane.units.forEach(u=>{if(u.hp<=0&&!u.dead&&u.fac==='bone'&&!u.rv){u.rv=1;u.hp=ustats(u).maxhp*0.35;u.stun=Math.max(u.stun||0,0.7);return;}if(u.hp<=0&&!u.dead){u.dead=true;{const b2=ubr(u);if(b2&&b2.sg==='lastgasp'){const mh=ustats(u).maxhp;for(const e of lane.enemies)if(e.hp>0&&Math.hypot(e.x-u.x,e.y-u.y)<=42)dealDmg(e,Math.max(20,mh*0.5),false);}}if(u.fac==='bestien')lane.units.forEach(o=>{if(!o.dead&&o!==u)o.rage=Math.max(o.rage||0,4);});}});
   const keep=[];
   for(const e of lane.enemies){
    if(g.insane&&lane!==g.lanes[0]&&!e.merc&&e.hp>0&&e.y>=CFG.ZONE_Y-6&&!e.lk){e.hp=0;e.lk=1;}
@@ -1661,8 +1661,8 @@ const LEX_MERCS=[
 
 const FAC_TXT={
  sturm:'Aufwind: Jede Einheit des Himmelsvolks weicht dem ersten Treffer jeder Welle aus. Dazu sind alle Einheiten flink: die Windreiter schlagen besonders schnell zu, der Windsänger heilt alle in der Nähe und der Blitzrufer trifft Gruppen.',
- bone:'Wiederkehr: Jede gefallene Einheit der Knochenhorde steht einmal pro Welle mit 40 % Leben wieder auf. Dafür sind alle Einheiten billiger und zerbrechlicher. Flächenschaden und kurze Kämpfe sind die Schwäche, der Ghul vergiftet und der Knochenwall zieht Gegner auf sich.',
- sold:'Geldgier: Je mehr Gold du auf der Hand hast, desto mehr Schaden machen alle deine Einheiten: +1 % pro 6 Gold Vermögen, höchstens +60 %. Vermögen ist dein Gold plus 42 % vom Wert deiner Einheiten: Wer spart, bekommt mehr Bonus als wer alles ausgibt. Der aktuelle Bonus steht neben deinem Gold. Der Kopfgeldjäger jagt Verwundete, der Pulvermeister sprengt Gruppen.',
+ bone:'Wiederkehr: Jede gefallene Einheit der Knochenhorde steht einmal pro Welle mit 35 % Leben wieder auf. Dafür sind alle Einheiten billiger und zerbrechlicher. Flächenschaden und kurze Kämpfe sind die Schwäche, der Ghul vergiftet und der Knochenwall zieht Gegner auf sich.',
+ sold:'Geldgier: Je mehr Gold du auf der Hand hast, desto mehr Schaden machen alle deine Einheiten: +1 % pro 6 Gold Vermögen, höchstens +60 %. Vermögen ist dein Gold plus 46 % vom Wert deiner Einheiten: Wer spart, bekommt mehr Bonus als wer alles ausgibt. Der aktuelle Bonus steht neben deinem Gold. Der Kopfgeldjäger jagt Verwundete, der Pulvermeister sprengt Gruppen.',
  metal:'Crescendo: Die Band wird im Kampf immer schneller. Jede Sekunde sinkt die Zeit zwischen den Angriffen aller Bandmitglieder um 1,5 %, bis höchstens 30 %. Der Schlagzeuger gibt zusätzlich allen in der Nähe 20 % Angriffstempo. Der Headbanger trifft mit seinem Haarsturm auch Gegner neben dem Ziel, der Gitarrist mit seiner Soundwelle ebenso.',
  fusion:'Verschmelzung: Tippe in der Bauphase auf eine Grundeinheit, dann auf Verbinden und auf eine Nachbareinheit (oben, unten, links oder rechts). Beide werden zu einer neuen Einheit, die nur ein Feld braucht. Kosten: 12 Gold, die Einheiten sind weg. Gleiche Einheiten werden größer und stärker, verschiedene ergeben etwas Neues. Die Stufe der neuen Einheit ist der Durchschnitt der beiden. Verschmolzene Einheiten kannst du weiter verbessern, aber nicht noch einmal verschmelzen.',
  natur:'Regeneration: Im Kampf heilt sich jede Einheit pro Sekunde um 0,9 % ihres Lebens. Tötet sie einen Gegner, heilt sie sich zusätzlich um 10 % ihres Maximallebens. Der Moosheiler heilt alle Verbündeten in der Nähe gleichzeitig, Dornenschützen bremsen Gegner, Rankenwürger werden pro Treffer aufs selbe Ziel stärker.',
@@ -2033,7 +2033,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-60)));}catch(_){}
 }
 
-const VERSION='2.080',VNAME='Sturm und Knochen';
+const VERSION='2.081',VNAME='Große Balance';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2193,6 +2193,7 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.081 · Große Balance',['Balance-Test mit je ca. 216 Partien pro Volk in 1 gegen 1 und ca. 120 in 2 gegen 2: alle 10 Völker zwischen 44 und 56 Prozent','Feintuning: Knochenhorde etwas schwächer, Söldnerbund etwas stärker, in 2 gegen 2 Verschmelzer etwas schwächer und Mechaniker etwas stärker']],
  ['2.080 · Sturm und Knochen',['Zwei neue Völker: Sturmreiter (weichen dem ersten Treffer jeder Welle aus) und Knochenhorde (gefallene Einheiten stehen einmal pro Welle wieder auf)','Je 6 Einheiten mit eigenen Bildern, Zweigen ab Stufe 3 und Musik','Frei spielbar, Einbau ins Level-System nach den Tests']],
  ['2.079 · Söldnerbund und Goldanzeige',['Neues Volk Söldnerbund (Idee von dir): je mehr Gold du hast, desto mehr Schaden (+1% pro 6 Gold Vermögen, höchstens +60%)','Gold und Holz stehen jetzt immer sichtbar oben im Spielfeld, größer und nie mehr von Menü oder Fenstern verdeckt']],
  ['2.078 · Metalband komplett',['Metalband bekommt Sänger (Flächenschrei) und Bassist (senkt Rüstung): jetzt 6 Figuren wie die anderen Völker','Neuer Metal-Sound: schneller, härter (Doppelfußmaschine, Powerchords) und das Tempo steigt im Kampf mit dem Crescendo der Band']],
