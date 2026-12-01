@@ -310,7 +310,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.082</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.083</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -381,6 +381,54 @@ const FACTIONS={
    healer:{name:'Lazarett',names:['Lazarett','Hospital','Klosterspital'],tag:'Gebäude, greift nicht an: spawnt alle 9 s einen Sanitäter, der Bauern heilt',cost:58,hp:280,dmg:0,rate:9,range:0,bld:1},
    mage:{name:'Hexenhütte',names:['Hexenhütte','Zaubertürmchen','Magierakademie'],tag:'Gebäude, greift nicht an: spawnt alle 10 s eine Hexe mit Flächenzauber',cost:66,hp:240,dmg:0,rate:10,range:0,bld:1},
    spec:{name:'Werkstatt',names:['Werkstatt','Brandstifterei','Alchemistenlabor'],tag:'Gebäude, greift nicht an: spawnt alle 8 s einen Brandstifter, der vergiftet',cost:48,hp:300,dmg:0,rate:8,range:0,bld:1}}},
+ myko:{name:'Mykologen',style:'Pilzvolk: was fällt, düngt den Rest. Sporen heilen Freunde und lähmen Feinde.',passive:'Sporenwolke: Fällt eine Einheit der Mykologen, heilt eine Wolke alle Freunde in der Nähe um 15 Prozent ihres Lebens und bremst Gegner dort für 2 Sekunden.',
+  units:{
+   tank:{name:'Moosriese',names:['Moosriese', 'Waldkoloss', 'Urwald-Titan'],tag:'Bemooster Riese: zieht Gegner auf sich',cost:30,hp:250,dmg:6,rate:1.2,range:24,dr:0.05,taunt:1},
+   fighter:{name:'Pilzkrieger',names:['Pilzkrieger', 'Hutritter', 'Giftkappen-Held'],tag:'Pilzhut als Helm, Stiel als Keule',cost:32,hp:95,dmg:14,rate:0.9,range:26},
+   archer:{name:'Sporenwerfer',names:['Sporenwerfer', 'Sporenschleuder', 'Sporenmeister'],tag:'Schleudert giftige Sporen',cost:42,hp:60,dmg:15,rate:1.05,range:95,poison:1},
+   healer:{name:'Myzelheiler',names:['Myzelheiler', 'Wurzelflüsterer', 'Netzwerk-Weiser'],tag:'Das Pilzgeflecht flickt Freunde zusammen',cost:48,hp:70,dmg:0,heal:13,rate:1.7,range:75},
+   mage:{name:'Fliegenpilz-Magier',names:['Fliegenpilz-Magier', 'Rauschmeister', 'Pilzerzmagier'],tag:'Giftige Sporenexplosion: Flächenschaden',cost:56,hp:46,dmg:25,rate:1.9,range:85,aoe:22},
+   spec:{name:'Nebelpilz',names:['Nebelpilz', 'Dunstpilz', 'Nebelkönig'],tag:'Dichter Nebel: bremst Gegner, sie nehmen mehr Schaden',cost:48,hp:90,dmg:6,rate:1.5,range:80,kind:'slow'}}},
+ swarm:{name:'Schwarm',style:'Insektenvolk: viele winzige Krabbler, die zusammen unaufhaltsam sind.',passive:'Schwarmgeist: Jede lebende Einheit des Schwarms gibt allen Schwarm-Einheiten +2 Prozent Schaden, höchstens +40 Prozent. Dafür sind alle Einheiten sehr billig und zerbrechlich.',
+  units:{
+   tank:{name:'Panzerkäfer',names:['Panzerkäfer', 'Hirschkäfer', 'Goliathkäfer'],tag:'Harter Panzer: zieht Gegner auf sich',cost:20,hp:170,dmg:5,rate:1.2,range:24,dr:0.1,taunt:1},
+   fighter:{name:'Ameise',names:['Ameise', 'Soldatenameise', 'Ameisenkönigin-Garde'],tag:'Klein, flink und zu vielen',cost:18,hp:55,dmg:9,rate:0.75,range:24},
+   archer:{name:'Spuckwespe',names:['Spuckwespe', 'Giftwespe', 'Hornissenschütze'],tag:'Spuckt Gift aus der Luft',cost:26,hp:34,dmg:10,rate:0.9,range:90},
+   healer:{name:'Honigbiene',names:['Honigbiene', 'Heilbiene', 'Bienenkönigin'],tag:'Verteilt Honig, der Wunden schließt',cost:32,hp:40,dmg:0,heal:9,rate:1.4,range:70},
+   mage:{name:'Feuerwanze',names:['Feuerwanze', 'Brandwanze', 'Glutwanze'],tag:'Platzt in einer Flammenwolke: Flächenschaden',cost:36,hp:30,dmg:15,rate:1.6,range:80,aoe:20},
+   spec:{name:'Skorpion',names:['Skorpion', 'Giftskorpion', 'Wüstenskorpion'],tag:'Giftstachel: vergiftet das Ziel',cost:24,hp:70,dmg:8,rate:0.85,range:24,poison:1}}},
+ scrap:{name:'Schrott-Nomaden',style:'Wüstenvolk aus Altmetall: je mehr zerbricht, desto schärfer die Reste.',passive:'Ausschlachten: Jedes Mal, wenn eine Einheit der Schrott-Nomaden im Kampf fällt, schlagen alle anderen für den Rest der Welle 6 Prozent stärker zu, bis zu 5-mal (+30 Prozent).',
+  units:{
+   tank:{name:'Schrottwand',names:['Schrottwand', 'Blechbollwerk', 'Stahlfestung'],tag:'Wand aus Autotüren: zieht Gegner auf sich',cost:30,hp:296,dmg:8.1,rate:1.2,range:24,dr:0.08,taunt:1},
+   fighter:{name:'Rostklinge',names:['Rostklinge', 'Sägeblatt-Krieger', 'Schrottklinge'],tag:'Rostige Klinge, hässliche Wunden',cost:34,hp:114,dmg:17.4,rate:0.9,range:26,crit:0.1},
+   archer:{name:'Nagelwerfer',names:['Nagelwerfer', 'Bolzenkanone', 'Nagelsturm'],tag:'Schießt Nägel und Schrauben',cost:44,hp:71,dmg:19.7,rate:1.05,range:100},
+   healer:{name:'Schrauber',names:['Schrauber', 'Reparaturmeister', 'Chefmechaniker'],tag:'Flickt Freunde mit Panzertape zusammen',cost:48,hp:85,dmg:0.0,heal:15.1,rate:1.7,range:75},
+   mage:{name:'Gasflaschenwerfer',names:['Gasflaschenwerfer', 'Flaschenbomber', 'Sprengschrotter'],tag:'Wirft Gasflaschen: Flächenschaden',cost:56,hp:55,dmg:30.2,rate:1.9,range:85,aoe:24},
+   spec:{name:'Schweißer',names:['Schweißer', 'Brennschneider', 'Funkenmeister'],tag:'Schweißbrenner: zerlegt die Rüstung des Ziels',cost:40,hp:131,dmg:16.2,rate:0.95,range:26,shred:1}}},
+ pirat:{name:'Freibeuter',style:'Piraten der Sieben Meere: jede vierte Salve ist eine Breitseite.',passive:'Breitseite: Jeder vierte Angriff einer Einheit der Freibeuter trifft auch Gegner neben dem Ziel mit 80 Prozent Schaden.',
+  units:{
+   tank:{name:'Fassträger',names:['Fassträger', 'Rumfass-Wächter', 'Schiffsbug'],tag:'Rollt mit Rumfässern: zieht Gegner auf sich',cost:30,hp:250,dmg:7,rate:1.2,range:24,dr:0.06,taunt:1},
+   fighter:{name:'Säbelrassler',names:['Säbelrassler', 'Enterkapitän', 'Piratenkönig'],tag:'Schneller Säbel, 10% Chance auf doppelten Schaden',cost:34,hp:100,dmg:15,rate:0.9,range:26,crit:0.1},
+   archer:{name:'Musketier',names:['Musketier', 'Büchsenmeister', 'Salvenschütze'],tag:'Schießt aus der Ferne mit der Muskete',cost:46,hp:62,dmg:18,rate:1.1,range:100},
+   healer:{name:'Schiffsarzt',names:['Schiffsarzt', 'Schiffschirurg', 'Doktor Rum'],tag:'Heilt mit Rum und Nadel',cost:48,hp:75,dmg:0,heal:13,rate:1.7,range:75},
+   mage:{name:'Kanonier',names:['Kanonier', 'Stückmeister', 'Donnerkapitän'],tag:'Kanonenkugel: Flächenschaden',cost:58,hp:48,dmg:28,rate:1.9,range:85,aoe:22},
+   spec:{name:'Enterhaken',names:['Enterhaken', 'Hakenpirat', 'Seewolf'],tag:'Zieht Gegner heran und bremst sie',cost:40,hp:105,dmg:13,rate:0.95,range:26,slowhit:1}}},
+ frost:{name:'Frostclan',style:'Eisvolk aus dem hohen Norden: langsam, kalt und gnadenlos.',passive:'Kältestapel: Jeder Treffer einer Einheit des Frostclans bremst das Ziel. Nach 6 Treffern gefriert es für etwa 1 Sekunde fest (Bosse sind immun).',
+  units:{
+   tank:{name:'Eisblock',names:['Eisblock', 'Gletscherwächter', 'Eisgigant'],tag:'Fester Eisblock: zieht Gegner auf sich',cost:30,hp:334,dmg:9.1,rate:1.2,range:24,dr:0.08,taunt:1},
+   fighter:{name:'Frostkrieger',names:['Frostkrieger', 'Eisklinge', 'Winterfürst'],tag:'Eisige Axt, kalter Blick',cost:34,hp:126,dmg:17.6,rate:0.9,range:26},
+   archer:{name:'Eisbogenschütze',names:['Eisbogenschütze', 'Frostjäger', 'Polarschütze'],tag:'Gefrorene Pfeile aus der Ferne',cost:46,hp:81,dmg:20.8,rate:1.1,range:100},
+   healer:{name:'Schneeschamane',names:['Schneeschamane', 'Eisbeschwörer', 'Winterweiser'],tag:'Wärmendes Feuer heilt Freunde',cost:50,hp:101,dmg:0.0,heal:16.9,rate:1.7,range:75},
+   mage:{name:'Blizzardmagierin',names:['Blizzardmagierin', 'Schneesturm-Hexe', 'Eiskönigin'],tag:'Schneesturm: Flächenschaden',cost:58,hp:60,dmg:31.2,rate:1.9,range:85,aoe:22},
+   spec:{name:'Eiswolf',names:['Eiswolf', 'Frostwolf', 'Fenriswolf'],tag:'Beißt Rüstung auf: Treffer zerlegen die Panzerung',cost:40,hp:145,dmg:15.6,rate:0.9,range:26,shred:1}}},
+ bers:{name:'Berserker-Clan',style:'Nordmänner im Blutrausch: je angeschlagener, desto wütender.',passive:'Blutrausch: Je weniger Leben eine Einheit des Clans hat, desto härter schlägt sie zu: bis zu +80 Prozent Schaden kurz vor dem Tod. Perfekt für Comebacks, aber gefährlich.',
+  units:{
+   tank:{name:'Schildbrecher',names:['Schildbrecher', 'Axtwall', 'Walhalla-Wächter'],tag:'Bricht Schilde: zieht Gegner auf sich',cost:30,hp:271,dmg:10.8,rate:1.2,range:24,taunt:1},
+   fighter:{name:'Berserker',names:['Berserker', 'Blutkrieger', 'Ragnarök-Held'],tag:'Wütend, wild und kaum zu stoppen',cost:34,hp:118,dmg:19.2,rate:0.85,range:26},
+   archer:{name:'Axtwerfer',names:['Axtwerfer', 'Speerwerfer', 'Donnerwerfer'],tag:'Wirft Äxte aus der Distanz',cost:44,hp:73,dmg:21.6,rate:1.05,range:82},
+   healer:{name:'Kriegspriester',names:['Kriegspriester', 'Runenpriester', 'Odins Stimme'],tag:'Heilt im Kampfgesang',cost:48,hp:88,dmg:0.0,heal:14.4,rate:1.7,range:75},
+   mage:{name:'Runenschamane',names:['Runenschamane', 'Donnerschamane', 'Rune-Weiser'],tag:'Runenblitz: Flächenschaden',cost:56,hp:54,dmg:31.2,rate:1.9,range:85,aoe:22},
+   spec:{name:'Wolfskrieger',names:['Wolfskrieger', 'Wolfsjäger', 'Fenrirs Erbe'],tag:'Jagt Verwundete: +40% Schaden unter 35% Leben',cost:38,hp:142,dmg:16.8,rate:0.9,range:26,exec:0.4}}},
  sturm:{name:'Sturmreiter',style:'Windgeister und Himmelskrieger: schwer zu treffen, schnell und beweglich.',passive:'Aufwind: Jede Einheit weicht dem ersten Treffer jeder Welle aus.',
   units:{
    tank:{name:'Wolkenwächter',names:['Wolkenwächter','Sturmriese','Himmelsbollwerk'],tag:'Breite Schwingen: zieht Gegner auf sich',cost:30,hp:280,dmg:10,rate:1.2,range:24,dr:0.05,taunt:1},
@@ -455,7 +503,7 @@ CFG.KING_DMG=30;CFG.KING_RATE=1;CFG.KING_RANGE=100;CFG.KING_MAX=5;
 CFG.ENDLESS=false;CFG.MINE_MAX=5;CFG.W_MAX=5;CFG.TRIP=13;CFG.CARRY_G=4;CFG.CARRY_W=2;CFG.W_SPD_STEP=0.22;CFG.W_SPD_MAX=3;CFG.BUILD_TIME=45;CFG.ENRAGE=[[40,1.4],[35,1.25],[30,1.1]];
 CFG.MAX_LVL=5;CFG.LVL_BONUS=0.5;
 function uname(u){return udef(u).names[u.lvl>=5?2:u.lvl>=3?1:0];}
-let M4F=false;const FM4={"bestien": {"hp": 0.87, "dmg": 0.85}, "schatten": {"hp": 1.04, "dmg": 1.05}, "natur": {"hp": 1.1, "dmg": 1.12}, "elementar": {"hp": 1.04, "dmg": 1.06}, "fusion": {"hp": 1.08, "dmg": 1.10}, "mechanisch": {"hp": 1.03, "dmg": 1.03}, "metal": {"hp": 0.96, "dmg": 0.95}, "sold": {"hp": 1.04, "dmg": 1.04}, "sturm": {"hp": 1.05, "dmg": 1.05}, "bau": {"hp": 1, "dmg": 1}, "bone": {"hp": 1.05, "dmg": 1.04}};
+let M4F=false;const FM4={"bestien": {"hp": 0.87, "dmg": 0.85}, "schatten": {"hp": 1.04, "dmg": 1.05}, "natur": {"hp": 1.1, "dmg": 1.12}, "elementar": {"hp": 1.04, "dmg": 1.06}, "fusion": {"hp": 1.08, "dmg": 1.10}, "mechanisch": {"hp": 1.03, "dmg": 1.03}, "metal": {"hp": 0.96, "dmg": 0.95}, "sold": {"hp": 1.04, "dmg": 1.04}, "sturm": {"hp": 1.05, "dmg": 1.05}, "bau": {"hp": 1, "dmg": 1}, "myko": {"hp": 1.06, "dmg": 1.06}, "swarm": {"hp": 1, "dmg": 1}, "scrap": {"hp": 1, "dmg": 1}, "pirat": {"hp": 1, "dmg": 1}, "frost": {"hp": 1, "dmg": 1}, "bers": {"hp": 1, "dmg": 1}, "bone": {"hp": 1.05, "dmg": 1.04}};
 function ustats0(u){const d=udef(u),f=M4F&&FM4[u.fac]||null,m=1+CFG.LVL_BONUS*(u.lvl-1),evo=(u.lvl>=3?1:0)+(u.lvl>=5?1:0);
  return{maxhp:Math.round(d.hp*m*(f?f.hp:1)),dmg:d.dmg*m*(f?f.dmg:1),heal:d.heal?d.heal*m*(f?f.dmg:1):0,rate:d.rate*Math.pow(0.88,evo),range:d.range+(d.range>30?evo*6:0)+(u.fac==='mechanisch'&&d.range>30?15:0)};}
 const BR={
@@ -491,6 +539,12 @@ const SG={
  regen:'Zähigkeit: regeneriert 1,5% Leben pro Sekunde'
 };
 BRF.bau={tank:{a:{n:'Festungsmauer',hp:.4,th:0},b:{n:'Schnellbau',rate:.2}},fighter:{a:{n:'Bollwerk',hp:.4},b:{n:'Drillplatz',rate:.2}},archer:{a:{n:'Steinturm',hp:.4},b:{n:'Schnellfeuer-Stand',rate:.2}},healer:{a:{n:'Klostermauer',hp:.4},b:{n:'Armenküche',rate:.2}},mage:{a:{n:'Zauberwall',hp:.4},b:{n:'Hexenkessel',rate:.2}},spec:{a:{n:'Eisentor',hp:.4},b:{n:'Fließband',rate:.2}}};
+BRF.myko={tank:{a:{n:'Zähe Rinde',hp:.3,th:.3},b:{n:'Dornenmoos',dmg:.4,aoe:30}},fighter:{a:{n:'Giftkappe',dmg:.3,cr:.15},b:{n:'Sensenstiel',dmg:.25,ex:.8}},archer:{a:{n:'Giftpfeil',dmg:.4,range:18},b:{n:'Sporensturm',dmg:.2,aoe:28}},healer:{a:{n:'Heilgeflecht',heal:.4,hp:.3},b:{n:'Pilzwind',rate:.25,range:25}},mage:{a:{n:'Rauschblitz',dmg:.4,range:15},b:{n:'Sporenregen',dmg:.1,aoe:34}},spec:{a:{n:'Dichter Dunst',dmg:.3,ex:.4},b:{n:'Giftnebel',dmg:.15,aoe:30,hp:.2}}};
+BRF.swarm={tank:{a:{n:'Panzerplatte',hp:.3,th:.3},b:{n:'Hornstoß',dmg:.4,aoe:30}},fighter:{a:{n:'Massenangriff',dmg:.3,cr:.15},b:{n:'Beißzange',dmg:.25,ex:.8}},archer:{a:{n:'Schwarmpfeil',dmg:.4,range:18},b:{n:'Stachelregen',dmg:.2,aoe:28}},healer:{a:{n:'Gelee Royale',heal:.4,hp:.3},b:{n:'Summen',rate:.25,range:25}},mage:{a:{n:'Glutstoß',dmg:.4,range:15},b:{n:'Flammenwolke',dmg:.1,aoe:34}},spec:{a:{n:'Todesstich',dmg:.3,ex:.4},b:{n:'Giftwolke',dmg:.15,aoe:30,hp:.2}}};
+BRF.scrap={tank:{a:{n:'Panzerblech',hp:.3,th:.3},b:{n:'Stachelschrott',dmg:.4,aoe:30}},fighter:{a:{n:'Kettenhieb',dmg:.3,cr:.15},b:{n:'Sägewirbel',dmg:.25,ex:.8}},archer:{a:{n:'Scharfe Nägel',dmg:.4,range:18},b:{n:'Nagelhagel',dmg:.2,aoe:28}},healer:{a:{n:'Klebeband',heal:.4,hp:.3},b:{n:'Dieselduft',rate:.25,range:25}},mage:{a:{n:'Zündschnur',dmg:.4,range:15},b:{n:'Gasexplosion',dmg:.1,aoe:34}},spec:{a:{n:'Heißer Stahl',dmg:.3,ex:.4},b:{n:'Funkenflug',dmg:.15,aoe:30,hp:.2}}};
+BRF.pirat={tank:{a:{n:'Eichenplanken',hp:.3,th:.3},b:{n:'Pulverfass',dmg:.4,aoe:30}},fighter:{a:{n:'Doppelsäbel',dmg:.3,cr:.15},b:{n:'Meuterer',dmg:.25,ex:.8}},archer:{a:{n:'Gutes Visier',dmg:.4,range:18},b:{n:'Kettenkugel',dmg:.2,aoe:28}},healer:{a:{n:'Rumration',heal:.4,hp:.3},b:{n:'Seemannsgarn',rate:.25,range:25}},mage:{a:{n:'Langes Rohr',dmg:.4,range:15},b:{n:'Volle Breitseite',dmg:.1,aoe:34}},spec:{a:{n:'Rostiger Haken',dmg:.3,ex:.4},b:{n:'Netzwerfer',dmg:.15,aoe:30,hp:.2}}};
+BRF.frost={tank:{a:{n:'Eispanzer',hp:.3,th:.3},b:{n:'Eiszapfen',dmg:.4,aoe:30}},fighter:{a:{n:'Gletscherhieb',dmg:.3,cr:.15},b:{n:'Schneewirbel',dmg:.25,ex:.8}},archer:{a:{n:'Eissplitter',dmg:.4,range:18},b:{n:'Hagelsturm',dmg:.2,aoe:28}},healer:{a:{n:'Polarlicht',heal:.4,hp:.3},b:{n:'Nordwind',rate:.25,range:25}},mage:{a:{n:'Kältekern',dmg:.4,range:15},b:{n:'Blizzard',dmg:.1,aoe:34}},spec:{a:{n:'Frostbiss',dmg:.3,ex:.4},b:{n:'Rudel',dmg:.15,aoe:30,hp:.2}}};
+BRF.bers={tank:{a:{n:'Eisenhaut',hp:.3,th:.3},b:{n:'Axtkreis',dmg:.4,aoe:30}},fighter:{a:{n:'Blutgier',dmg:.3,cr:.15},b:{n:'Kriegsschrei',dmg:.25,ex:.8}},archer:{a:{n:'Doppelaxt',dmg:.4,range:18},b:{n:'Speersturm',dmg:.2,aoe:28}},healer:{a:{n:'Kampfchor',heal:.4,hp:.3},b:{n:'Schlachtlied',rate:.25,range:25}},mage:{a:{n:'Donnerrune',dmg:.4,range:15},b:{n:'Sturmrune',dmg:.1,aoe:34}},spec:{a:{n:'Wolfsblut',dmg:.3,ex:.4},b:{n:'Rudelführer',dmg:.15,aoe:30,hp:.2}}};
 BRF.sturm={tank:{a:{n:'Sturmmauer',hp:.3,th:.3},b:{n:'Windstoß',dmg:.4,aoe:30}},fighter:{a:{n:'Orkanhieb',dmg:.3,cr:.15},b:{n:'Wirbelwind',dmg:.2,aoe:26}},archer:{a:{n:'Falkenauge',dmg:.4,range:18},b:{n:'Pfeilregen',dmg:.2,aoe:28}},healer:{a:{n:'Frühlingswind',heal:.4,hp:.3},b:{n:'Rückenwind',rate:.25,range:25}},mage:{a:{n:'Kettenblitz',dmg:.4,range:15},b:{n:'Gewitterfront',dmg:.1,aoe:34}},spec:{a:{n:'Sturzflug',dmg:.3,ex:.4},b:{n:'Windhose',dmg:.15,aoe:30,hp:.2}}};
 BRF.bone={tank:{a:{n:'Knochenpanzer',hp:.3,th:.3},b:{n:'Rippenstachel',dmg:.4,aoe:30}},fighter:{a:{n:'Henkersklinge',dmg:.3,cr:.15},b:{n:'Sensenmann',dmg:.25,ex:.8}},archer:{a:{n:'Giftpfeil',dmg:.4,range:18},b:{n:'Pfeilsturm',dmg:.2,aoe:28}},healer:{a:{n:'Seelenfaden',heal:.4,hp:.3},b:{n:'Totenwind',rate:.25,range:25}},mage:{a:{n:'Seelenblitz',dmg:.4,range:15},b:{n:'Seuchenwolke',dmg:.1,aoe:34}},spec:{a:{n:'Pestbiss',dmg:.3,ex:.4},b:{n:'Leichenhaufen',dmg:.15,aoe:30,hp:.2}}};
 BRF.sold={tank:{a:{n:'Eiserner Vertrag',hp:.3,th:.3},b:{n:'Schutzgeld',dmg:.4,aoe:30}},fighter:{a:{n:'Prämienjäger',dmg:.3,cr:.15},b:{n:'Meuchler',dmg:.25,ex:.8}},archer:{a:{n:'Scharfschütze',dmg:.4,range:18},b:{n:'Streufeuer',dmg:.2,aoe:28}},healer:{a:{n:'Feldlazarett',heal:.4,hp:.3},b:{n:'Stimulanz',rate:.25,range:25}},mage:{a:{n:'Sprengsold',dmg:.4,range:15},b:{n:'Flächenbrand',dmg:.1,aoe:34}},spec:{a:{n:'Kopfjäger',dmg:.3,ex:.4},b:{n:'Rotte',dmg:.15,aoe:30,hp:.2}}};
@@ -596,6 +650,12 @@ const UT={
  schatten:{tank:['wucht','arkan'],fighter:['stich','leicht'],archer:['magie','leicht'],healer:['magie','arkan'],mage:['magie','arkan'],spec:['stich','leicht']},
  bestien:{tank:['wucht','schwer'],fighter:['wucht','leicht'],archer:['stich','leicht'],healer:['stich','schwer'],mage:['magie','leicht'],spec:['wucht','schwer']},
  bau:{tank:['wucht','schwer'],fighter:['wucht','schwer'],archer:['wucht','schwer'],healer:['wucht','schwer'],mage:['wucht','schwer'],spec:['wucht','schwer']},
+ myko:{tank:['wucht','schwer'],fighter:['wucht','leicht'],archer:['stich','leicht'],healer:['magie','leicht'],mage:['magie','arkan'],spec:['wucht','leicht']},
+ swarm:{tank:['wucht','schwer'],fighter:['wucht','leicht'],archer:['stich','leicht'],healer:['magie','leicht'],mage:['magie','arkan'],spec:['wucht','leicht']},
+ scrap:{tank:['wucht','schwer'],fighter:['wucht','leicht'],archer:['stich','leicht'],healer:['magie','leicht'],mage:['magie','arkan'],spec:['wucht','leicht']},
+ pirat:{tank:['wucht','schwer'],fighter:['wucht','leicht'],archer:['stich','leicht'],healer:['magie','leicht'],mage:['magie','arkan'],spec:['wucht','leicht']},
+ frost:{tank:['wucht','schwer'],fighter:['wucht','leicht'],archer:['stich','leicht'],healer:['magie','leicht'],mage:['magie','arkan'],spec:['wucht','leicht']},
+ bers:{tank:['wucht','schwer'],fighter:['wucht','leicht'],archer:['stich','leicht'],healer:['magie','leicht'],mage:['magie','arkan'],spec:['wucht','leicht']},
  sturm:{tank:['wucht','schwer'],fighter:['stich','leicht'],archer:['stich','leicht'],healer:['magie','leicht'],mage:['magie','arkan'],spec:['stich','leicht']},
  bone:{tank:['wucht','schwer'],fighter:['stich','leicht'],archer:['stich','leicht'],healer:['magie','leicht'],mage:['magie','arkan'],spec:['wucht','leicht']},
  sold:{tank:['wucht','schwer'],fighter:['stich','leicht'],archer:['stich','leicht'],healer:['magie','leicht'],mage:['magie','schwer'],spec:['stich','schwer']},
@@ -774,7 +834,7 @@ const WEATHER={
 };
 let WXN=null;
 function rollWx(){return Math.random()<0.5?Object.keys(WEATHER)[Math.floor(Math.random()*5)]:null;}
-function startFight(g){g.lanes.forEach(l=>l.units.forEach(u=>{u.sc=0;if(u.fac==='sturm')u.bk=1;u.rv=0;}));
+function startFight(g){g.lanes.forEach(l=>{l.scr=0;});g.lanes.forEach(l=>l.units.forEach(u=>{u.sc=0;if(u.fac==='sturm')u.bk=1;u.rv=0;}));
  if(g.phase!=='build')return;
  WXN=(g.wx&&!g.endless)?WEATHER[g.wx]:null;
  if((g.cards&&g.cards.pick==null)||(g.cards2&&g.cards2.pick==null))return;
@@ -861,7 +921,7 @@ function step(g,dt){
     }
    }
    u.cd-=dt;if(u.cd>0)continue;
-   const rt=d.rate*(WXN&&WXN.wr||1)*(u.rage>0?0.65:1)*(u.wk>0?1.2:1)*Math.max(0.5,1-0.2*effMult(u,'haste'))*(u.fac==='metal'?Math.max(0.7,1-0.015*(g.fightT||0)):1),mult=1+(u.fac==='sold'?sBonus(g,lane,u.own||0):0)+0.25*effMult(u,'buff')+(u.fac==='bestien'?rudel(u,alive):0)+(df.fury?df.fury*(1-Math.max(0,u.hp)/u.maxhp):0),kind=df.kind||(d.heal?'heal':'attack');
+   const rt=d.rate*(WXN&&WXN.wr||1)*(u.rage>0?0.65:1)*(u.wk>0?1.2:1)*Math.max(0.5,1-0.2*effMult(u,'haste'))*(u.fac==='metal'?Math.max(0.7,1-0.015*(g.fightT||0)):1),mult=1+(u.fac==='sold'?sBonus(g,lane,u.own||0):0)+(u.fac==='swarm'?Math.min(0.4,0.02*alive.length):0)+(u.fac==='scrap'?0.06*(lane.scr||0):0)+(u.fac==='bers'?0.8*(1-Math.max(0,u.hp)/u.maxhp):0)+0.25*effMult(u,'buff')+(u.fac==='bestien'?rudel(u,alive):0)+(df.fury?df.fury*(1-Math.max(0,u.hp)/u.maxhp):0),kind=df.kind||(d.heal?'heal':'attack');
    if(kind==='heal'){
     let t=null,r=1;
     for(const a of alive){if(a.hp<a.maxhp&&Math.hypot(a.x-u.x,a.y-u.y)<=d.range&&a.hp/a.maxhp<r){r=a.hp/a.maxhp;t=a;}}
@@ -897,6 +957,8 @@ function step(g,dt){
      if(t.hp<t.maxhp*0.35)dm*=1+(df.exec||0)+(bb.ex||0);
      const rg=d.range>40;
      dd(u,t,dm,rg);
+     if(u.fac==='pirat'){u.pc=(u.pc||0)+1;if(u.pc%4===0){for(const e of lane.enemies)if(e!==t&&e.hp>0&&Math.hypot(e.x-t.x,e.y-t.y)<=26)dd(u,e,dm*0.8,rg);}}
+     if(u.fac==='frost'){applyEff(t,'slow','f'+u.id,1.5);t.cold=(t.cold||0)+1;if(t.cold>=6){t.cold=0;if(t.type!=='boss'&&t.type!=='urboss'&&t.type!=='bossplit')applyEff(t,'root','f'+u.id,1.1);}}
      if(bb.sg){const sg=bb.sg,bs=t.type==='boss'||t.type==='urboss'||t.type==='bossplit';u.ac=(u.ac||0)+1;
       if(sg==='nova'&&u.ac%4===0){for(const e of lane.enemies)if(e!==t&&e.hp>0&&Math.hypot(e.x-t.x,e.y-t.y)<=28)dd(u,e,dm*0.7,rg);}
       else if(sg==='stun'&&!bs&&Math.random()<0.12)applyEff(t,'root',u.id,1.2);
@@ -996,7 +1058,7 @@ function step(g,dt){
    if(e.fx>0)e.fx-=dt;
   }
   {const E=lane.enemies.filter(e=>e.hp>0);sep(E,erad,dt);E.forEach(e=>{if(!e.air&&e.y>CFG.GRID_Y+CFG.GRID_H*CFG.CELL&&e.y<CFG.ZONE_Y)e.x=Math.max(CFG.CORR_X0,Math.min(CFG.CORR_X1,e.x));else e.x=Math.max(4,Math.min(CFG.LANE_W-4,e.x));});}
-  lane.units.forEach(u=>{if(u.hp<=0&&!u.dead&&u.fac==='bone'&&!u.rv){u.rv=1;u.hp=ustats(u).maxhp*0.35;u.stun=Math.max(u.stun||0,0.7);return;}if(u.hp<=0&&!u.dead){u.dead=true;{const b2=ubr(u);if(b2&&b2.sg==='lastgasp'){const mh=ustats(u).maxhp;for(const e of lane.enemies)if(e.hp>0&&Math.hypot(e.x-u.x,e.y-u.y)<=42)dealDmg(e,Math.max(20,mh*0.5),false);}}if(u.fac==='bestien')lane.units.forEach(o=>{if(!o.dead&&o!==u)o.rage=Math.max(o.rage||0,4);});}});
+  lane.units.forEach(u=>{if(u.hp<=0&&!u.dead&&u.fac==='bone'&&!u.rv){u.rv=1;u.hp=ustats(u).maxhp*0.35;u.stun=Math.max(u.stun||0,0.7);return;}if(u.hp<=0&&!u.dead){u.dead=true;{const b2=ubr(u);if(b2&&b2.sg==='lastgasp'){const mh=ustats(u).maxhp;for(const e of lane.enemies)if(e.hp>0&&Math.hypot(e.x-u.x,e.y-u.y)<=42)dealDmg(e,Math.max(20,mh*0.5),false);}}if(u.fac==='bestien')lane.units.forEach(o=>{if(!o.dead&&o!==u)o.rage=Math.max(o.rage||0,4);});if(u.fac==='myko'&&!u.bs){lane.units.forEach(o=>{if(!o.dead&&o.hp>0&&o!==u&&Math.hypot(o.x-u.x,o.y-u.y)<=60)o.hp=Math.min(o.maxhp,o.hp+o.maxhp*0.15);});for(const e of lane.enemies)if(e.hp>0&&Math.hypot(e.x-u.x,e.y-u.y)<=50){applyEff(e,'slow','sp'+u.id,2);applyEff(e,'vuln','sp'+u.id,2);}}if(u.fac==='scrap')lane.scr=Math.min(5,(lane.scr||0)+1);}});
   const keep=[];
   for(const e of lane.enemies){
    if(g.insane&&lane!==g.lanes[0]&&!e.merc&&e.hp>0&&e.y>=CFG.ZONE_Y-6&&!e.lk){e.hp=0;e.lk=1;}
@@ -1307,6 +1369,12 @@ const Snd=(function(){
     mechanisch:{r:[98,98,116.5,87.3],a:[0,0,7,0,12,0,7,5],m:[0,0,7,0,12,0,10,7],lead:'square',fl:'square',bb:92,fb:128,hat:.07,kk:4,clank:1,vol:.03},
     schatten:{r:[82.4,87.3,82.4,73.4],a:[0,1,5,7,8,7,5,1],m:[0,1,5,8,12,8,5,1],lead:'triangle',fl:'triangle',bb:66,fb:106,hat:.03,kk:8,drone:1,vol:.05},
     bau:{r:[130.8,164.8,196,146.8],a:[0,4,7,4,0,7,4,0],m:[0,4,7,9,7,4,2,0],lead:'triangle',fl:'square',bb:92,fb:124,hat:.03,kk:2,vol:.035},
+    myko:{r:[98,110,130.8,87.3],a:[0,3,7,3,0,5,7,3],m:[0,3,7,10,7,3,0,-2],lead:'sine',fl:'triangle',bb:76,fb:118,hat:.02,kk:2,vol:.035},
+    swarm:{r:[110,123.5,138.6,98],a:[0,7,0,10,7,12,7,0],m:[0,7,12,10,12,7,10,7],lead:'sawtooth',fl:'square',bb:100,fb:160,hat:.07,kk:4,vol:.03},
+    scrap:{r:[87.3,103.8,98,73.4],a:[0,0,5,7,0,10,7,5],m:[0,5,7,10,7,5,3,0],lead:'square',fl:'sawtooth',bb:86,fb:132,hat:.05,kk:4,clank:1,vol:.035},
+    pirat:{r:[110,138.6,123.5,98],a:[0,7,10,12,10,7,0,7],m:[0,4,7,12,9,7,4,2],lead:'triangle',fl:'sawtooth',bb:98,fb:136,hat:.04,kk:3,toms:1,vol:.035},
+    frost:{r:[87.3,98,110,73.4],a:[0,7,12,7,0,5,7,12],m:[0,7,12,14,12,7,5,0],lead:'sine',fl:'triangle',bb:80,fb:120,hat:.02,kk:2,vol:.035},
+    bers:{r:[73.4,87.3,82.4,65.4],a:[0,0,7,0,10,7,0,12],m:[0,3,7,10,12,10,7,3],lead:'sawtooth',fl:'square',bb:84,fb:138,hat:.04,kk:4,toms:1,horn:1,vol:.038},
     sturm:{r:[130.8,146.8,164.8,110],a:[0,4,7,11,7,4,0,7],m:[0,4,7,11,12,11,7,4],lead:'triangle',fl:'sine',bb:100,fb:142,hat:.03,kk:2,vol:.035},
     bone:{r:[73.4,82.4,65.4,87.3],a:[0,0,3,0,7,3,0,10],m:[0,3,7,3,0,-2,0,3],lead:'triangle',fl:'square',bb:70,fb:112,hat:.03,kk:4,toms:1,vol:.035},
     sold:{r:[98,123.5,110,82.4],a:[0,0,7,12,7,0,10,7],m:[0,3,7,12,10,7,3,0],lead:'square',fl:'sawtooth',bb:84,fb:128,hat:.05,kk:4,clank:1,vol:.035},
@@ -1512,7 +1580,36 @@ const EMBF={
  lastgasp(c,x,y,k){poly(c,[[x-5,y-7],[x-1,y-1],[x-7,y+1]],k);poly(c,[[x+5,y-7],[x+1,y-1],[x+7,y+1]],k);blob(c,x,y+3,3,3,k);},
  regen(c,x,y,k){blob(c,x,y,3.6,7,k);L2(c,x,y-6,x,y+6,1.1,'#143018');L2(c,x,y,x+3,y-3,1,'#143018');}
 };
-const FACC={bau:'#c9a46a',sturm:'#5ec8f0',bone:'#cfc6a8',sold:'#d9b24a',metal:'#e8423a',natur:'#9be26a',elementar:'#ff9a3c',mechanisch:'#ffd34a',schatten:'#c78bff',bestien:'#ffb86b'};
+
+(function(){
+const P={
+ myko:{body:'#a0703c',skin:'#e8d8b8',a:'#d9433f',b:'#fff'},
+ swarm:{body:'#5a8a2a',skin:'#3a4a1a',a:'#f0c030',b:'#222'},
+ scrap:{body:'#8a6a4a',skin:'#d8b088',a:'#b0b4bc',b:'#d98a4a'},
+ pirat:{body:'#2a4a7a',skin:'#e0b890',a:'#222',b:'#e0b24a'},
+ frost:{body:'#7ab0d8',skin:'#e8f4ff',a:'#c0e8ff',b:'#fff'},
+ bers:{body:'#7a3a2a',skin:'#e0b890',a:'#d9433f',b:'#c9c9d0'}};
+function hat(c,f,p){
+ if(f==='myko'){blob(c,32,15,15,8,p.a);blob(c,26,12,2.6,2.2,p.b);blob(c,36,10,2.2,2,p.b);blob(c,40,16,1.8,1.6,p.b);}
+ else if(f==='swarm'){L2(c,26,16,18,4,1.6,p.b);L2(c,38,16,46,4,1.6,p.b);blob(c,18,4,2,2,p.a);blob(c,46,4,2,2,p.a);}
+ else if(f==='scrap'){poly(c,[[22,16],[32,6],[42,16]],p.a);blob(c,27,22,4,3,'#222');blob(c,37,22,4,3,'#222');L2(c,23,22,41,22,1.5,'#222');}
+ else if(f==='pirat'){poly(c,[[18,16],[32,4],[46,16],[40,18],[24,18]],p.a);blob(c,32,12,2.5,2.5,'#fff');blob(c,36,26,3.5,3,'#111');}
+ else if(f==='frost'){poly(c,[[22,16],[24,4],[28,13],[32,2],[36,13],[40,4],[42,16]],p.a);}
+ else if(f==='bers'){poly(c,[[22,18],[32,8],[42,18]],p.b);poly(c,[[22,18],[12,6],[24,12]],'#e8dcc0');poly(c,[[42,18],[52,6],[40,12]],'#e8dcc0');L2(c,26,24,38,24,2,p.a);}
+}
+function fig(f,t){const p=P[f];return function(c){
+ const sw=f==='swarm';
+ if(sw){blob(c,18,36,9,5,'rgba(220,240,255,.5)');blob(c,46,36,9,5,'rgba(220,240,255,.5)');}
+ if(t==='tank'){blob(c,32,44,15,15,p.body);blob(c,32,24,10,10,p.skin);poly(c,[[8,32],[22,32],[22,52],[15,58],[8,52]],p.a);L2(c,12,38,18,38,2,p.b);}
+ else if(t==='fighter'){blob(c,32,44,12,15,p.body);blob(c,32,24,10,10,p.skin);L2(c,46,8,46,56,2.6,'#6a3a1a');poly(c,[[43,8],[49,8],[46,0]],p.b==='#fff'?'#c9c9d0':p.b);}
+ else if(t==='archer'){blob(c,28,44,11,15,p.body);blob(c,28,24,9,9,p.skin);A2(c,44,32,16,-1.2,1.2,3,'#6b4a2b');L2(c,46,17,46,47,1.4,'#e8e4d8');}
+ else if(t==='healer'){blob(c,32,34,20,20,'rgba(190,255,200,.25)');blob(c,32,44,12,15,p.body);blob(c,32,24,10,10,p.skin);L2(c,48,16,48,56,2.4,'#6a3a1a');blob(c,48,14,4,4,'#7affa0');}
+ else if(t==='mage'){blob(c,32,44,13,16,p.body);blob(c,32,24,10,10,p.skin);L2(c,48,12,48,56,2.4,'#6a3a1a');blob(c,48,10,5,5,p.a==='#222'?'#9ad4ec':p.a);}
+ else{blob(c,32,44,13,14,p.body);blob(c,32,24,10,10,p.skin);L2(c,10,56,22,36,3,p.b);L2(c,22,36,30,34,3,p.a);}
+ hat(c,f,p);eyes(c,32,25,4.5,3,0);mouth(c,32,31,3,t==='fighter');};}
+['myko','swarm','scrap','pirat','frost','bers'].forEach(f=>['tank','fighter','archer','healer','mage','spec'].forEach(t=>{ART['u_'+f+'_'+t]=fig(f,t);}));
+})();
+const FACC={myko:'#b88adf',swarm:'#9bd23a',scrap:'#d98a4a',pirat:'#e0b24a',frost:'#8fd8ff',bers:'#d9433f',bau:'#c9a46a',sturm:'#5ec8f0',bone:'#cfc6a8',sold:'#d9b24a',metal:'#e8423a',natur:'#9be26a',elementar:'#ff9a3c',mechanisch:'#ffd34a',schatten:'#c78bff',bestien:'#ffb86b'};
 function drawEmb(c,sg,f,k){const col=k==='b'?'#8fe3ff':FACC[f]||'#fff';c.save();c.translate(50,14);c.scale(1.3,1.3);c.translate(-50,-14);blob(c,50,14,10.5,10.5,'rgba(10,12,20,.95)');A2(c,50,14,10.5,0,6.3,1.8,col);const fn=EMBF[sg];if(fn)fn(c,50,14,col);c.restore();}
 Object.keys(BRF).forEach(f=>Object.keys(BRF[f]).forEach(t=>['a','b'].forEach(k=>{const key='b_'+f+'_'+t+'_'+k;ART[key]=c=>{const u=ART['u_'+f+'_'+t];if(u)u(c);drawEmb(c,BRF[f][t][k].sg,f,k);};})));
 Object.assign(ART,{
@@ -1695,6 +1792,12 @@ const LEX_MERCS=[
 
 const FAC_TXT={
  bau:'Endloser Nachschub: Du baust keine Einheiten, sondern Gebäude. Sie greifen nicht an, halten aber viel aus und spawnen im Kampf immer wieder Bauern direkt neben sich, ohne Obergrenze pro Gebäude (insgesamt höchstens 40 Bauern). Auf der höchsten Stufe spawnt jedes Gebäude zwei Bauern auf einmal. Die Bauern verschwinden am Ende jeder Welle, die Gebäude bleiben. Das Wachhaus zieht Gegner auf sich. Höhere Stufen spawnen schneller und stärkere Bauern.',
+ myko:'Sporenwolke: Fällt eine Einheit der Mykologen, heilt eine Wolke alle Freunde in der Nähe um 15 Prozent ihres Lebens und bremst Gegner dort für 2 Sekunden.',
+ swarm:'Schwarmgeist: Jede lebende Einheit des Schwarms gibt allen Schwarm-Einheiten +2 Prozent Schaden, höchstens +40 Prozent. Dafür sind alle Einheiten sehr billig und zerbrechlich.',
+ scrap:'Ausschlachten: Jedes Mal, wenn eine Einheit der Schrott-Nomaden im Kampf fällt, schlagen alle anderen für den Rest der Welle 6 Prozent stärker zu, bis zu 5-mal (+30 Prozent).',
+ pirat:'Breitseite: Jeder vierte Angriff einer Einheit der Freibeuter trifft auch Gegner neben dem Ziel mit 80 Prozent Schaden.',
+ frost:'Kältestapel: Jeder Treffer einer Einheit des Frostclans bremst das Ziel. Nach 6 Treffern gefriert es für etwa 1 Sekunde fest (Bosse sind immun).',
+ bers:'Blutrausch: Je weniger Leben eine Einheit des Clans hat, desto härter schlägt sie zu: bis zu +80 Prozent Schaden kurz vor dem Tod. Perfekt für Comebacks, aber gefährlich.',
  sturm:'Aufwind: Jede Einheit des Himmelsvolks weicht dem ersten Treffer jeder Welle aus. Dazu sind alle Einheiten flink: die Windreiter schlagen besonders schnell zu, der Windsänger heilt alle in der Nähe und der Blitzrufer trifft Gruppen.',
  bone:'Wiederkehr: Jede gefallene Einheit der Knochenhorde steht einmal pro Welle mit 35 % Leben wieder auf. Dafür sind alle Einheiten billiger und zerbrechlicher. Flächenschaden und kurze Kämpfe sind die Schwäche, der Ghul vergiftet und der Knochenwall zieht Gegner auf sich.',
  sold:'Geldgier: Je mehr Gold du auf der Hand hast, desto mehr Schaden machen alle deine Einheiten: +1 % pro 6 Gold Vermögen, höchstens +60 %. Vermögen ist dein Gold plus 46 % vom Wert deiner Einheiten: Wer spart, bekommt mehr Bonus als wer alles ausgibt. Der aktuelle Bonus steht neben deinem Gold. Der Kopfgeldjäger jagt Verwundete, der Pulvermeister sprengt Gruppen.',
@@ -2068,7 +2171,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-60)));}catch(_){}
 }
 
-const VERSION='2.082',VNAME='Schildbürger';
+const VERSION='2.083',VNAME='Sechs neue Völker';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2228,6 +2331,7 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.083 · Sechs neue Völker',['Mykologen: Sporenwolken heilen Freunde und bremsen Gegner','Schwarm: viele billige Krabbler, jede lebende Einheit macht alle stärker','Schrott-Nomaden: Gefallene machen die Überlebenden schärfer','Freibeuter: jede vierte Salve ist eine Breitseite','Frostclan: Treffer bremsen, nach 6 Treffern gefriert das Ziel','Berserker-Clan: je weniger Leben, desto mehr Schaden','Alle frei spielbar, Balance folgt']],
  ['2.082 · Schildbürger',['Neues Volk Schildbürger (Idee von dir): du baust Gebäude, die im Kampf unendlich Bauern spawnen','Gebäude greifen nicht an, halten viel aus; höchste Stufe spawnt zwei Bauern auf einmal','Frei spielbar, Balance folgt']],
  ['2.081 · Große Balance',['Balance-Test mit je ca. 216 Partien pro Volk in 1 gegen 1 und ca. 120 in 2 gegen 2: alle 10 Völker zwischen 44 und 56 Prozent','Feintuning: Knochenhorde etwas schwächer, Söldnerbund etwas stärker, in 2 gegen 2 Verschmelzer etwas schwächer und Mechaniker etwas stärker']],
  ['2.080 · Sturm und Knochen',['Zwei neue Völker: Sturmreiter (weichen dem ersten Treffer jeder Welle aus) und Knochenhorde (gefallene Einheiten stehen einmal pro Welle wieder auf)','Je 6 Einheiten mit eigenen Bildern, Zweigen ab Stufe 3 und Musik','Frei spielbar, Einbau ins Level-System nach den Tests']],
