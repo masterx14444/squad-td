@@ -310,7 +310,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.081</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.082</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -373,6 +373,14 @@ const FACTIONS={
    healer:{name:'Hornbock',names:['Hornbock','Kampfbock','Donnerbock'],tag:'Team +25% Schaden',cost:50,hp:90,dmg:0,rate:2.0,range:75,kind:'buff'},
    mage:{name:'Schamane',names:['Schamane','Geisterrufer','Urahn'],tag:'Magie, trifft auch Gegner daneben',cost:54,hp:70,dmg:19,rate:1.6,range:80,aoe:18},
    spec:{name:'Wildeber',names:['Wildeber','Kampfkeiler','Urkeiler'],tag:'Zäher Kämpfer: bis +50% Schaden bei wenig Leben',cost:38,fury:0.5,hp:140,dmg:12,rate:0.9,range:26}}},
+ bau:{name:'Schildbürger',style:'Baut nur Gebäude, die im Kampf unendlich Bauern ausspucken.',passive:'Endloser Nachschub: Deine Gebäude greifen nicht an, halten aber viel aus und spawnen im Kampf immer wieder Bauern. Auf der höchsten Stufe spawnt jedes Gebäude zwei auf einmal.',
+  units:{
+   tank:{name:'Wachhaus',names:['Wachhaus','Wachturm','Trutzburg'],tag:'Gebäude, greift nicht an: zieht Gegner auf sich und spawnt alle 7 s einen Torwächter mit Schild',cost:38,hp:380,dmg:0,rate:7,range:0,dr:0.1,taunt:1,bld:1},
+   fighter:{name:'Kaserne',names:['Kaserne','Garnison','Heerlager'],tag:'Gebäude, greift nicht an: spawnt alle 6,5 s einen Soldaten',cost:42,hp:300,dmg:0,rate:6.5,range:0,bld:1},
+   archer:{name:'Schießstand',names:['Schießstand','Bogenturm','Schützenburg'],tag:'Gebäude, greift nicht an: spawnt alle 7 s einen Bogenschützen',cost:54,hp:260,dmg:0,rate:7,range:0,bld:1},
+   healer:{name:'Lazarett',names:['Lazarett','Hospital','Klosterspital'],tag:'Gebäude, greift nicht an: spawnt alle 9 s einen Sanitäter, der Bauern heilt',cost:58,hp:280,dmg:0,rate:9,range:0,bld:1},
+   mage:{name:'Hexenhütte',names:['Hexenhütte','Zaubertürmchen','Magierakademie'],tag:'Gebäude, greift nicht an: spawnt alle 10 s eine Hexe mit Flächenzauber',cost:66,hp:240,dmg:0,rate:10,range:0,bld:1},
+   spec:{name:'Werkstatt',names:['Werkstatt','Brandstifterei','Alchemistenlabor'],tag:'Gebäude, greift nicht an: spawnt alle 8 s einen Brandstifter, der vergiftet',cost:48,hp:300,dmg:0,rate:8,range:0,bld:1}}},
  sturm:{name:'Sturmreiter',style:'Windgeister und Himmelskrieger: schwer zu treffen, schnell und beweglich.',passive:'Aufwind: Jede Einheit weicht dem ersten Treffer jeder Welle aus.',
   units:{
    tank:{name:'Wolkenwächter',names:['Wolkenwächter','Sturmriese','Himmelsbollwerk'],tag:'Breite Schwingen: zieht Gegner auf sich',cost:30,hp:280,dmg:10,rate:1.2,range:24,dr:0.05,taunt:1},
@@ -432,13 +440,22 @@ const CMERC={
 };
 Object.keys(CMERC).forEach(k=>{const d=CMERC[k];d.names=[d.name,d.name,d.name];d.cost=d.base;d.fz=1;d.mc=1;});
 const mcCost=(g,id)=>CMERC[id].base+5*g.wave;
+const BSP={
+ bs_tank:{name:'Torwächter',names:['Torwächter','Torwächter','Torwächter'],tag:'Gespawnter Bauer mit Schild',hp:83,dmg:5,rate:1.3,range:22,dr:0.1,at:'wucht',ar:'schwer',fz:1,bs:1},
+ bs_fighter:{name:'Soldat',names:['Soldat','Soldat','Soldat'],tag:'Gespawnter Bauer mit Mistgabel',hp:51,dmg:8.5,rate:0.9,range:24,at:'wucht',ar:'leicht',fz:1,bs:1},
+ bs_archer:{name:'Bogenschütze',names:['Bogenschütze','Bogenschütze','Bogenschütze'],tag:'Gespawnter Bauer mit Bogen',hp:35,dmg:9,rate:1.0,range:95,at:'stich',ar:'leicht',fz:1,bs:1},
+ bs_healer:{name:'Sanitäter',names:['Sanitäter','Sanitäter','Sanitäter'],tag:'Gespawnter Bauer mit Verbandskasten',hp:37,dmg:0,heal:8,rate:1.6,range:70,kind:'heal',at:'magie',ar:'leicht',fz:1,bs:1},
+ bs_mage:{name:'Hexe',names:['Hexe','Hexe','Hexe'],tag:'Gespawnte Dorfhexe',hp:32,dmg:17,rate:1.8,range:82,aoe:18,at:'magie',ar:'arkan',fz:1,bs:1},
+ bs_spec:{name:'Brandstifter',names:['Brandstifter','Brandstifter','Brandstifter'],tag:'Gespawnter Bauer mit Fackel: vergiftet',hp:46,dmg:8,rate:1.0,range:26,poison:1,at:'wucht',ar:'leicht',fz:1,bs:1}};
+function spawnBS(g,lane,b){const t='bs_'+b.type;if(!BSP[t])return;let c=0;for(const u of lane.units)if(u.bs)c++;if(c>=40)return;
+ const n=b.lvl>=CFG.MAX_LVL?2:1;for(let i=0;i<n;i++){const u={id:_id++,type:t,fac:lane.fac,bs:1,fz:1,own:b.own,cx:b.cx,cy:b.cy,x:b.x+(Math.random()-.5)*18,y:b.y+8+Math.random()*8,hp:1,maxhp:1,cd:0.5,lvl:1+Math.floor((b.lvl-1)/2),paid:0,bfs:lane.bf,mr:g.endless?1:0};const st=ustats(u);u.maxhp=st.maxhp;u.hp=st.maxhp;u.fx=0.3;lane.units.push(u);}}
 function sBonus(g,lane,o){const k='_sb'+(lane.pl?o:0),st=Math.floor((g.fightT||0)*2)+':'+g.wave+':'+lane.units.length;if(lane[k+'s']===st)return lane[k];const P=lane.pl?lane.pl[o]:lane;let v=P.gold;for(const u of lane.units)if(u.fac==='sold'&&(!lane.pl||(u.own||0)===o))v+=0.46*(u.paid||0);lane[k+'s']=st;return lane[k]=Math.min(0.6,Math.floor(v/6)*0.01);}
-function udef(u){const F=FACTIONS[u.fac];return F.units[u.type]||(F.fuse&&F.fuse[u.type])||CMERC[u.type];}
+function udef(u){const F=FACTIONS[u.fac];return F.units[u.type]||(F.fuse&&F.fuse[u.type])||CMERC[u.type]||BSP[u.type];}
 CFG.KING_DMG=30;CFG.KING_RATE=1;CFG.KING_RANGE=100;CFG.KING_MAX=5;
 CFG.ENDLESS=false;CFG.MINE_MAX=5;CFG.W_MAX=5;CFG.TRIP=13;CFG.CARRY_G=4;CFG.CARRY_W=2;CFG.W_SPD_STEP=0.22;CFG.W_SPD_MAX=3;CFG.BUILD_TIME=45;CFG.ENRAGE=[[40,1.4],[35,1.25],[30,1.1]];
 CFG.MAX_LVL=5;CFG.LVL_BONUS=0.5;
 function uname(u){return udef(u).names[u.lvl>=5?2:u.lvl>=3?1:0];}
-let M4F=false;const FM4={"bestien": {"hp": 0.87, "dmg": 0.85}, "schatten": {"hp": 1.04, "dmg": 1.05}, "natur": {"hp": 1.1, "dmg": 1.12}, "elementar": {"hp": 1.04, "dmg": 1.06}, "fusion": {"hp": 1.08, "dmg": 1.10}, "mechanisch": {"hp": 1.03, "dmg": 1.03}, "metal": {"hp": 0.96, "dmg": 0.95}, "sold": {"hp": 1.04, "dmg": 1.04}, "sturm": {"hp": 1.05, "dmg": 1.05}, "bone": {"hp": 1.05, "dmg": 1.04}};
+let M4F=false;const FM4={"bestien": {"hp": 0.87, "dmg": 0.85}, "schatten": {"hp": 1.04, "dmg": 1.05}, "natur": {"hp": 1.1, "dmg": 1.12}, "elementar": {"hp": 1.04, "dmg": 1.06}, "fusion": {"hp": 1.08, "dmg": 1.10}, "mechanisch": {"hp": 1.03, "dmg": 1.03}, "metal": {"hp": 0.96, "dmg": 0.95}, "sold": {"hp": 1.04, "dmg": 1.04}, "sturm": {"hp": 1.05, "dmg": 1.05}, "bau": {"hp": 1, "dmg": 1}, "bone": {"hp": 1.05, "dmg": 1.04}};
 function ustats0(u){const d=udef(u),f=M4F&&FM4[u.fac]||null,m=1+CFG.LVL_BONUS*(u.lvl-1),evo=(u.lvl>=3?1:0)+(u.lvl>=5?1:0);
  return{maxhp:Math.round(d.hp*m*(f?f.hp:1)),dmg:d.dmg*m*(f?f.dmg:1),heal:d.heal?d.heal*m*(f?f.dmg:1):0,rate:d.rate*Math.pow(0.88,evo),range:d.range+(d.range>30?evo*6:0)+(u.fac==='mechanisch'&&d.range>30?15:0)};}
 const BR={
@@ -473,6 +490,7 @@ const SG={
  lastgasp:'Letzter Atem: beim Tod Flächenschaden um die Einheit herum',
  regen:'Zähigkeit: regeneriert 1,5% Leben pro Sekunde'
 };
+BRF.bau={tank:{a:{n:'Festungsmauer',hp:.4,th:0},b:{n:'Schnellbau',rate:.2}},fighter:{a:{n:'Bollwerk',hp:.4},b:{n:'Drillplatz',rate:.2}},archer:{a:{n:'Steinturm',hp:.4},b:{n:'Schnellfeuer-Stand',rate:.2}},healer:{a:{n:'Klostermauer',hp:.4},b:{n:'Armenküche',rate:.2}},mage:{a:{n:'Zauberwall',hp:.4},b:{n:'Hexenkessel',rate:.2}},spec:{a:{n:'Eisentor',hp:.4},b:{n:'Fließband',rate:.2}}};
 BRF.sturm={tank:{a:{n:'Sturmmauer',hp:.3,th:.3},b:{n:'Windstoß',dmg:.4,aoe:30}},fighter:{a:{n:'Orkanhieb',dmg:.3,cr:.15},b:{n:'Wirbelwind',dmg:.2,aoe:26}},archer:{a:{n:'Falkenauge',dmg:.4,range:18},b:{n:'Pfeilregen',dmg:.2,aoe:28}},healer:{a:{n:'Frühlingswind',heal:.4,hp:.3},b:{n:'Rückenwind',rate:.25,range:25}},mage:{a:{n:'Kettenblitz',dmg:.4,range:15},b:{n:'Gewitterfront',dmg:.1,aoe:34}},spec:{a:{n:'Sturzflug',dmg:.3,ex:.4},b:{n:'Windhose',dmg:.15,aoe:30,hp:.2}}};
 BRF.bone={tank:{a:{n:'Knochenpanzer',hp:.3,th:.3},b:{n:'Rippenstachel',dmg:.4,aoe:30}},fighter:{a:{n:'Henkersklinge',dmg:.3,cr:.15},b:{n:'Sensenmann',dmg:.25,ex:.8}},archer:{a:{n:'Giftpfeil',dmg:.4,range:18},b:{n:'Pfeilsturm',dmg:.2,aoe:28}},healer:{a:{n:'Seelenfaden',heal:.4,hp:.3},b:{n:'Totenwind',rate:.25,range:25}},mage:{a:{n:'Seelenblitz',dmg:.4,range:15},b:{n:'Seuchenwolke',dmg:.1,aoe:34}},spec:{a:{n:'Pestbiss',dmg:.3,ex:.4},b:{n:'Leichenhaufen',dmg:.15,aoe:30,hp:.2}}};
 BRF.sold={tank:{a:{n:'Eiserner Vertrag',hp:.3,th:.3},b:{n:'Schutzgeld',dmg:.4,aoe:30}},fighter:{a:{n:'Prämienjäger',dmg:.3,cr:.15},b:{n:'Meuchler',dmg:.25,ex:.8}},archer:{a:{n:'Scharfschütze',dmg:.4,range:18},b:{n:'Streufeuer',dmg:.2,aoe:28}},healer:{a:{n:'Feldlazarett',heal:.4,hp:.3},b:{n:'Stimulanz',rate:.25,range:25}},mage:{a:{n:'Sprengsold',dmg:.4,range:15},b:{n:'Flächenbrand',dmg:.1,aoe:34}},spec:{a:{n:'Kopfjäger',dmg:.3,ex:.4},b:{n:'Rotte',dmg:.15,aoe:30,hp:.2}}};
@@ -577,6 +595,7 @@ const UT={
  mechanisch:{tank:['wucht','schwer'],fighter:['wucht','schwer'],archer:['stich','schwer'],healer:['magie','schwer'],mage:['magie','schwer'],spec:['stich','schwer']},
  schatten:{tank:['wucht','arkan'],fighter:['stich','leicht'],archer:['magie','leicht'],healer:['magie','arkan'],mage:['magie','arkan'],spec:['stich','leicht']},
  bestien:{tank:['wucht','schwer'],fighter:['wucht','leicht'],archer:['stich','leicht'],healer:['stich','schwer'],mage:['magie','leicht'],spec:['wucht','schwer']},
+ bau:{tank:['wucht','schwer'],fighter:['wucht','schwer'],archer:['wucht','schwer'],healer:['wucht','schwer'],mage:['wucht','schwer'],spec:['wucht','schwer']},
  sturm:{tank:['wucht','schwer'],fighter:['stich','leicht'],archer:['stich','leicht'],healer:['magie','leicht'],mage:['magie','arkan'],spec:['stich','leicht']},
  bone:{tank:['wucht','schwer'],fighter:['stich','leicht'],archer:['stich','leicht'],healer:['magie','leicht'],mage:['magie','arkan'],spec:['wucht','leicht']},
  sold:{tank:['wucht','schwer'],fighter:['stich','leicht'],archer:['stich','leicht'],healer:['magie','leicht'],mage:['magie','schwer'],spec:['stich','schwer']},
@@ -594,7 +613,7 @@ const PKEYS=['fac','gold','myth','income','mines','workers','wspd','sent','loot'
 function newPlayer(fac){return{fac,gold:CFG.START_GOLD,myth:CFG.START_MYTH,income:0,mines:{gold:0,myth:0},workers:[],wspd:0,sent:{},loot:0,lost:0,fxI:[],ecoSpent:0,wg:0};}
 function newTeamLane(f0,f1){const L={units:[],enemies:[],pendingIn:[],pendS:[],kg:0,kingHp:CFG.KING_HP,leaked:0,kills:0,leaks:0,king:{w:0,a:0,r:0},kcd:0,kfx:0,cur:0,pl:[newPlayer(f0),newPlayer(f1)]};
  PKEYS.forEach(k=>Object.defineProperty(L,k,{get(){return this.pl[this.cur][k];},set(v){this.pl[this.cur][k]=v;},enumerable:false,configurable:true}));return L;}
-function pu(lane){return lane.pl?lane.units.filter(u=>u.own===lane.cur):lane.units;}
+function pu(lane){return lane.pl?lane.units.filter(u=>u.own===lane.cur&&!u.bs):lane.units.filter(u=>!u.bs);}
 function LP(g,l){if(g.m4){const L=g.lanes[l>>1];L.cur=l&1;return L;}return g.lanes[l];}
 function OPPT(g,l){return g.m4?g.lanes[1-(l>>1)]:g.lanes[1-l];}
 function applyGeo(m4){if(m4){CFG.LANE_W=360;CFG.GRID_W=12;CFG.KING_X=180;CFG.CORR_X0=120;CFG.CORR_X1=240;CFG.KING_HP=350;}else{CFG.LANE_W=180;CFG.GRID_W=6;CFG.KING_X=90;CFG.CORR_X0=50;CFG.CORR_X1=130;CFG.KING_HP=220;}}
@@ -621,7 +640,7 @@ function waveInfo(w){const kind=CUR_ORDER[w-1];if(!kind)return null;const k=KIND
  if(mk.length&&k.n!==1)n=Math.max(2,Math.round(n*(mk.length>1?0.55:0.7)));
  const mix=mk.map((m,i)=>({kind:m,n:Math.max(2,Math.round(KINDS[m].n*0.4+(w>15?(w-15)/6+3:w/6)))}));
  return{kind,name:k.name,n,mix,boss:kind==='boss'||kind==='bossplit'||kind==='urboss'};}
-function unitAt(lane,cx,cy){return lane.units.find(u=>u.cx===cx&&u.cy===cy);}
+function unitAt(lane,cx,cy){return lane.units.find(u=>!u.bs&&u.cx===cx&&u.cy===cy);}
 function place(g,l,cx,cy,type){
  const lane=LP(g,l),d=FACTIONS[lane.fac].units[type];
  if(!canBuild(g)||!d||lane.gold<d.cost)return false;
@@ -755,7 +774,7 @@ const WEATHER={
 };
 let WXN=null;
 function rollWx(){return Math.random()<0.5?Object.keys(WEATHER)[Math.floor(Math.random()*5)]:null;}
-function startFight(g){g.lanes.forEach(l=>l.units.forEach(u=>{if(u.fac==='sturm')u.bk=1;u.rv=0;}));
+function startFight(g){g.lanes.forEach(l=>l.units.forEach(u=>{u.sc=0;if(u.fac==='sturm')u.bk=1;u.rv=0;}));
  if(g.phase!=='build')return;
  WXN=(g.wx&&!g.endless)?WEATHER[g.wx]:null;
  if((g.cards&&g.cards.pick==null)||(g.cards2&&g.cards2.pick==null))return;
@@ -813,6 +832,7 @@ function step(g,dt){
    effTick(u,dt);
    if(d.sp&&!u.sp&&u.hp<u.maxhp*0.3){u.sp=1;u.hp=Math.min(u.maxhp,u.hp+u.maxhp*0.5);u.fx=0.4;u.spf=0.8;}
    if(u.spf>0)u.spf-=dt;
+   if(df.bld){if(u.stun>0)u.stun-=dt;else{u.sc=(u.sc==null?0:u.sc)-dt;if(u.sc<=0){u.sc+=Math.max(2.5,d.rate);spawnBS(g,lane,u);}}continue;}
    if(u.stun>0){u.stun-=dt;continue;}
    if(!df.kind||df.kind==='slow'){
     const hx=u.cx*CFG.CELL+CFG.CELL/2,hy=CFG.GRID_Y+u.cy*CFG.CELL+CFG.CELL/2;
@@ -999,6 +1019,7 @@ function finish(g){
 }
 function endFight(g){
  WXN=null;g.wx=g.wave>=CFG.WAVES?null:rollWx();
+ g.lanes.forEach(l=>{const sp=l.units.filter(u=>u.bs);if(sp.length){sp.forEach(u=>{const v=u.tot||0;l.stSold=(l.stSold||0)+v;if(v>(l.sbv||0)){l.sbv=v;l.sbn=uname(u);l.sbt=u.type;l.sbf=u.fac;}});l.units=l.units.filter(u=>!u.bs);}});
  g.lanes.forEach(l=>{l.enemies=[];l.units.forEach(u=>{u.x=u.cx*CFG.CELL+CFG.CELL/2;u.y=CFG.GRID_Y+u.cy*CFG.CELL+CFG.CELL/2;u.tp=0;u.hp=u.maxhp;u.cd=0;u.dead=false;u.rage=0;u.eff=null;u.stun=0;u.hits=0;u.sp=0;u.spf=0;u.mr=0;u.rt=0;});l.kingHp=Math.min(CFG.KING_HP,l.kingHp+CFG.KING_HP*0.03+1.5*l.king.r);(l.pl||[l]).forEach(P=>{if(g.insane&&l!==g.lanes[0])P.gold+=30+4*g.wave;P.gold+=CFG.BASE_INCOME+P.income;P.myth+=CFG.MYTH_PER_ROUND;});});
  g.history.push({wave:g.wave,hp:g.lanes.map(l=>l.kingHp),units:g.lanes.map(l=>l.units.length)});
  if(g.wave>=CFG.WAVES&&!CFG.ENDLESS){if(g.nofinal||g.final){finish(g);return;}g.relax=true;g.final=true;}
@@ -1285,6 +1306,7 @@ const Snd=(function(){
     elementar:{r:[110,130.8,98,123.5],a:[0,3,5,7,10,7,5,3],m:[0,3,7,10,12,10,7,3],lead:'triangle',fl:'sawtooth',bb:90,fb:134,hat:.05,kk:4,crack:1,vol:.03},
     mechanisch:{r:[98,98,116.5,87.3],a:[0,0,7,0,12,0,7,5],m:[0,0,7,0,12,0,10,7],lead:'square',fl:'square',bb:92,fb:128,hat:.07,kk:4,clank:1,vol:.03},
     schatten:{r:[82.4,87.3,82.4,73.4],a:[0,1,5,7,8,7,5,1],m:[0,1,5,8,12,8,5,1],lead:'triangle',fl:'triangle',bb:66,fb:106,hat:.03,kk:8,drone:1,vol:.05},
+    bau:{r:[130.8,164.8,196,146.8],a:[0,4,7,4,0,7,4,0],m:[0,4,7,9,7,4,2,0],lead:'triangle',fl:'square',bb:92,fb:124,hat:.03,kk:2,vol:.035},
     sturm:{r:[130.8,146.8,164.8,110],a:[0,4,7,11,7,4,0,7],m:[0,4,7,11,12,11,7,4],lead:'triangle',fl:'sine',bb:100,fb:142,hat:.03,kk:2,vol:.035},
     bone:{r:[73.4,82.4,65.4,87.3],a:[0,0,3,0,7,3,0,10],m:[0,3,7,3,0,-2,0,3],lead:'triangle',fl:'square',bb:70,fb:112,hat:.03,kk:4,toms:1,vol:.035},
     sold:{r:[98,123.5,110,82.4],a:[0,0,7,12,7,0,10,7],m:[0,3,7,12,10,7,3,0],lead:'square',fl:'sawtooth',bb:84,fb:128,hat:.05,kk:4,clank:1,vol:.035},
@@ -1423,6 +1445,18 @@ Object.assign(ART,{
  u_mechanisch_healer(c){cogA(c,32,34,15,'#c9a24a');blob(c,32,34,10,10,'#e3c872');eyes(c,32,34,4,2.8,0);poly(c,[[28,52],[36,52],[36,60],[28,60]],'#8896a8');},
  u_mechanisch_mage(c){poly(c,[[20,48],[44,48],[46,58],[18,58]],'#556377');[[42,11],[34,12],[26,13]].forEach(p=>blob(c,32,p[0],p[1],5,'#b87333'));blob(c,32,50,12,4,'#b87333');blob(c,32,14,9,9,'#9fe3ff');blob(c,32,14,4.5,4.5,'#fff');L2(c,20,10,10,4,1.6,'#9fe3ff');L2(c,44,10,54,4,1.6,'#9fe3ff');L2(c,22,20,10,24,1.6,'#9fe3ff');},
  u_mechanisch_spec(c){blob(c,24,44,12,14,'#8d9bb0');blob(c,24,30,9,8,'#a8b4c4');poly(c,[[17,28],[31,28],[31,32],[17,32]],'#ff4a4a');for(let i=-2;i<=2;i++)L2(c,34,36,60,36+i*9,1.8,'#e8eef6');},
+ u_bau_tank(c){poly(c,[[14,58],[14,22],[50,22],[50,58]],'#8a8f98');poly(c,[[12,22],[12,12],[18,12],[18,18],[24,18],[24,12],[30,12],[30,18],[34,18],[34,12],[40,12],[40,18],[46,18],[46,12],[52,12],[52,22]],'#a6abb4');poly(c,[[26,58],[26,40],[38,40],[38,58]],'#5a4028');L2(c,20,30,20,34,2.5,'#3a3f48');L2(c,44,30,44,34,2.5,'#3a3f48');blob(c,32,20,3,3,'#d9433f');},
+ u_bau_fighter(c){poly(c,[[10,58],[10,30],[54,30],[54,58]],'#a8763a');poly(c,[[6,32],[32,10],[58,32]],'#7a2a22');poly(c,[[26,58],[26,42],[38,42],[38,58]],'#4a3018');L2(c,16,40,24,40,2,'#5a3a1a');L2(c,40,40,48,40,2,'#5a3a1a');L2(c,32,10,32,2,2,'#c9c9d0');poly(c,[[32,2],[42,4],[32,7]],'#d9433f');},
+ u_bau_archer(c){poly(c,[[20,58],[20,26],[44,26],[44,58]],'#9a7a4a');poly(c,[[16,26],[16,16],[22,16],[22,22],[28,22],[28,16],[36,16],[36,22],[42,22],[42,16],[48,16],[48,26]],'#b8935a');poly(c,[[28,58],[28,44],[36,44],[36,58]],'#4a3018');L2(c,32,28,32,38,3,'#2a2018');L2(c,46,6,46,26,2.5,'#6a3a1a');L2(c,46,6,58,16,1.5,'#e8dcc0');},
+ u_bau_healer(c){poly(c,[[10,58],[10,28],[54,28],[54,58]],'#e8e0d0');poly(c,[[6,30],[32,10],[58,30]],'#c9bfa8');poly(c,[[26,58],[26,44],[38,44],[38,58]],'#6a5030');L2(c,32,30,32,42,5,'#d9433f');L2(c,26,36,38,36,5,'#d9433f');},
+ u_bau_mage(c){poly(c,[[18,58],[18,30],[46,30],[46,58]],'#6a4a8a');poly(c,[[12,32],[32,2],[52,32]],'#3a2a6a');blob(c,32,18,3,3,'#ffe27a');blob(c,26,24,1.6,1.6,'#ffe27a');blob(c,38,12,1.6,1.6,'#ffe27a');poly(c,[[27,58],[27,44],[37,44],[37,58]],'#2a1a3a');blob(c,32,38,4,4,'#9ad4ec');},
+ u_bau_spec(c){poly(c,[[8,58],[8,28],[56,28],[56,58]],'#7a6a5a');poly(c,[[6,30],[58,30],[52,22],[12,22]],'#5a4a3a');poly(c,[[44,22],[44,6],[50,6],[50,22]],'#4a4a52');blob(c,47,3,4,3,'#b8b8c0');poly(c,[[16,58],[16,42],[30,42],[30,58]],'#3a2a1a');blob(c,42,44,6,6,'#ff8a2c');blob(c,42,44,3,3,'#ffe27a');},
+ u_bs_tank(c){blob(c,32,44,12,15,'#8a6a3a');blob(c,32,24,10,10,'#e0b890');poly(c,[[21,22],[32,8],[43,22]],'#8a8f98');poly(c,[[8,30],[22,30],[22,50],[15,56],[8,50]],'#c9a24a');eyes(c,32,25,4.5,3,0);mouth(c,32,31,3,false);},
+ u_bs_fighter(c){blob(c,32,44,11,15,'#6a8a3a');blob(c,32,24,10,10,'#e0b890');blob(c,32,14,12,4,'#d9b24a');L2(c,46,6,46,56,2.5,'#6a3a1a');L2(c,40,10,52,10,2.5,'#c9c9d0');L2(c,40,10,40,18,2,'#c9c9d0');L2(c,52,10,52,18,2,'#c9c9d0');eyes(c,32,25,4.5,3,0);mouth(c,32,31,3,true);},
+ u_bs_archer(c){blob(c,28,44,10,15,'#5a7a4a');blob(c,28,24,9,9,'#e0b890');poly(c,[[18,20],[28,8],[38,20]],'#8a6a3a');L2(c,42,10,42,56,2.5,'#6a3a1a');L2(c,22,38,48,26,2,'#e8dcc0');eyes(c,28,25,4.2,3,0);},
+ u_bs_healer(c){blob(c,32,44,11,15,'#e8e0d0');blob(c,32,24,10,10,'#e0b890');blob(c,32,14,11,4,'#e8e0d0');L2(c,32,36,32,52,4,'#d9433f');L2(c,24,44,40,44,4,'#d9433f');eyes(c,32,25,4.5,3,0);mouth(c,32,31,3,true);},
+ u_bs_mage(c){blob(c,32,44,12,15,'#6a4a8a');blob(c,32,24,10,10,'#e0b890');poly(c,[[18,22],[32,0],[46,22]],'#3a2a6a');L2(c,46,14,46,56,2.5,'#6a3a1a');blob(c,46,12,4,4,'#9ad4ec');eyes(c,32,26,4.5,3,0);mouth(c,32,32,3,true);},
+ u_bs_spec(c){blob(c,32,44,11,15,'#7a5a3a');blob(c,32,24,10,10,'#e0b890');blob(c,32,15,11,4,'#4a4a52');L2(c,46,22,46,52,2.5,'#6a3a1a');blob(c,46,18,5,6,'#ff8a2c');blob(c,46,17,2.5,3,'#ffe27a');eyes(c,32,25,4.5,3,0);mouth(c,32,31,3,false);},
  u_sturm_tank(c){blob(c,32,44,15,15,'#9ad4ec');poly(c,[[6,26],[22,36],[20,56],[8,44]],'#e8f6ff');poly(c,[[58,26],[42,36],[44,56],[56,44]],'#e8f6ff');blob(c,32,24,10,10,'#e8f6ff');poly(c,[[32,26],[40,30],[32,34]],'#e9b949');eyes(c,32,22,5,3.5,0);L2(c,24,50,40,50,2.5,'#5ec8f0');},
  u_sturm_fighter(c){blob(c,32,42,12,15,'#4a7ab0');blob(c,32,22,10,10,'#e0b890');poly(c,[[22,18],[10,10],[22,24]],'#e8f6ff');poly(c,[[42,18],[54,10],[42,24]],'#e8f6ff');L2(c,46,12,52,50,3.5,'#c8d0dc');L2(c,44,46,56,46,3,'#5ec8f0');eyes(c,32,22,5,3.5,0);mouth(c,32,29,4,true);},
  u_sturm_archer(c){blob(c,28,44,11,15,'#3a8aa0');blob(c,28,24,9,9,'#e0b890');poly(c,[[18,22],[10,14],[20,28]],'#e8f6ff');poly(c,[[38,22],[46,14],[36,28]],'#e8f6ff');L2(c,42,10,42,56,3,'#e8f6ff');L2(c,22,38,50,28,2.5,'#c9c9d0');blob(c,52,27,2.5,2.5,'#5ec8f0');eyes(c,28,24,4.5,3.2,0);},
@@ -1478,7 +1512,7 @@ const EMBF={
  lastgasp(c,x,y,k){poly(c,[[x-5,y-7],[x-1,y-1],[x-7,y+1]],k);poly(c,[[x+5,y-7],[x+1,y-1],[x+7,y+1]],k);blob(c,x,y+3,3,3,k);},
  regen(c,x,y,k){blob(c,x,y,3.6,7,k);L2(c,x,y-6,x,y+6,1.1,'#143018');L2(c,x,y,x+3,y-3,1,'#143018');}
 };
-const FACC={sturm:'#5ec8f0',bone:'#cfc6a8',sold:'#d9b24a',metal:'#e8423a',natur:'#9be26a',elementar:'#ff9a3c',mechanisch:'#ffd34a',schatten:'#c78bff',bestien:'#ffb86b'};
+const FACC={bau:'#c9a46a',sturm:'#5ec8f0',bone:'#cfc6a8',sold:'#d9b24a',metal:'#e8423a',natur:'#9be26a',elementar:'#ff9a3c',mechanisch:'#ffd34a',schatten:'#c78bff',bestien:'#ffb86b'};
 function drawEmb(c,sg,f,k){const col=k==='b'?'#8fe3ff':FACC[f]||'#fff';c.save();c.translate(50,14);c.scale(1.3,1.3);c.translate(-50,-14);blob(c,50,14,10.5,10.5,'rgba(10,12,20,.95)');A2(c,50,14,10.5,0,6.3,1.8,col);const fn=EMBF[sg];if(fn)fn(c,50,14,col);c.restore();}
 Object.keys(BRF).forEach(f=>Object.keys(BRF[f]).forEach(t=>['a','b'].forEach(k=>{const key='b_'+f+'_'+t+'_'+k;ART[key]=c=>{const u=ART['u_'+f+'_'+t];if(u)u(c);drawEmb(c,BRF[f][t][k].sg,f,k);};})));
 Object.assign(ART,{
@@ -1660,6 +1694,7 @@ const LEX_MERCS=[
 ];
 
 const FAC_TXT={
+ bau:'Endloser Nachschub: Du baust keine Einheiten, sondern Gebäude. Sie greifen nicht an, halten aber viel aus und spawnen im Kampf immer wieder Bauern direkt neben sich, ohne Obergrenze pro Gebäude (insgesamt höchstens 40 Bauern). Auf der höchsten Stufe spawnt jedes Gebäude zwei Bauern auf einmal. Die Bauern verschwinden am Ende jeder Welle, die Gebäude bleiben. Das Wachhaus zieht Gegner auf sich. Höhere Stufen spawnen schneller und stärkere Bauern.',
  sturm:'Aufwind: Jede Einheit des Himmelsvolks weicht dem ersten Treffer jeder Welle aus. Dazu sind alle Einheiten flink: die Windreiter schlagen besonders schnell zu, der Windsänger heilt alle in der Nähe und der Blitzrufer trifft Gruppen.',
  bone:'Wiederkehr: Jede gefallene Einheit der Knochenhorde steht einmal pro Welle mit 35 % Leben wieder auf. Dafür sind alle Einheiten billiger und zerbrechlicher. Flächenschaden und kurze Kämpfe sind die Schwäche, der Ghul vergiftet und der Knochenwall zieht Gegner auf sich.',
  sold:'Geldgier: Je mehr Gold du auf der Hand hast, desto mehr Schaden machen alle deine Einheiten: +1 % pro 6 Gold Vermögen, höchstens +60 %. Vermögen ist dein Gold plus 46 % vom Wert deiner Einheiten: Wer spart, bekommt mehr Bonus als wer alles ausgibt. Der aktuelle Bonus steht neben deinem Gold. Der Kopfgeldjäger jagt Verwundete, der Pulvermeister sprengt Gruppen.',
@@ -2033,7 +2068,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-60)));}catch(_){}
 }
 
-const VERSION='2.081',VNAME='Große Balance';
+const VERSION='2.082',VNAME='Schildbürger';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2193,6 +2228,7 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.082 · Schildbürger',['Neues Volk Schildbürger (Idee von dir): du baust Gebäude, die im Kampf unendlich Bauern spawnen','Gebäude greifen nicht an, halten viel aus; höchste Stufe spawnt zwei Bauern auf einmal','Frei spielbar, Balance folgt']],
  ['2.081 · Große Balance',['Balance-Test mit je ca. 216 Partien pro Volk in 1 gegen 1 und ca. 120 in 2 gegen 2: alle 10 Völker zwischen 44 und 56 Prozent','Feintuning: Knochenhorde etwas schwächer, Söldnerbund etwas stärker, in 2 gegen 2 Verschmelzer etwas schwächer und Mechaniker etwas stärker']],
  ['2.080 · Sturm und Knochen',['Zwei neue Völker: Sturmreiter (weichen dem ersten Treffer jeder Welle aus) und Knochenhorde (gefallene Einheiten stehen einmal pro Welle wieder auf)','Je 6 Einheiten mit eigenen Bildern, Zweigen ab Stufe 3 und Musik','Frei spielbar, Einbau ins Level-System nach den Tests']],
  ['2.079 · Söldnerbund und Goldanzeige',['Neues Volk Söldnerbund (Idee von dir): je mehr Gold du hast, desto mehr Schaden (+1% pro 6 Gold Vermögen, höchstens +60%)','Gold und Holz stehen jetzt immer sichtbar oben im Spielfeld, größer und nie mehr von Menü oder Fenstern verdeckt']],
