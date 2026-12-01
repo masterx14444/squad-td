@@ -310,7 +310,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.079</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.080</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -373,6 +373,22 @@ const FACTIONS={
    healer:{name:'Hornbock',names:['Hornbock','Kampfbock','Donnerbock'],tag:'Team +25% Schaden',cost:50,hp:90,dmg:0,rate:2.0,range:75,kind:'buff'},
    mage:{name:'Schamane',names:['Schamane','Geisterrufer','Urahn'],tag:'Magie, trifft auch Gegner daneben',cost:54,hp:70,dmg:19,rate:1.6,range:80,aoe:18},
    spec:{name:'Wildeber',names:['Wildeber','Kampfkeiler','Urkeiler'],tag:'Zäher Kämpfer: bis +50% Schaden bei wenig Leben',cost:38,fury:0.5,hp:140,dmg:12,rate:0.9,range:26}}},
+ sturm:{name:'Sturmreiter',style:'Windgeister und Himmelskrieger: schwer zu treffen, schnell und beweglich.',passive:'Aufwind: Jede Einheit weicht dem ersten Treffer jeder Welle aus.',
+  units:{
+   tank:{name:'Wolkenwächter',names:['Wolkenwächter','Sturmriese','Himmelsbollwerk'],tag:'Breite Schwingen: zieht Gegner auf sich',cost:30,hp:280,dmg:10,rate:1.2,range:24,dr:0.05,taunt:1},
+   fighter:{name:'Sturmklinge',names:['Sturmklinge','Windschneider','Orkanklinge'],tag:'Blitzschnelle Hiebe mit 12% Chance auf doppelten Schaden',cost:34,hp:105,dmg:17,rate:0.8,range:26,crit:0.12},
+   archer:{name:'Windschütze',names:['Windschütze','Sturmbogner','Himmelsjäger'],tag:'Pfeile mit dem Wind: große Reichweite',cost:46,hp:66,dmg:20,rate:1.0,range:105},
+   healer:{name:'Windsänger',names:['Windsänger','Sturmsänger','Himmelssänger'],tag:'Heilender Wind: heilt alle in der Nähe',cost:50,hp:78,dmg:0,heal:12.5,rate:1.6,range:80,kind:'areaheal'},
+   mage:{name:'Blitzrufer',names:['Blitzrufer','Donnerrufer','Sturmherr'],tag:'Blitzschlag: Flächenschaden mit langer Ladezeit',cost:58,hp:55,dmg:29,rate:1.8,range:85,aoe:20},
+   spec:{name:'Windreiter',names:['Windreiter','Sturmreiter','Wolkenreiter'],tag:'Reitet voran: sehr schnelle Hiebe',cost:40,hp:110,dmg:15.5,rate:0.72,range:26}}},
+ bone:{name:'Knochenhorde',style:'Billige Untote in Massen: was fällt, steht wieder auf.',passive:'Wiederkehr: Jede gefallene Einheit steht einmal pro Welle mit 40 Prozent Leben wieder auf.',
+  units:{
+   tank:{name:'Knochenwall',names:['Knochenwall','Schädelwall','Beinhaus-Koloss'],tag:'Haufen aus Schädeln und Rippen: zieht Gegner auf sich',cost:26,hp:235,dmg:7,rate:1.2,range:24,dr:0.05,taunt:1},
+   fighter:{name:'Skelettkrieger',names:['Skelettkrieger','Knochenritter','Todesritter'],tag:'Rostige Klinge, endlose Geduld',cost:28,hp:85,dmg:13.5,rate:0.85,range:26},
+   archer:{name:'Knochenschütze',names:['Knochenschütze','Totenjäger','Grabschütze'],tag:'Schießt mit Rippenbögen aus der Ferne',cost:38,hp:55,dmg:15,rate:1.0,range:100},
+   healer:{name:'Knochenflicker',names:['Knochenflicker','Leichenflicker','Seelenflicker'],tag:'Näht Verbündete wieder zusammen',cost:44,hp:70,dmg:0,heal:14,rate:1.7,range:75},
+   mage:{name:'Knochenmagier',names:['Knochenmagier','Totenbeschwörer','Lich'],tag:'Totenfeuer: Flächenschaden mit langer Ladezeit',cost:52,hp:45,dmg:24,rate:1.8,range:85,aoe:22},
+   spec:{name:'Ghul',names:['Ghul','Leichenfresser','Seuchen-Ghul'],tag:'Fauliger Biss: vergiftet das Ziel',cost:34,hp:130,dmg:12,rate:1.0,range:26,poison:1}}},
  sold:{name:'Söldnerbund',style:'Harte Jungs, die für Geld alles machen: je mehr Gold, desto mehr Schaden.',passive:'Geldgier: Je mehr Gold du auf der Hand hast, desto mehr Schaden machen alle deine Einheiten: +1 Prozent pro 6 Gold Vermögen, höchstens +60 Prozent. Als Vermögen zählen dein Gold und 42 Prozent vom Wert deiner Söldnerbund-Einheiten. Wer spart, schlägt härter zu.',
   units:{
    tank:{name:'Leibwächter',names:['Leibwächter','Hausmeister','Eiserner Leibwächter'],tag:'Harter Brocken: nimmt 8% weniger Schaden',cost:32,hp:300,dmg:8,rate:1.2,range:24,dr:0.08},
@@ -422,7 +438,7 @@ CFG.KING_DMG=30;CFG.KING_RATE=1;CFG.KING_RANGE=100;CFG.KING_MAX=5;
 CFG.ENDLESS=false;CFG.MINE_MAX=5;CFG.W_MAX=5;CFG.TRIP=13;CFG.CARRY_G=4;CFG.CARRY_W=2;CFG.W_SPD_STEP=0.22;CFG.W_SPD_MAX=3;CFG.BUILD_TIME=45;CFG.ENRAGE=[[40,1.4],[35,1.25],[30,1.1]];
 CFG.MAX_LVL=5;CFG.LVL_BONUS=0.5;
 function uname(u){return udef(u).names[u.lvl>=5?2:u.lvl>=3?1:0];}
-let M4F=false;const FM4={"bestien": {"hp": 0.87, "dmg": 0.85}, "schatten": {"hp": 1.04, "dmg": 1.05}, "natur": {"hp": 1.1, "dmg": 1.12}, "elementar": {"hp": 1.04, "dmg": 1.06}, "fusion": {"hp": 1.12, "dmg": 1.14}, "metal": {"hp": 0.97, "dmg": 0.96}, "sold": {"hp": 1, "dmg": 1}};
+let M4F=false;const FM4={"bestien": {"hp": 0.87, "dmg": 0.85}, "schatten": {"hp": 1.04, "dmg": 1.05}, "natur": {"hp": 1.1, "dmg": 1.12}, "elementar": {"hp": 1.04, "dmg": 1.06}, "fusion": {"hp": 1.12, "dmg": 1.14}, "metal": {"hp": 0.96, "dmg": 0.95}, "sold": {"hp": 1.04, "dmg": 1.04}, "sturm": {"hp": 1.05, "dmg": 1.05}, "bone": {"hp": 1.05, "dmg": 1.04}};
 function ustats0(u){const d=udef(u),f=M4F&&FM4[u.fac]||null,m=1+CFG.LVL_BONUS*(u.lvl-1),evo=(u.lvl>=3?1:0)+(u.lvl>=5?1:0);
  return{maxhp:Math.round(d.hp*m*(f?f.hp:1)),dmg:d.dmg*m*(f?f.dmg:1),heal:d.heal?d.heal*m*(f?f.dmg:1):0,rate:d.rate*Math.pow(0.88,evo),range:d.range+(d.range>30?evo*6:0)+(u.fac==='mechanisch'&&d.range>30?15:0)};}
 const BR={
@@ -457,6 +473,8 @@ const SG={
  lastgasp:'Letzter Atem: beim Tod Flächenschaden um die Einheit herum',
  regen:'Zähigkeit: regeneriert 1,5% Leben pro Sekunde'
 };
+BRF.sturm={tank:{a:{n:'Sturmmauer',hp:.3,th:.3},b:{n:'Windstoß',dmg:.4,aoe:30}},fighter:{a:{n:'Orkanhieb',dmg:.3,cr:.15},b:{n:'Wirbelwind',dmg:.2,aoe:26}},archer:{a:{n:'Falkenauge',dmg:.4,range:18},b:{n:'Pfeilregen',dmg:.2,aoe:28}},healer:{a:{n:'Frühlingswind',heal:.4,hp:.3},b:{n:'Rückenwind',rate:.25,range:25}},mage:{a:{n:'Kettenblitz',dmg:.4,range:15},b:{n:'Gewitterfront',dmg:.1,aoe:34}},spec:{a:{n:'Sturzflug',dmg:.3,ex:.4},b:{n:'Windhose',dmg:.15,aoe:30,hp:.2}}};
+BRF.bone={tank:{a:{n:'Knochenpanzer',hp:.3,th:.3},b:{n:'Rippenstachel',dmg:.4,aoe:30}},fighter:{a:{n:'Henkersklinge',dmg:.3,cr:.15},b:{n:'Sensenmann',dmg:.25,ex:.8}},archer:{a:{n:'Giftpfeil',dmg:.4,range:18},b:{n:'Pfeilsturm',dmg:.2,aoe:28}},healer:{a:{n:'Seelenfaden',heal:.4,hp:.3},b:{n:'Totenwind',rate:.25,range:25}},mage:{a:{n:'Seelenblitz',dmg:.4,range:15},b:{n:'Seuchenwolke',dmg:.1,aoe:34}},spec:{a:{n:'Pestbiss',dmg:.3,ex:.4},b:{n:'Leichenhaufen',dmg:.15,aoe:30,hp:.2}}};
 BRF.sold={tank:{a:{n:'Eiserner Vertrag',hp:.3,th:.3},b:{n:'Schutzgeld',dmg:.4,aoe:30}},fighter:{a:{n:'Prämienjäger',dmg:.3,cr:.15},b:{n:'Meuchler',dmg:.25,ex:.8}},archer:{a:{n:'Scharfschütze',dmg:.4,range:18},b:{n:'Streufeuer',dmg:.2,aoe:28}},healer:{a:{n:'Feldlazarett',heal:.4,hp:.3},b:{n:'Stimulanz',rate:.25,range:25}},mage:{a:{n:'Sprengsold',dmg:.4,range:15},b:{n:'Flächenbrand',dmg:.1,aoe:34}},spec:{a:{n:'Kopfjäger',dmg:.3,ex:.4},b:{n:'Rotte',dmg:.15,aoe:30,hp:.2}}};
 BRF.metal={tank:{a:{n:'Wall of Death',hp:.3,th:.3},b:{n:'Circle Pit',dmg:.4,aoe:30}},fighter:{a:{n:'Stagediver',dmg:.3,cr:.15},b:{n:'Pit-Berserker',dmg:.25,ex:.8}},archer:{a:{n:'Feedback',dmg:.2,aoe:28},b:{n:'Solo-Held',dmg:.4,range:18}},healer:{a:{n:'Doppelbass',rate:.25,range:25},b:{n:'Bühnenkraft',hp:.3,range:25}},mage:{a:{n:'Kreischen',dmg:.4,range:15},b:{n:'Schallmauer',dmg:.1,aoe:34}},spec:{a:{n:'Tieftöner',dmg:.3,ex:.4},b:{n:'Basswand',dmg:.15,aoe:30,hp:.2}}};
 BRF.fusion={tank:{a:{n:'Felsenpanzer',hp:.3,th:.3},b:{n:'Erdbrecher',dmg:.4,aoe:30}},fighter:{a:{n:'Flammenherz',dmg:.4,bn:.7},b:{n:'Funkenschleuder',dmg:.15,aoe:30,cr:.15}},archer:{a:{n:'Giftregen',dmg:.2,aoe:28,bn:.5},b:{n:'Scharfspore',dmg:.4,range:18}},healer:{a:{n:'Lichtquell',hp:.3,range:25},b:{n:'Taktgeber',rate:.25,range:20}}};
@@ -559,6 +577,8 @@ const UT={
  mechanisch:{tank:['wucht','schwer'],fighter:['wucht','schwer'],archer:['stich','schwer'],healer:['magie','schwer'],mage:['magie','schwer'],spec:['stich','schwer']},
  schatten:{tank:['wucht','arkan'],fighter:['stich','leicht'],archer:['magie','leicht'],healer:['magie','arkan'],mage:['magie','arkan'],spec:['stich','leicht']},
  bestien:{tank:['wucht','schwer'],fighter:['wucht','leicht'],archer:['stich','leicht'],healer:['stich','schwer'],mage:['magie','leicht'],spec:['wucht','schwer']},
+ sturm:{tank:['wucht','schwer'],fighter:['stich','leicht'],archer:['stich','leicht'],healer:['magie','leicht'],mage:['magie','arkan'],spec:['stich','leicht']},
+ bone:{tank:['wucht','schwer'],fighter:['stich','leicht'],archer:['stich','leicht'],healer:['magie','leicht'],mage:['magie','arkan'],spec:['wucht','leicht']},
  sold:{tank:['wucht','schwer'],fighter:['stich','leicht'],archer:['stich','leicht'],healer:['magie','leicht'],mage:['magie','schwer'],spec:['stich','schwer']},
  metal:{tank:['wucht','schwer'],fighter:['wucht','leicht'],archer:['magie','leicht'],healer:['wucht','leicht'],mage:['magie','arkan'],spec:['wucht','leicht']},
  fusion:{tank:['wucht','schwer'],fighter:['wucht','arkan'],archer:['magie','leicht'],healer:['magie','leicht']}
@@ -735,13 +755,13 @@ const WEATHER={
 };
 let WXN=null;
 function rollWx(){return Math.random()<0.5?Object.keys(WEATHER)[Math.floor(Math.random()*5)]:null;}
-function startFight(g){
+function startFight(g){g.lanes.forEach(l=>l.units.forEach(u=>{if(u.fac==='sturm')u.bk=1;u.rv=0;}));
  if(g.phase!=='build')return;
  WXN=(g.wx&&!g.endless)?WEATHER[g.wx]:null;
  if((g.cards&&g.cards.pick==null)||(g.cards2&&g.cards2.pick==null))return;
  g.lanes.forEach(l=>{l.bossLeak=0;l.bf=l.bf||[];if(g.insane&&l!==g.lanes[0]&&!l.insBf){l.insBf=1;l.bf.push({k:'dmg',v:.6,left:999},{k:'hp',v:.8,left:999},{k:'rate',v:.2,left:999});}l.units.forEach(u=>{u.bfs=l.bf;if(l.bf.length){const s=ustats(u);u.maxhp=s.maxhp;u.hp=s.maxhp;}});});
  if(g.relax){g.relax=false;g.endless=true;g.wave++;g.endT=0;g.spawnT=g.final?3:2.5;g.aiT=0;g.lanes.forEach(l=>{l.enemies=[];l.pendingIn=[];l.units.forEach(u=>{u.dealt=0;u.taken=0;u.mr=1;u.tp=0;u.rt=0;});});g.phase='fight';g.fightT=0;g.lanes.forEach(l=>{l.kg=0;});return;}
- g.wave++;g.lanes.forEach(l=>{(l.pl||[l]).forEach(P=>{P.loot=0;P.lost=0;});});g.lanes.forEach(l=>l.units.forEach(u=>{u.dealt=0;u.taken=0;u.mr=1;u.sh=(udef(u).shield||0)+((ubr(u)||{}).sh||0)*ustats(u).maxhp+(((ubr(u)||{}).sg==='ward')?0.25*ustats(u).maxhp:0);u.bk=((ubr(u)||{}).sg==='blk')?1:0;}));const info=waveInfo(g.wave),k=KINDS[info.kind];
+ g.wave++;g.lanes.forEach(l=>{(l.pl||[l]).forEach(P=>{P.loot=0;P.lost=0;});});g.lanes.forEach(l=>l.units.forEach(u=>{u.dealt=0;u.taken=0;u.mr=1;u.sh=(udef(u).shield||0)+((ubr(u)||{}).sh||0)*ustats(u).maxhp+(((ubr(u)||{}).sg==='ward')?0.25*ustats(u).maxhp:0);u.bk=((ubr(u)||{}).sg==='blk'||u.fac==='sturm')?1:0;u.rv=0;}));const info=waveInfo(g.wave),k=KINDS[info.kind];
  const dk={easy:0.85,normal:1.2,hard:1.4}[g.diff||'normal'],hpM=(1+CFG.HP_SCALE*(g.wave-1))*dk*({easy:1.1,normal:1.25,hard:1.3}[g.diff||'normal'])*(g.diff==='easy'?1:1+0.048*Math.max(0,Math.min(g.wave,14)-3))*(g.wave>15?1+0.07*(g.wave-15):1)*(g.m4?1.15:1)*(g.dhp||1),dmM=(1+CFG.DMG_SCALE*(g.wave-1))*(dk>1.2?1.12:dk>1?1.05:dk<1?0.9:1);
  g.lanes.forEach(lane=>{
   lane.enemies=[];const HH=lane.pl?2:1;let i=0;
@@ -956,7 +976,7 @@ function step(g,dt){
    if(e.fx>0)e.fx-=dt;
   }
   {const E=lane.enemies.filter(e=>e.hp>0);sep(E,erad,dt);E.forEach(e=>{if(!e.air&&e.y>CFG.GRID_Y+CFG.GRID_H*CFG.CELL&&e.y<CFG.ZONE_Y)e.x=Math.max(CFG.CORR_X0,Math.min(CFG.CORR_X1,e.x));else e.x=Math.max(4,Math.min(CFG.LANE_W-4,e.x));});}
-  lane.units.forEach(u=>{if(u.hp<=0&&!u.dead){u.dead=true;{const b2=ubr(u);if(b2&&b2.sg==='lastgasp'){const mh=ustats(u).maxhp;for(const e of lane.enemies)if(e.hp>0&&Math.hypot(e.x-u.x,e.y-u.y)<=42)dealDmg(e,Math.max(20,mh*0.5),false);}}if(u.fac==='bestien')lane.units.forEach(o=>{if(!o.dead&&o!==u)o.rage=Math.max(o.rage||0,4);});}});
+  lane.units.forEach(u=>{if(u.hp<=0&&!u.dead&&u.fac==='bone'&&!u.rv){u.rv=1;u.hp=ustats(u).maxhp*0.4;u.stun=Math.max(u.stun||0,0.7);return;}if(u.hp<=0&&!u.dead){u.dead=true;{const b2=ubr(u);if(b2&&b2.sg==='lastgasp'){const mh=ustats(u).maxhp;for(const e of lane.enemies)if(e.hp>0&&Math.hypot(e.x-u.x,e.y-u.y)<=42)dealDmg(e,Math.max(20,mh*0.5),false);}}if(u.fac==='bestien')lane.units.forEach(o=>{if(!o.dead&&o!==u)o.rage=Math.max(o.rage||0,4);});}});
   const keep=[];
   for(const e of lane.enemies){
    if(g.insane&&lane!==g.lanes[0]&&!e.merc&&e.hp>0&&e.y>=CFG.ZONE_Y-6&&!e.lk){e.hp=0;e.lk=1;}
@@ -1265,6 +1285,8 @@ const Snd=(function(){
     elementar:{r:[110,130.8,98,123.5],a:[0,3,5,7,10,7,5,3],m:[0,3,7,10,12,10,7,3],lead:'triangle',fl:'sawtooth',bb:90,fb:134,hat:.05,kk:4,crack:1,vol:.03},
     mechanisch:{r:[98,98,116.5,87.3],a:[0,0,7,0,12,0,7,5],m:[0,0,7,0,12,0,10,7],lead:'square',fl:'square',bb:92,fb:128,hat:.07,kk:4,clank:1,vol:.03},
     schatten:{r:[82.4,87.3,82.4,73.4],a:[0,1,5,7,8,7,5,1],m:[0,1,5,8,12,8,5,1],lead:'triangle',fl:'triangle',bb:66,fb:106,hat:.03,kk:8,drone:1,vol:.05},
+    sturm:{r:[130.8,146.8,164.8,110],a:[0,4,7,11,7,4,0,7],m:[0,4,7,11,12,11,7,4],lead:'triangle',fl:'sine',bb:100,fb:142,hat:.03,kk:2,vol:.035},
+    bone:{r:[73.4,82.4,65.4,87.3],a:[0,0,3,0,7,3,0,10],m:[0,3,7,3,0,-2,0,3],lead:'triangle',fl:'square',bb:70,fb:112,hat:.03,kk:4,toms:1,vol:.035},
     sold:{r:[98,123.5,110,82.4],a:[0,0,7,12,7,0,10,7],m:[0,3,7,12,10,7,3,0],lead:'square',fl:'sawtooth',bb:84,fb:128,hat:.05,kk:4,clank:1,vol:.035},
     metal:{r:[82.4,98,110,73.4],a:[0,0,7,0,10,7,0,12],m:[0,3,7,10,12,10,7,3],lead:'sawtooth',fl:'sawtooth',bb:96,fb:150,hat:.06,kk:4,dk:1,pow:1,vol:.04},
     bestien:{r:[110,110,123.5,98],a:[0,5,7,5,0,7,10,7],m:[0,5,7,10,12,10,7,5],lead:'triangle',fl:'sawtooth',bb:88,fb:142,hat:.03,kk:3,horn:1,toms:1,vol:.03}
@@ -1401,6 +1423,18 @@ Object.assign(ART,{
  u_mechanisch_healer(c){cogA(c,32,34,15,'#c9a24a');blob(c,32,34,10,10,'#e3c872');eyes(c,32,34,4,2.8,0);poly(c,[[28,52],[36,52],[36,60],[28,60]],'#8896a8');},
  u_mechanisch_mage(c){poly(c,[[20,48],[44,48],[46,58],[18,58]],'#556377');[[42,11],[34,12],[26,13]].forEach(p=>blob(c,32,p[0],p[1],5,'#b87333'));blob(c,32,50,12,4,'#b87333');blob(c,32,14,9,9,'#9fe3ff');blob(c,32,14,4.5,4.5,'#fff');L2(c,20,10,10,4,1.6,'#9fe3ff');L2(c,44,10,54,4,1.6,'#9fe3ff');L2(c,22,20,10,24,1.6,'#9fe3ff');},
  u_mechanisch_spec(c){blob(c,24,44,12,14,'#8d9bb0');blob(c,24,30,9,8,'#a8b4c4');poly(c,[[17,28],[31,28],[31,32],[17,32]],'#ff4a4a');for(let i=-2;i<=2;i++)L2(c,34,36,60,36+i*9,1.8,'#e8eef6');},
+ u_sturm_tank(c){blob(c,32,44,15,15,'#9ad4ec');poly(c,[[6,26],[22,36],[20,56],[8,44]],'#e8f6ff');poly(c,[[58,26],[42,36],[44,56],[56,44]],'#e8f6ff');blob(c,32,24,10,10,'#e8f6ff');poly(c,[[32,26],[40,30],[32,34]],'#e9b949');eyes(c,32,22,5,3.5,0);L2(c,24,50,40,50,2.5,'#5ec8f0');},
+ u_sturm_fighter(c){blob(c,32,42,12,15,'#4a7ab0');blob(c,32,22,10,10,'#e0b890');poly(c,[[22,18],[10,10],[22,24]],'#e8f6ff');poly(c,[[42,18],[54,10],[42,24]],'#e8f6ff');L2(c,46,12,52,50,3.5,'#c8d0dc');L2(c,44,46,56,46,3,'#5ec8f0');eyes(c,32,22,5,3.5,0);mouth(c,32,29,4,true);},
+ u_sturm_archer(c){blob(c,28,44,11,15,'#3a8aa0');blob(c,28,24,9,9,'#e0b890');poly(c,[[18,22],[10,14],[20,28]],'#e8f6ff');poly(c,[[38,22],[46,14],[36,28]],'#e8f6ff');L2(c,42,10,42,56,3,'#e8f6ff');L2(c,22,38,50,28,2.5,'#c9c9d0');blob(c,52,27,2.5,2.5,'#5ec8f0');eyes(c,28,24,4.5,3.2,0);},
+ u_sturm_healer(c){blob(c,32,34,20,20,'rgba(190,235,255,.3)');blob(c,32,40,12,15,'#e8f6ff');blob(c,32,22,10,10,'#e0b890');L2(c,10,30,22,34,2,'#9ad4ec');L2(c,8,38,24,40,2,'#9ad4ec');L2(c,54,30,42,34,2,'#9ad4ec');L2(c,56,38,40,40,2,'#9ad4ec');eyes(c,32,22,5,3.5,0);mouth(c,32,28,3,true);},
+ u_sturm_mage(c){blob(c,32,44,13,16,'#2a3a6a');blob(c,32,24,10,10,'#e0b890');poly(c,[[20,22],[26,4],[32,16],[38,4],[44,22]],'#2a3a6a');poly(c,[[48,8],[42,24],[48,22],[44,40]],'#ffe27a');blob(c,32,44,6,3,'#5ec8f0');eyes(c,32,24,5,3.5,0);mouth(c,32,30,3,true);},
+ u_sturm_spec(c){blob(c,24,40,16,11,'#e8f6ff');poly(c,[[8,36],[2,26],[14,32]],'#e8f6ff');poly(c,[[10,46],[2,56],[16,50]],'#9ad4ec');blob(c,38,28,8,12,'#4a7ab0');blob(c,40,14,8,8,'#e0b890');L2(c,48,10,56,48,3,'#c8d0dc');eyes(c,40,14,4,3,0);},
+ u_bone_tank(c){blob(c,32,46,17,14,'#cfc6a8');for(let i=0;i<4;i++)L2(c,18+i*9,38,18+i*9,56,3,'#a89f80');blob(c,32,24,11,11,'#e8e2cc');blob(c,27,23,3.5,4,'#2a2a30');blob(c,37,23,3.5,4,'#2a2a30');L2(c,27,32,37,32,2,'#2a2a30');blob(c,14,40,6,6,'#e8e2cc');blob(c,50,40,6,6,'#e8e2cc');},
+ u_bone_fighter(c){blob(c,32,44,9,15,'#cfc6a8');for(let i=0;i<3;i++)L2(c,25,36+i*6,39,36+i*6,2,'#a89f80');blob(c,32,22,9,9,'#e8e2cc');blob(c,28,21,2.5,3,'#2a2a30');blob(c,36,21,2.5,3,'#2a2a30');L2(c,44,8,50,52,3.5,'#8a8f98');L2(c,42,48,56,48,3,'#6a4a2a');blob(c,32,12,10,3,'#6a6f78');},
+ u_bone_archer(c){blob(c,28,44,8,15,'#cfc6a8');blob(c,28,24,9,9,'#e8e2cc');blob(c,24,23,2.5,3,'#2a2a30');blob(c,32,23,2.5,3,'#2a2a30');for(let i=0;i<3;i++)L2(c,22,38+i*6,34,38+i*6,2,'#a89f80');L2(c,42,10,42,56,3,'#a89f80');L2(c,22,40,52,28,2.2,'#c9c9d0');blob(c,52,27,2.5,2.5,'#7a9a5a');},
+ u_bone_healer(c){blob(c,32,44,11,15,'#6a6a58');blob(c,32,24,10,10,'#e8e2cc');blob(c,28,23,2.8,3.5,'#2a2a30');blob(c,36,23,2.8,3.5,'#2a2a30');poly(c,[[20,22],[32,6],[44,22]],'#4a4a3a');L2(c,24,40,40,52,1.6,'#e8e2cc');L2(c,40,40,24,52,1.6,'#e8e2cc');blob(c,32,46,3,3,'#7ad48a');blob(c,16,34,3,3,'#7ad48a');},
+ u_bone_mage(c){blob(c,32,44,13,16,'#2a2a3a');blob(c,32,24,10,10,'#e8e2cc');blob(c,28,23,2.8,3.5,'#7ad48a');blob(c,36,23,2.8,3.5,'#7ad48a');poly(c,[[19,22],[22,4],[42,4],[45,22]],'#2a2a3a');L2(c,48,10,48,56,3,'#6a4a2a');blob(c,48,10,6,6,'#e8e2cc');blob(c,48,10,3,3,'#7ad48a');},
+ u_bone_spec(c){blob(c,32,44,16,15,'#6a8a5a');blob(c,32,24,11,11,'#8aaa7a');blob(c,27,23,3,3.5,'#e8e870');blob(c,37,23,3,3.5,'#e8e870');L2(c,26,32,38,32,2.5,'#2a2a30');for(let i=0;i<4;i++)L2(c,27+i*3.3,31,27+i*3.3,34,1.4,'#e8e2cc');L2(c,12,30,8,50,3.5,'#6a8a5a');L2(c,52,30,56,50,3.5,'#6a8a5a');blob(c,32,48,5,3,'#4a6a3a');},
  u_sold_tank(c){blob(c,32,44,16,16,'#4a4a52');blob(c,32,24,10,10,'#e0b890');poly(c,[[21,22],[24,8],[40,8],[43,22]],'#8a8f98');L2(c,24,22,40,22,2,'#5a5f68');poly(c,[[8,32],[24,32],[24,52],[16,58],[8,52]],'#d9b24a');blob(c,16,43,4,4,'#a8801c');eyes(c,32,25,5,3,0);mouth(c,32,31,4,false);},
  u_sold_fighter(c){blob(c,32,42,13,16,'#6a3a2a');blob(c,32,22,10,10,'#e0b890');poly(c,[[22,16],[32,6],[42,16],[32,14]],'#2a2a30');L2(c,30,30,36,32,2,'#a06050');L2(c,44,10,48,50,4,'#c9c9d0');L2(c,40,48,56,48,3,'#6a3a1a');eyes(c,32,22,5,3.5,0);mouth(c,32,29,4,true);blob(c,20,44,3,3,'#d9b24a');},
  u_sold_archer(c){blob(c,28,44,12,15,'#3a4a3a');blob(c,28,24,9,9,'#e0b890');poly(c,[[18,20],[28,8],[38,20]],'#2a3a2a');L2(c,40,12,40,56,3,'#6a3a1a');L2(c,32,22,48,16,2.5,'#c9c9d0');L2(c,32,22,48,34,2.5,'#c9c9d0');L2(c,22,38,48,25,2.5,'#8a8f98');blob(c,28,44,3,3,'#d9b24a');eyes(c,28,24,4.5,3.2,0);},
@@ -1444,7 +1478,7 @@ const EMBF={
  lastgasp(c,x,y,k){poly(c,[[x-5,y-7],[x-1,y-1],[x-7,y+1]],k);poly(c,[[x+5,y-7],[x+1,y-1],[x+7,y+1]],k);blob(c,x,y+3,3,3,k);},
  regen(c,x,y,k){blob(c,x,y,3.6,7,k);L2(c,x,y-6,x,y+6,1.1,'#143018');L2(c,x,y,x+3,y-3,1,'#143018');}
 };
-const FACC={sold:'#d9b24a',metal:'#e8423a',natur:'#9be26a',elementar:'#ff9a3c',mechanisch:'#ffd34a',schatten:'#c78bff',bestien:'#ffb86b'};
+const FACC={sturm:'#5ec8f0',bone:'#cfc6a8',sold:'#d9b24a',metal:'#e8423a',natur:'#9be26a',elementar:'#ff9a3c',mechanisch:'#ffd34a',schatten:'#c78bff',bestien:'#ffb86b'};
 function drawEmb(c,sg,f,k){const col=k==='b'?'#8fe3ff':FACC[f]||'#fff';c.save();c.translate(50,14);c.scale(1.3,1.3);c.translate(-50,-14);blob(c,50,14,10.5,10.5,'rgba(10,12,20,.95)');A2(c,50,14,10.5,0,6.3,1.8,col);const fn=EMBF[sg];if(fn)fn(c,50,14,col);c.restore();}
 Object.keys(BRF).forEach(f=>Object.keys(BRF[f]).forEach(t=>['a','b'].forEach(k=>{const key='b_'+f+'_'+t+'_'+k;ART[key]=c=>{const u=ART['u_'+f+'_'+t];if(u)u(c);drawEmb(c,BRF[f][t][k].sg,f,k);};})));
 Object.assign(ART,{
@@ -1626,6 +1660,8 @@ const LEX_MERCS=[
 ];
 
 const FAC_TXT={
+ sturm:'Aufwind: Jede Einheit des Himmelsvolks weicht dem ersten Treffer jeder Welle aus. Dazu sind alle Einheiten flink: die Windreiter schlagen besonders schnell zu, der Windsänger heilt alle in der Nähe und der Blitzrufer trifft Gruppen.',
+ bone:'Wiederkehr: Jede gefallene Einheit der Knochenhorde steht einmal pro Welle mit 40 % Leben wieder auf. Dafür sind alle Einheiten billiger und zerbrechlicher. Flächenschaden und kurze Kämpfe sind die Schwäche, der Ghul vergiftet und der Knochenwall zieht Gegner auf sich.',
  sold:'Geldgier: Je mehr Gold du auf der Hand hast, desto mehr Schaden machen alle deine Einheiten: +1 % pro 6 Gold Vermögen, höchstens +60 %. Vermögen ist dein Gold plus 42 % vom Wert deiner Einheiten: Wer spart, bekommt mehr Bonus als wer alles ausgibt. Der aktuelle Bonus steht neben deinem Gold. Der Kopfgeldjäger jagt Verwundete, der Pulvermeister sprengt Gruppen.',
  metal:'Crescendo: Die Band wird im Kampf immer schneller. Jede Sekunde sinkt die Zeit zwischen den Angriffen aller Bandmitglieder um 1,5 %, bis höchstens 30 %. Der Schlagzeuger gibt zusätzlich allen in der Nähe 20 % Angriffstempo. Der Headbanger trifft mit seinem Haarsturm auch Gegner neben dem Ziel, der Gitarrist mit seiner Soundwelle ebenso.',
  fusion:'Verschmelzung: Tippe in der Bauphase auf eine Grundeinheit, dann auf Verbinden und auf eine Nachbareinheit (oben, unten, links oder rechts). Beide werden zu einer neuen Einheit, die nur ein Feld braucht. Kosten: 12 Gold, die Einheiten sind weg. Gleiche Einheiten werden größer und stärker, verschiedene ergeben etwas Neues. Die Stufe der neuen Einheit ist der Durchschnitt der beiden. Verschmolzene Einheiten kannst du weiter verbessern, aber nicht noch einmal verschmelzen.',
@@ -1997,7 +2033,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-60)));}catch(_){}
 }
 
-const VERSION='2.079',VNAME='Söldnerbund';
+const VERSION='2.080',VNAME='Sturm und Knochen';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2157,6 +2193,7 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.080 · Sturm und Knochen',['Zwei neue Völker: Sturmreiter (weichen dem ersten Treffer jeder Welle aus) und Knochenhorde (gefallene Einheiten stehen einmal pro Welle wieder auf)','Je 6 Einheiten mit eigenen Bildern, Zweigen ab Stufe 3 und Musik','Frei spielbar, Einbau ins Level-System nach den Tests']],
  ['2.079 · Söldnerbund und Goldanzeige',['Neues Volk Söldnerbund (Idee von dir): je mehr Gold du hast, desto mehr Schaden (+1% pro 6 Gold Vermögen, höchstens +60%)','Gold und Holz stehen jetzt immer sichtbar oben im Spielfeld, größer und nie mehr von Menü oder Fenstern verdeckt']],
  ['2.078 · Metalband komplett',['Metalband bekommt Sänger (Flächenschrei) und Bassist (senkt Rüstung): jetzt 6 Figuren wie die anderen Völker','Neuer Metal-Sound: schneller, härter (Doppelfußmaschine, Powerchords) und das Tempo steigt im Kampf mit dem Crescendo der Band']],
  ['2.077 · Metalband',['Neues Volk Metalband (Idee von dir): Headbanger (Tank), Mosher, Gitarrist (Fernkampf), Schlagzeuger (Unterstützer)','Volkskraft Crescendo: die Band wird im Kampf immer schneller','Frei spielbar, Einbau ins Level-System nach den Tests']],
