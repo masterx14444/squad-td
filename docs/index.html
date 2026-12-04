@@ -103,7 +103,7 @@ h1{margin:0;font-family:var(--font-display);font-size:22px;letter-spacing:.04em;
 #kw i{background:var(--west)} #ke i{background:var(--east)}
 .field{position:relative;flex:1;min-height:230px;border:0;border-radius:6px;overflow:hidden;background:var(--water)}
 #cv{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;touch-action:manipulation}
-#gpill{position:fixed;z-index:60;display:flex;align-items:center;gap:6px;background:rgba(8,14,22,.86);border:1px solid var(--line);border-radius:999px;padding:2px 12px 2px 8px;font-family:Rajdhani,system-ui,sans-serif;font-weight:700;font-size:21px;line-height:1.2;color:#fff;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+#gpill[hidden]{display:none}#gpill{position:fixed;z-index:8;display:flex;align-items:center;gap:6px;background:rgba(8,14,22,.86);border:1px solid var(--line);border-radius:999px;padding:2px 12px 2px 8px;font-family:Rajdhani,system-ui,sans-serif;font-weight:700;font-size:21px;line-height:1.2;color:#fff;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 #gpill i{font-style:normal;font-size:13px;color:var(--gold)}#gpill .gd{width:14px;height:14px;border-radius:50%;background:var(--gold);border:1px solid rgba(0,0,0,.4);display:inline-block}#gpill .wd{width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:14px solid var(--myth);display:inline-block;margin-left:6px}
 #kskills{position:absolute;left:8px;top:40px;z-index:6;display:flex;gap:6px}#kskills button{font-family:Rajdhani,system-ui,sans-serif;font-weight:700;font-size:14px;padding:7px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(20,26,40,.88);color:#ffe9a0}#kskills button:disabled{opacity:.4}
 #cards{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;justify-content:center;gap:9px;padding:14px;background:rgba(5,9,16,.88);font-family:Rajdhani,system-ui,sans-serif;text-align:center}#cards h3{margin:0;font-size:26px;color:var(--gold);letter-spacing:.08em}#cards p{margin:0 0 4px;color:var(--fg);font-size:15px}#cards p b{color:#ff9a8c}.cd{display:block;width:100%;text-align:left;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:var(--fg);font-family:inherit;cursor:pointer}.cd b{display:block;font-size:20px;color:#fff}.cd span{display:block;font-size:15px;opacity:.9}.cd em{display:inline-block;margin-top:3px;font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
@@ -310,7 +310,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.085</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.086</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -2192,7 +2192,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-60)));}catch(_){}
 }
 
-const VERSION='2.085',VNAME='Klügere KI';
+const VERSION='2.086',VNAME='Goldanzeige';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2352,6 +2352,7 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.086 · Goldanzeige',['Goldanzeige erscheint nur noch im Spiel, nicht mehr im Hauptmenü, und liegt unter Menüs und Fenstern']],
  ['2.085 · Klügere KI',['KI bekommt weniger Bonus-Gold (Normal 31 → 16 %, Schwer 45 → 34 %, Unmöglich 65 → 42 %), spielt dafür klüger: Einheiten passend zum Gegner, Upgrades konzentriert, früher Goldminen, mehr Söldner','Insgesamt etwa gleich stark wie vorher','Schildbürger: Bauern spawnen jetzt vorne am Rand und verdecken die Gebäude nicht mehr, der Weg bleibt frei']],
  ['2.084 · Neue Figuren',['Alle 36 Einheiten der sechs neuen Völker neu gezeichnet: jede Figur hat jetzt eine eigene Silhouette (Käfer, Ameise, Fass, Kanone, Wolf, Schneemann …)']],
  ['2.083 · Sechs neue Völker',['Mykologen: Sporenwolken heilen Freunde und bremsen Gegner','Schwarm: viele billige Krabbler, jede lebende Einheit macht alle stärker','Schrott-Nomaden: Gefallene machen die Überlebenden schärfer','Freibeuter: jede vierte Salve ist eine Breitseite','Frostclan: Treffer bremsen, nach 6 Treffern gefriert das Ziel','Berserker-Clan: je weniger Leben, desto mehr Schaden','Alle frei spielbar, Balance folgt']],
