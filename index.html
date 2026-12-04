@@ -310,7 +310,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.084</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.085</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -496,7 +496,7 @@ const BSP={
  bs_mage:{name:'Hexe',names:['Hexe','Hexe','Hexe'],tag:'Gespawnte Dorfhexe',hp:32,dmg:17,rate:1.8,range:82,aoe:18,at:'magie',ar:'arkan',fz:1,bs:1},
  bs_spec:{name:'Brandstifter',names:['Brandstifter','Brandstifter','Brandstifter'],tag:'Gespawnter Bauer mit Fackel: vergiftet',hp:46,dmg:8,rate:1.0,range:26,poison:1,at:'wucht',ar:'leicht',fz:1,bs:1}};
 function spawnBS(g,lane,b){const t='bs_'+b.type;if(!BSP[t])return;let c=0;for(const u of lane.units)if(u.bs)c++;if(c>=40)return;
- const n=b.lvl>=CFG.MAX_LVL?2:1;for(let i=0;i<n;i++){const u={id:_id++,type:t,fac:lane.fac,bs:1,fz:1,own:b.own,cx:b.cx,cy:b.cy,x:b.x+(Math.random()-.5)*18,y:b.y+8+Math.random()*8,hp:1,maxhp:1,cd:0.5,lvl:1+Math.floor((b.lvl-1)/2),paid:0,bfs:lane.bf,mr:g.endless?1:0};const st=ustats(u);u.maxhp=st.maxhp;u.hp=st.maxhp;u.fx=0.3;lane.units.push(u);}}
+ const n=b.lvl>=CFG.MAX_LVL?2:1;for(let i=0;i<n;i++){const u={id:_id++,type:t,fac:lane.fac,bs:1,fz:1,own:b.own,cx:b.cx,cy:b.cy,x:Math.max(8,Math.min(CFG.LANE_W-8,b.x+(Math.random()-.5)*22)),y:CFG.GRID_Y-6-Math.random()*8,hp:1,maxhp:1,cd:0.5,lvl:1+Math.floor((b.lvl-1)/2),paid:0,bfs:lane.bf,mr:g.endless?1:0};const st=ustats(u);u.maxhp=st.maxhp;u.hp=st.maxhp;u.fx=0.3;lane.units.push(u);}}
 function sBonus(g,lane,o){const k='_sb'+(lane.pl?o:0),st=Math.floor((g.fightT||0)*2)+':'+g.wave+':'+lane.units.length;if(lane[k+'s']===st)return lane[k];const P=lane.pl?lane.pl[o]:lane;let v=P.gold;for(const u of lane.units)if(u.fac==='sold'&&(!lane.pl||(u.own||0)===o))v+=0.46*(u.paid||0);lane[k+'s']=st;return lane[k]=Math.min(0.6,Math.floor(v/6)*0.01);}
 function udef(u){const F=FACTIONS[u.fac];return F.units[u.type]||(F.fuse&&F.fuse[u.type])||CMERC[u.type]||BSP[u.type];}
 CFG.KING_DMG=30;CFG.KING_RATE=1;CFG.KING_RANGE=100;CFG.KING_MAX=5;
@@ -1103,8 +1103,8 @@ function aiPlace(g,l,type){
  return place(g,l,cand[0][1],cand[0][2],type);
 }
 const _N1=newGame,_N4=newGame4;newGame=function(a,b,c){M4F=false;return _N1(a,b,c);};newGame4=function(a,b){M4F=true;return _N4(a,b);};
-let SURPLUS=true;
-const AIEDGE={easy:0,normal:0.31,hard:0.45,insane:0.65};
+let SURPLUS=true;let AIV=31;
+const AIEDGE={easy:0,normal:0.16,hard:0.34,insane:0.42};
 function aiBuy(g,l,opt){let P=null;try{
  if((g.m4?(l>>1)===1:l===1)&&!(g.mp&&g.mpm!=='coop')){const ln=g.lanes[g.m4?1:l];P=ln.pl?ln.pl[l&1]:ln;const e=AIEDGE[g.insane?'insane':(g.endless&&g.diff==='easy'&&g.endT>150?'normal':(g.diff||'normal'))]||0,gain=P.gold-(P.aiPrev==null?P.gold:P.aiPrev);if(e&&gain>0)P.gold+=Math.round(gain*e);}
  const r=aiBuy0(g,l,opt);aiKSBuy(g,l);if(P)P.aiPrev=P.gold;return r;}finally{if(g.m4)g.lanes[l>>1].cur=0;}}
@@ -1124,12 +1124,12 @@ function aiFuse(g,l,budget){
 }
 function aiBuy0(g,l,opt){
  if(g.mp&&l===(g.gs||1))return;
- opt=opt||{};const lane=LP(g,l);let dif=(g.m4&&l===1)?'hard':(g.diff||'normal');if(dif==='easy'&&g.endless&&g.endT>150&&(g.m4?(l>>1)===1:l===1))dif='normal';
- let budget=Math.floor(lane.gold*({easy:0.65,normal:0.97,hard:1}[dif||'normal']));
+ opt=opt||{};const lane=LP(g,l);const V=lane.aiv==null?AIV:lane.aiv;let dif=(g.m4&&l===1)?'hard':(g.diff||'normal');if(dif==='easy'&&g.endless&&g.endT>150&&(g.m4?(l>>1)===1:l===1))dif='normal';
+ let budget=Math.floor(lane.gold*((V&2&&dif!=='easy'?1:{easy:0.65,normal:0.97,hard:1}[dif||'normal'])));
  const kTot=lane.king.w+lane.king.a+lane.king.r,wantK=Math.min(8,Math.floor(g.wave/2));
  if(kTot<wantK){const kk=['w','a','r'][kTot%3];if(lane.king[kk]<CFG.KING_MAX){const kc=kingCost(lane,kk);if(kc<=budget&&kingUp(g,l,kk)===true)budget-=kc;}}
  const eco=dif!=='easy',R=g.wave+1;let wantG,wantM;
- if(eco){wantG=R>=9?3:R>=4?2:1;wantM=R>=8?3:R>=3?2:R>=2?1:0;}
+ if(eco){wantG=(V&8)?(R>=7?3:R>=3?2:1):(R>=9?3:R>=4?2:1);wantM=R>=8?3:R>=3?2:R>=2?1:0;}
  else{const early=g.wave<=5;wantG=early?Math.min(1,Math.floor(g.wave/2)):0;wantM=early&&g.wave>=3?1:0;}
  for(let i=0;i<3;i++){if(lane.mines.gold<wantG){const mc=mineCost(lane,'gold');if(mc<=budget*(R>=4?0.6:1)&&buyMine(g,l,'gold')===true){budget-=mc;continue;}}if(lane.mines.myth<wantM){const mc=mineCost(lane,'myth');if(mc<=budget*(R>=4?0.6:1)&&buyMine(g,l,'myth')===true){budget-=mc;continue;}}break;}
  if(eco&&R>=5&&lane.wspd<Math.min(3,R-4)){const wc=wspdCost(lane);if(wc<=budget*0.4&&buyWSpeed(g,l)===true)budget-=wc;}
@@ -1138,14 +1138,14 @@ function aiBuy0(g,l,opt){
   if(pu(lane).length>=4&&(pu(lane).length>=12||Math.random()<(pu(lane).length>=6?0.72:0.45))){
    const cand=pu(lane).filter(u=>u.lvl<CFG.MAX_LVL&&upCost(u)<=budget&&upCost(u)<=lane.gold);
    if(cand.length){
-    const lo=Math.min(...cand.map(u=>u.lvl)),pool=cand.filter(u=>u.lvl===lo),u=pool[Math.floor(Math.random()*pool.length)],cost=upCost(u);
+    const lo=(V&4&&pu(lane).length>=8)?Math.max(...cand.map(u=>u.lvl)):Math.min(...cand.map(u=>u.lvl)),pool=cand.filter(u=>u.lvl===lo),u=pool[Math.floor(Math.random()*pool.length)],cost=upCost(u);
     if(upgrade(g,l,u.cx,u.cy,Math.random()<0.5?'a':'b')===true){budget-=cost;continue;}
    }
    if(pu(lane).length>=12)break;
   }
   let t=AI_PATTERN[pu(lane).length%AI_PATTERN.length];if(!FACTIONS[lane.fac].units[t])t=t==='spec'?'fighter':'archer';
   if(FACTIONS[lane.fac].fuse)t=['tank','archer','fighter','archer','tank','fighter'][pu(lane).length%6];
-  if((t==='fighter'||t==='archer')&&Math.random()<0.7){const wi=waveInfo(g.wave+1);if(wi){const ar=KINDS[wi.kind].ar,U=FACTIONS[lane.fac].units,mf=tmult(U.fighter.at,ar),ma=tmult(U.archer.at,ar);if(mf>ma)t='fighter';else if(ma>mf)t='archer';}}
+  if((t==='fighter'||t==='archer')&&Math.random()<(V&1?1:0.7)){const wi=waveInfo(g.wave+1);if(wi){const ar=KINDS[wi.kind].ar,U=FACTIONS[lane.fac].units,mf=tmult(U.fighter.at,ar),ma=tmult(U.archer.at,ar);if(mf>ma)t='fighter';else if(ma>mf)t='archer';}}
   {const wi2=waveInfo(g.wave+1);if(wi2&&(KINDS[wi2.kind].air||(wi2.mix||[]).some(m=>KINDS[m.kind].air))&&Math.random()<0.6){t=Math.random()<0.65?'archer':'mage';if(!FACTIONS[lane.fac].units[t])t='archer';}}
   const c=FACTIONS[lane.fac].units[t].cost;
   if(c>budget||c>lane.gold)break;
@@ -1155,7 +1155,7 @@ function aiBuy0(g,l,opt){
  if(opt.mercs!==false&&g.wave>=(dif==='easy'?4:dif==='hard'?2:3)){
   for(let guard=0;guard<20;guard++){
    let t=null;
-   const sv=dif==='easy'?0.88:dif==='hard'?0.3:g.wave<8?0.4:0.3,save=g.wave>=4&&lane.myth>=30&&lane.myth<100&&Math.random()<sv;
+   const sv=dif==='easy'?0.88:(V&16)?0.1:dif==='hard'?0.3:g.wave<8?0.4:0.3,save=g.wave>=4&&lane.myth>=30&&lane.myth<100&&Math.random()<sv;
    if(save)break;
    const pool=Object.keys(MERCS).filter(k=>k!=='herald'&&MERCS[k].cost<=lane.myth&&!(MERCS[k].cost>=60&&g.wave<6));
    if(lane.myth>=100&&g.wave>=6)t='herald';else if(pool.length&&(lane.myth>=(dif==='hard'?15:20)||Math.random()<0.7)){
@@ -2192,7 +2192,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-60)));}catch(_){}
 }
 
-const VERSION='2.084',VNAME='Neue Figuren';
+const VERSION='2.085',VNAME='Klügere KI';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2352,6 +2352,7 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.085 · Klügere KI',['KI bekommt weniger Bonus-Gold (Normal 31 → 16 %, Schwer 45 → 34 %, Unmöglich 65 → 42 %), spielt dafür klüger: Einheiten passend zum Gegner, Upgrades konzentriert, früher Goldminen, mehr Söldner','Insgesamt etwa gleich stark wie vorher','Schildbürger: Bauern spawnen jetzt vorne am Rand und verdecken die Gebäude nicht mehr, der Weg bleibt frei']],
  ['2.084 · Neue Figuren',['Alle 36 Einheiten der sechs neuen Völker neu gezeichnet: jede Figur hat jetzt eine eigene Silhouette (Käfer, Ameise, Fass, Kanone, Wolf, Schneemann …)']],
  ['2.083 · Sechs neue Völker',['Mykologen: Sporenwolken heilen Freunde und bremsen Gegner','Schwarm: viele billige Krabbler, jede lebende Einheit macht alle stärker','Schrott-Nomaden: Gefallene machen die Überlebenden schärfer','Freibeuter: jede vierte Salve ist eine Breitseite','Frostclan: Treffer bremsen, nach 6 Treffern gefriert das Ziel','Berserker-Clan: je weniger Leben, desto mehr Schaden','Alle frei spielbar, Balance folgt']],
  ['2.082 · Schildbürger',['Neues Volk Schildbürger (Idee von dir): du baust Gebäude, die im Kampf unendlich Bauern spawnen','Gebäude greifen nicht an, halten viel aus; höchste Stufe spawnt zwei Bauern auf einmal','Frei spielbar, Balance folgt']],
