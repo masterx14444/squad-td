@@ -105,7 +105,7 @@ h1{margin:0;font-family:var(--font-display);font-size:22px;letter-spacing:.04em;
 #cv{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;touch-action:manipulation}
 #gpill[hidden]{display:none}#gpill{position:fixed;z-index:8;display:flex;align-items:center;gap:6px;background:rgba(8,14,22,.86);border:1px solid var(--line);border-radius:999px;padding:2px 12px 2px 8px;font-family:Rajdhani,system-ui,sans-serif;font-weight:700;font-size:21px;line-height:1.2;color:#fff;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 #gpill i{font-style:normal;font-size:13px;color:var(--gold)}#gpill .gd{width:14px;height:14px;border-radius:50%;background:var(--gold);border:1px solid rgba(0,0,0,.4);display:inline-block}#gpill .wd{width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:14px solid var(--myth);display:inline-block;margin-left:6px}
-#kskills{position:absolute;left:8px;top:40px;z-index:6;display:flex;gap:6px}#kskills button{font-family:Rajdhani,system-ui,sans-serif;font-weight:700;font-size:14px;padding:7px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(20,26,40,.88);color:#ffe9a0}#kskills button:disabled{opacity:.4}
+#kskills{position:absolute;right:8px;top:6px;z-index:6;display:flex;gap:6px}#kskills button{font-family:Rajdhani,system-ui,sans-serif;font-weight:700;font-size:14px;padding:7px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(20,26,40,.88);color:#ffe9a0}#kskills button:disabled{opacity:.4}
 #cards{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;justify-content:center;gap:9px;padding:14px;background:rgba(5,9,16,.88);font-family:Rajdhani,system-ui,sans-serif;text-align:center}#cards h3{margin:0;font-size:26px;color:var(--gold);letter-spacing:.08em}#cards p{margin:0 0 4px;color:var(--fg);font-size:15px}#cards p b{color:#ff9a8c}.cd{display:block;width:100%;text-align:left;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:var(--fg);font-family:inherit;cursor:pointer}.cd b{display:block;font-size:20px;color:#fff}.cd span{display:block;font-size:15px;opacity:.9}.cd em{display:inline-block;margin-top:3px;font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 #big{position:absolute;left:0;right:0;top:67%;transform:translateY(-50%);text-align:center;pointer-events:none;z-index:4;font-family:Rajdhani,system-ui,sans-serif;text-shadow:0 2px 14px rgba(0,0,0,.85)}
 #big small{display:block;font-size:13px;letter-spacing:.3em;font-weight:700;color:var(--gold);opacity:.9}
@@ -128,7 +128,7 @@ h1{margin:0;font-family:var(--font-display);font-size:22px;letter-spacing:.04em;
 .over h2{margin:0;font-family:var(--font-display);font-size:28px;text-wrap:balance}
 .over p{margin:0;color:var(--muted);font-size:17px}
 .cmd{position:relative;display:block}
-.info{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12.5px;line-height:1.2;overflow:auto;position:absolute;left:6px;right:6px;top:6px;max-height:150px;z-index:4;background:rgba(11,22,32,.95);border-color:var(--gold);color:var(--muted)}
+.info{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12.5px;line-height:1.2;overflow:auto;position:absolute;left:6px;right:6px;top:44px;max-height:130px;z-index:4;background:rgba(11,22,32,.95);border-color:var(--gold);color:var(--muted)}
 .info b{color:var(--fg);font-size:15px;font-family:var(--font-display)}
 .info .k{color:var(--fg);font-variant-numeric:tabular-nums}
 .info .gd{color:var(--gold)}
@@ -310,7 +310,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.087</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.088</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -717,7 +717,7 @@ function sell(g,l,cx,cy){
  lane.gold+=Math.floor(u.paid*CFG.SELL_RATE);{const tv=u.tot||0;lane.stSold=(lane.stSold||0)+tv;if(tv>(lane.sbv||0)){lane.sbv=tv;lane.sbn=uname(u);lane.sbt=u.type;lane.sbf=u.fac;}}
  lane.units.splice(lane.units.indexOf(u),1);return true;
 }
-function moveCost(lane,u){const d=FACTIONS[lane.fac].units[u.type];return Math.ceil(((d&&d.cost)||u.paid||0)*0.25);}
+function moveCost(lane,u){const d=FACTIONS[lane.fac].units[u.type];return Math.ceil((u.paid||(d&&d.cost)||0)*0.25);}
 function moveUnit(g,l,x1,y1,x2,y2){
  const lane=LP(g,l);if(!canBuild(g))return'phase';
  const u=unitAt(lane,x1,y1);if(!u)return'none';if(lane.pl&&u.own!==lane.cur)return'none';
@@ -2022,7 +2022,7 @@ function cmds(){
     const u=inspect,max=u.lvl>=CFG.MAX_LVL,fork=u.lvl===2&&!u.br&&!u.fz,uc=upCost(u);
     const sellB={g:'✕',l:'+'+Math.floor((u.paid||0)*CFG.SELL_RATE),cc:'g',need:1,tip:{t:'Verkaufen',c:'+'+Math.floor((u.paid||0)*CFG.SELL_RATE)+' Gold',d:['Entfernt die Einheit.']},on:()=>{pendUp=null;sell(g,MEI,u.cx,u.cy);inspect=null;page='build';}};
     A[8]=sellB;
-    {const mc=moveCost(me,u),on2=movePend===u;A[7]={g:'⇄',l:on2?'Abbrechen':mc,cc:'g',need:1,act:on2,poor:!on2&&me.gold<mc,tip:{t:'Verschieben',c:mc+' Gold (25% vom Kaufpreis)',d:['Tippe danach auf ein freies Feld deines Bauplatzes. Die Einheit behält Stufe und Zweig.','Nur in der Bauphase.']},on:()=>{fusePend=null;movePend=on2?null:u;msg(movePend?'Tippe auf ein freies Feld, wohin die Einheit soll.':'Verschieben abgebrochen.');}};}
+    {const mc=moveCost(me,u),on2=movePend===u;A[7]={g:'⇄',l:on2?'Abbrechen':mc,cc:'g',need:1,act:on2,poor:!on2&&me.gold<mc,tip:{t:'Verschieben',c:mc+' Gold (25% vom bisher eingesetzten Gold)',d:['Tippe danach auf ein freies Feld deines Bauplatzes. Die Einheit behält Stufe und Zweig.','Nur in der Bauphase.']},on:()=>{fusePend=null;movePend=on2?null:u;msg(movePend?'Tippe auf ein freies Feld, wohin die Einheit soll.':'Verschieben abgebrochen.');}};}
     if(FACTIONS[u.fac].fuse&&!u.fz&&FZK[u.type]){const on_=fusePend===u;A[2]={g:'⊕',l:on_?'Abbrechen':FUSE_FEE,cc:'g',need:1,act:on_,poor:!on_&&me.gold<FUSE_FEE,tip:{t:'Verschmelzen',c:FUSE_FEE+' Gold',d:['Tippe danach auf eine Grundeinheit direkt daneben. Beide werden zu einer neuen Einheit.','Gleich + gleich: größere Version. Verschieden: ganz neue Einheit.','Steinling+Funkenwicht: Lavagolem · Steinling+Sporling: Moosgolem · Funkenwicht+Sporling: Zunderpilz']},on:()=>{movePend=null;fusePend=on_?null:u;msg(fusePend?'Tippe auf eine benachbarte Grundeinheit (grün markiert).':'Verschmelzen abgebrochen.');}};}
     const pend=k=>pendUp&&pendUp.u===u&&pendUp.k===k;
     const doUp=br=>{pendUp=null;const r=upgrade(g,MEI,u.cx,u.cy,br);if(r===true)msg(uname(u)+' ist jetzt Stufe '+u.lvl+(u.lvl===3&&u.br?' · '+BRX(u.fac,u.type)[u.br].n+'!':u.lvl===5?' (Entwicklung!)':'')+'.');else msgFail(r,uc);};
@@ -2160,7 +2160,7 @@ function ui(){
   if(g.cardMsg){msg(g.cardMsg,false,4500);g.cardMsg=null;}
   {const kb=$('kskills');if(kb){const ks=ksOf(me),on=(ks.bolt>0||ks.pots>0);kb.hidden=!on;if(on){const bb=$('ksb'),pb=$('ksp');bb.hidden=!ks.bolt;bb.disabled=ks.bolt!==1||g.phase!=='fight';bb.textContent=ks.bolt===2?'⚡ benutzt':'⚡ Blitz';pb.hidden=ks.pots<=0&&true;pb.disabled=ks.pots<=0||me.kingHp>=CFG.KING_HP;pb.textContent='✚ Trank ×'+ks.pots;if(!bb.onclick){bb.onclick=()=>{if(mpGame==='guest'){if(mpRoom)mpRoom.emit('cmd',{c:'useBolt',a:[]}).catch(()=>{});msg('Kettenblitz!');}else if(useBoltL(g,g.lanes[0]))msg('Kettenblitz!');ui();};pb.onclick=()=>{if(mpGame==='guest'){if(mpRoom)mpRoom.emit('cmd',{c:'usePot',a:[]}).catch(()=>{});msg('König geheilt.');}else if(usePotL(g,g.lanes[0]))msg('König geheilt.');ui();};}}}}
   setT('gold',String(me.gold));setT('myth',String(me.myth));
-  {const gp=$('gpill'),fl=$('field'),pl=$('play');if(gp&&fl&&pl&&!pl.hidden&&g){const r=fl.getBoundingClientRect();gp.hidden=false;gp.style.left=(r.left+6)+'px';gp.style.top=(r.top+6)+'px';$('gp1').textContent=Math.floor(me.gold);$('gp2').textContent=Math.floor(me.myth);const bn=me.fac==='sold'?Math.round(sBonus(g,me,0)*100):0;$('gp3').textContent=me.fac==='sold'?'+'+bn+'% Schaden':'';}else if(gp)gp.hidden=true;}
+  {const gp=$('gpill'),fl=$('field'),pl=$('play');if(gp&&fl&&pl&&!pl.hidden&&g&&g.phase!=='over'&&$('cards').hidden){const r=fl.getBoundingClientRect();gp.hidden=false;gp.style.left=(r.left+6)+'px';gp.style.top=(r.top+6)+'px';$('gp1').textContent=Math.floor(me.gold);$('gp2').textContent=Math.floor(me.myth);const bn=me.fac==='sold'?Math.round(sBonus(g,me,0)*100):0;$('gp3').textContent=me.fac==='sold'?'+'+bn+'% Schaden':'';}else if(gp)gp.hidden=true;}
   setT('sup',pu(me).length+'/'+(CFG.GRID_H*CFG.GRID_W/(me.pl?2:1)));
   const hw=Math.max(0,Math.round(me.kingHp)),he=Math.max(0,Math.round(ai.kingHp));
   setT('khw',String(hw));setT('khe',String(he));
@@ -2204,7 +2204,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-60)));}catch(_){}
 }
 
-const VERSION='2.087',VNAME='Verschieben';
+const VERSION='2.088',VNAME='Keine Überschneidung';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2364,6 +2364,7 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.088 · Keine Überschneidung',['Info-Fenster liegt unter der Goldanzeige und nicht mehr dahinter, Blitz/Trank-Knöpfe rechts oben','Goldanzeige verschwindet auf dem Endbildschirm und bei Kartenwahl','Verschieben kostet 25 % des gesamten bisher eingesetzten Golds der Einheit (Kauf plus Upgrades)']],
  ['2.087 · Verschieben',['Einheiten lassen sich in der Bauphase für 25 % des Kaufpreises auf ein freies Feld verschieben (Einheit antippen, dann ⇄), mit Stufe und Zweig','Gilt in 1v1, 2v2 und mit Freunden']],
  ['2.086 · Goldanzeige',['Goldanzeige erscheint nur noch im Spiel, nicht mehr im Hauptmenü, und liegt unter Menüs und Fenstern']],
  ['2.085 · Klügere KI',['KI bekommt weniger Bonus-Gold (Normal 31 → 16 %, Schwer 45 → 34 %, Unmöglich 65 → 42 %), spielt dafür klüger: Einheiten passend zum Gegner, Upgrades konzentriert, früher Goldminen, mehr Söldner','Insgesamt etwa gleich stark wie vorher','Schildbürger: Bauern spawnen jetzt vorne am Rand und verdecken die Gebäude nicht mehr, der Weg bleibt frei']],
