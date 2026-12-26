@@ -219,7 +219,7 @@ tr.w td:first-child{color:var(--west);font-weight:700} tr.e td:first-child{color
 #home .ver{text-align:center;color:var(--gold);font-weight:700;letter-spacing:.14em;font-size:13px;text-transform:uppercase}
 #home .sub{text-align:center;color:var(--muted);font-size:15px;margin:0 0 8px}
 .hbtn{display:flex;flex-direction:column;gap:2px;text-align:left;width:100%;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;color:var(--fg);font:inherit;cursor:pointer;min-height:56px}
-.cosg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.cosc{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}.cosc.eq{border-color:var(--gold)}.cosc.lk{opacity:.55}.cosc canvas{width:64px;height:64px;background:#16273a;border-radius:8px}.cosc b{font-size:15px}.cosc small{color:var(--muted);font-size:12px}.costabs{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}.chip.act{border-color:var(--gold);color:var(--gold)}
+.arsf{display:flex;flex-wrap:wrap;gap:6px}.arsf .chip{padding:0 10px;min-height:34px;white-space:nowrap;flex:none}.arsm{display:grid;grid-template-columns:30px 1fr 1fr 1fr;gap:6px;align-items:center}.arsm .chip{white-space:nowrap;padding:4px 6px;line-height:1.2}.arsm small{font-size:11px}.arsl{font-size:20px;text-align:center}.arsm2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.arsb .chip{white-space:nowrap;min-height:34px;padding:0 10px;font-size:13px;flex:none;min-width:0}.arsb span{font-size:13px}.arsb{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:2px 0 8px}.arsb span{background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:5px 9px;font-size:14px}.arsg{display:grid;grid-template-columns:1fr;gap:8px}.arsc{align-items:stretch;text-align:left}.arsh{display:flex;gap:8px;align-items:center}.arsh small{display:block;color:var(--muted)}.arss{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.slot{min-height:54px;border:1.5px dashed var(--line);border-radius:10px;background:transparent;color:var(--muted);font-size:20px;display:flex;flex-direction:column;align-items:center;justify-content:center}.slot i{font-style:normal;font-size:10px}.slot.on{background:rgba(255,255,255,.08)}.arsp{display:flex;flex-direction:column;gap:6px;margin-top:6px}.ait{text-align:left}.cosg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.cosc{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}.cosc.eq{border-color:var(--gold)}.cosc.lk{opacity:.55}.cosc canvas{width:64px;height:64px;background:#16273a;border-radius:8px}.cosc b{font-size:15px}.cosc small{color:var(--muted);font-size:12px}.costabs{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}.chip.act{border-color:var(--gold);color:var(--gold)}
 .rk{display:inline-block;padding:1px 9px;border-radius:99px;color:#10202c;font-weight:800;font-size:13px}.pin{flex:1;min-width:0;background:var(--panel);border:1.5px solid var(--line);border-radius:10px;color:var(--fg);padding:10px;font:inherit;font-size:16px}
 .hbtn b{font-size:18px}.hbtn small{color:var(--muted);font-size:13px}
 .hbtn.main{border-color:var(--gold);background:linear-gradient(180deg,rgba(233,185,73,.16),var(--panel))}
@@ -283,7 +283,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
       <div class="king" id="ke"><div class="lab"><span id="ne">Ost · KI</span><span id="khe">100</span></div><div class="bar"><i></i></div></div>
     </div>
     <div class="sb" id="sb" role="button" aria-label="Tabelle ein- oder ausklappen"></div>
-    <div class="field" id="field"><button id="gearbtn" class="chip" hidden style="position:absolute;right:8px;top:6px;z-index:7;min-height:36px;padding:0 12px;flex:none;background:rgba(20,26,40,.9);border-color:var(--gold);color:var(--gold)">⚒ Schmiede</button><button id="viewbtn" class="chip" hidden style="position:absolute;right:6px;bottom:22px;z-index:5;opacity:.92">Gegner-Team ansehen</button>
+    <div class="field" id="field"><button id="viewbtn" class="chip" hidden style="position:absolute;right:6px;bottom:22px;z-index:5;opacity:.92">Gegner-Team ansehen</button>
       <canvas id="cv" aria-label="Schlachtfeld: links deine Insel, rechts die Insel der KI"></canvas>
       <div class="info" id="info"></div>
       <div id="big" hidden><small>BAUPHASE</small><b>45</b><em>Jetzt bauen!</em></div>
@@ -307,17 +307,11 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
       <div id="scorebody"></div>
     </div>
   </div>
-  <div class="modal" id="gear" hidden role="dialog" aria-label="Schmiede und Ausrüstung">
-    <div class="modal-in">
-      <div class="mhead"><strong id="geart" style="flex:1;font-family:var(--font-display);font-size:18px">Schmiede</strong><button class="mx" id="gearx" aria-label="Schließen">✕</button></div>
-      <div id="gearbody"></div>
-    </div>
-  </div>
   <div class="modal" id="menu" hidden role="dialog" aria-label="Menü">
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.089</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.090</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -616,18 +610,18 @@ function ustats(u){const s=ustats0(u),b=ubr(u);if(b){s.maxhp=Math.round(s.maxhp*
  const B=u.bfs;if(B&&B.length)for(const x of B){if(x.k==='dmg'){s.dmg*=1+x.v;if(s.heal)s.heal*=1+x.v;}else if(x.k==='heal'){if(s.heal)s.heal*=1+x.v;}else if(x.k==='hp')s.maxhp=Math.round(s.maxhp*(1+x.v));else if(x.k==='rate')s.rate*=1-x.v;}
  {const gw_=gbonus(u,'w'),ga_=gbonus(u,'a'),gs_=gbonus(u,'s');if(gw_){s.dmg*=1+gw_;if(s.heal)s.heal*=1+gw_;}if(ga_)s.maxhp=Math.round(s.maxhp*(1+ga_));if(gs_)s.rate*=1-gs_;}
  return s;}
-const GEAR={w:[.08,.16,.26,.40],a:[.10,.20,.32,.50],s:[.04,.08,.12,.18]};
+const GEAR={w:[.08,.16,.26,.40],a:[.10,.20,.32,.50],s:[.04,.08,.12,.18],g:[.04,.08,.13,.20]};
 function gbonus(u,k){if(u.gb)return u.gb[k]||0;const E=u.eq;return E&&E[k]>=0?GEAR[k][E[k]]:0;}
 function spendGold(g,l,n){const lane=LP(g,l);if(!canBuild(g))return'phase';n=Math.ceil(n);if(!(n>0&&n<=2000))return'none';if(lane.gold<n)return'gold';lane.gold-=n;return true;}
-function equipUnit(g,l,cx,cy,slot,tier){const lane=LP(g,l);if(!canBuild(g))return'phase';const u=unitAt(lane,cx,cy);if(!u||(lane.pl&&u.own!==lane.cur))return'none';if(!['w','a','s'].includes(slot)||!(tier>=-1&&tier<=3))return'none';u.eq=u.eq||{w:-1,a:-1,s:-1};u.eq[slot]=tier;const st=ustats(u);u.maxhp=st.maxhp;u.hp=st.maxhp;return true;}
+function equipUnit(g,l,cx,cy,slot,tier){const lane=LP(g,l);if(!canBuild(g))return'phase';const u=unitAt(lane,cx,cy);if(!u||(lane.pl&&u.own!==lane.cur))return'none';if(!['w','a','s','g'].includes(slot)||!(tier>=-1&&tier<=3))return'none';u.eq=u.eq||{w:-1,a:-1,s:-1,g:-1};u.eq[slot]=tier;const st=ustats(u);u.maxhp=st.maxhp;u.hp=st.maxhp;return true;}
 function aiGear(g){
  if(g.mp&&g.mpm!=='coop')return;
  const P=g.lanes[0],A=g.lanes[1];if(!A||!P)return;
  const mine=P.units.filter(u=>!u.bs),n=Math.max(1,mine.length);
  const f={easy:.8,normal:1,hard:1.1,insane:1.2}[g.insane?'insane':(g.diff||'normal')]||1;
- const gb={w:0,a:0,s:0};mine.forEach(u=>{['w','a','s'].forEach(k=>{gb[k]+=gbonus(u,k);});});
- ['w','a','s'].forEach(k=>{gb[k]=Math.round(gb[k]/n*f*1000)/1000;});
- A.units.forEach(u=>{u.gb=(gb.w||gb.a||gb.s)?gb:null;const st=ustats(u);u.maxhp=st.maxhp;u.hp=st.maxhp;});
+ const gb={w:0,a:0,s:0,g:0};mine.forEach(u=>{['w','a','s','g'].forEach(k=>{gb[k]+=gbonus(u,k);});});
+ ['w','a','s','g'].forEach(k=>{gb[k]=Math.round(gb[k]/n*f*1000)/1000;});
+ A.units.forEach(u=>{u.gb=(gb.w||gb.a||gb.s||gb.g)?gb:null;const st=ustats(u);u.maxhp=st.maxhp;u.hp=st.maxhp;});
 }
 function upCost(u){const d=udef(u);return Math.round(d.cost*(d.fz&&!d.mc?0.6:1)*(0.5+0.25*u.lvl));}
 const MERCS={
@@ -877,7 +871,7 @@ function startFight(g){g.lanes.forEach(l=>{l.scr=0;});g.lanes.forEach(l=>l.units
  const dk={easy:0.85,normal:1.2,hard:1.4}[g.diff||'normal'],hpM=(1+CFG.HP_SCALE*(g.wave-1))*dk*({easy:1.1,normal:1.25,hard:1.3}[g.diff||'normal'])*(g.diff==='easy'?1:1+0.048*Math.max(0,Math.min(g.wave,14)-3))*(g.wave>15?1+0.07*(g.wave-15):1)*(g.m4?1.15:1)*(g.dhp||1),dmM=(1+CFG.DMG_SCALE*(g.wave-1))*(dk>1.2?1.12:dk>1?1.05:dk<1?0.9:1);
  g.lanes.forEach(lane=>{
   lane.enemies=[];const HH=lane.pl?2:1;let i=0;
-  const LVv=lane.units.reduce((q,u)=>q+(u.paid||0)*(1+0.8*(gbonus(u,'w')+gbonus(u,'a')+gbonus(u,'s'))),0)/(lane.pl?2:1),ad=g.diff==='easy'?1:Math.min(2.2,Math.max(1,LVv/(150+42*g.wave))),hpL=hpM*ad,dmL=dmM*(1+0.4*(ad-1));lane.adapt=ad;const BF=info.boss?BOSS_F*(info.kind==='urboss'?0.85:1):1;
+  const LVv=lane.units.reduce((q,u)=>q+(u.paid||0)*(1+0.8*(gbonus(u,'w')+gbonus(u,'a')+gbonus(u,'s')+gbonus(u,'g'))),0)/(lane.pl?2:1),ad=g.diff==='easy'?1:Math.min(2.2,Math.max(1,LVv/(150+42*g.wave))),hpL=hpM*ad,dmL=dmM*(1+0.4*(ad-1));lane.adapt=ad;const BF=info.boss?BOSS_F*(info.kind==='urboss'?0.85:1):1;
   for(let h=0;h<HH;h++){const st=lane.enemies.length;i=0;
    for(let j=0;j<info.n;j++){if(info.kind==='bossplit'){const e=mkSplit(0,hpL*BF,dmL*(BF+0.1),30+j*60,-10-j*30);lane.enemies.push(e);}else lane.enemies.push(mkEnemy(k,hpL*BF,dmL*(BF<1?BF+0.1:1),i++,false,info.kind));}
    for(const m of info.mix||[])for(let j=0;j<m.n;j++)lane.enemies.push(mkEnemy(KINDS[m.kind],hpL,dmL,i++,false,m.kind));
@@ -986,7 +980,7 @@ function step(g,dt){
      if(u.fac==='mechanisch'){if(u.lt===t.id)u.lc=Math.min(6,(u.lc||0)+1);else{u.lt=t.id;u.lc=0;}dm*=1+0.08*u.lc;}
      if(df.grip){if(u.gt===t.id)u.gc=Math.min(6,(u.gc||0)+1);else{u.gt=t.id;u.gc=0;}dm*=1+0.1*u.gc;}
      if(df.shred)t.shr=Math.min(5,(t.shr||0)+1);
-     if(Math.random()<(df.crit||0)+(bb.cr||0))dm*=2;
+     if(Math.random()<(df.crit||0)+(bb.cr||0)+gbonus(u,'g'))dm*=2;
      if(t.hp<t.maxhp*0.35)dm*=1+(df.exec||0)+(bb.ex||0);
      const rg=d.range>40;
      dd(u,t,dm,rg);
@@ -1221,47 +1215,70 @@ let MEI=0,mpKind='duel',mpSwap=false,mode4=false,VIEW=0,p2f='bestien',e1f='schat
 const SAVEKEY='squadtd-v1';
 function loadSave(){try{return JSON.parse(localStorage.getItem(SAVEKEY)||'{}')||{};}catch(e){return {};}}
 function storeSave(s){try{localStorage.setItem(SAVEKEY,JSON.stringify(s));}catch(e){}}
-const SLOTS=['w','a','s'],SLN={w:'Waffe',a:'Rüstung',s:'Schuhe'},SLI={w:'⚔',a:'🛡',s:'👟'},TN=['Bronze','Silber','Gold','Legende'],TC=['#d9934f','#d5dde6','#f4c93c','#c78bff'],FORGE={buy:45,merge:[60,140,300]};
-const GEFF={w:t=>'+'+Math.round(GEAR.w[t]*100)+'% Schaden/Heilung',a:t=>'+'+Math.round(GEAR.a[t]*100)+'% Leben',s:t=>Math.round(GEAR.s[t]*100)+'% schnellere Angriffe'};
-function invGet(){const i=loadSave().inv||{},o={};SLOTS.forEach(k=>{const a=(i[k]||[]).slice(0,4).map(x=>x|0);while(a.length<4)a.push(0);o[k]=a;});return o;}
-function invSet(o){const sv=loadSave();sv.inv=o;storeSave(sv);}
-function invUsed(){const u={w:[0,0,0,0],a:[0,0,0,0],s:[0,0,0,0]};if(!g)return u;const L=g.lanes[0];L.units.forEach(x=>{if(x.bs||(L.pl&&x.own!==MEI))return;const E=x.eq;if(E)SLOTS.forEach(k=>{if(E[k]>=0)u[k][E[k]]++;});});return u;}
 function gearTxt(u){const E=u.eq;if(!E)return'';const p=SLOTS.filter(k=>E[k]>=0).map(k=>SLN[k]+' '+TN[E[k]]);return p.length?'Ausrüstung: '+p.join(', '):'';}
-function gearDropTxt(){try{if(!g)return'';const wi=waveInfo(g.wave),boss=!!(wi&&wi.boss),n=boss?2:(Math.random()<0.4?1:0);if(!n)return'';const inv=invGet(),got=[];for(let i=0;i<n;i++){const k=SLOTS[Math.floor(Math.random()*3)],r=Math.random(),w=Math.min(g.wave,20),t=boss?(r<0.07?2:r<0.45?1:0):(r<Math.min(0.3,0.02*w)?1:0);inv[k][t]++;got.push(TN[t]+'-'+SLN[k]);}invSet(inv);return ' Beute: '+got.join(', ')+'.';}catch(e){return'';}}
-function renderGear(){
- const body=$('gearbody');if(!body||!g)return;
- const inv=invGet(),used=invUsed(),me=g.lanes[0],ok=canBuild(g);
- const u=gearUnit&&me.units.includes(gearUnit)?gearUnit:null;
- const free=(k,t)=>inv[k][t]-used[k][t];
- const tb=(k,t,x)=>'<span style="color:'+TC[t]+'">'+TN[t]+'</span>';
- let h='<p class="hint" style="margin-bottom:8px">Gold: <b style="color:var(--gold)">'+Math.floor(me.gold)+'</b>'+(ok?'':' · Ändern geht nur in der Bauphase')+'</p>';
- $('geart').textContent=u?uname(u)+' · Ausrüstung':'Schmiede';
- if(u){
-  h+='<div class="gsec">Diese Einheit</div>';
-  SLOTS.forEach(k=>{const cur=u.eq?u.eq[k]:-1;
-   h+='<div class="gr"><h4><span>'+SLI[k]+' '+SLN[k]+'</span><span>'+(cur>=0?tb(k,cur)+' · '+GEFF[k](cur):'<span class="gs">leer</span>')+'</span></h4><div class="gb">';
-   for(let t=0;t<4;t++){const f=free(k,t);if(f>0||cur===t)h+='<button data-ge="'+k+','+t+'"'+(ok&&cur!==t&&f>0?'':' disabled')+' style="color:'+TC[t]+'">'+TN[t]+' ×'+f+'</button>';}
-   if(cur>=0)h+='<button data-gu="'+k+'"'+(ok?'':' disabled')+'>Ablegen</button>';
-   if(inv[k].every((x,t)=>free(k,t)<=0)&&cur<0)h+='<span class="gs">Nichts im Inventar. Beute gibt es nach Wellen, Bronze kaufst du unten.</span>';
-   h+='</div></div>';});
- }
- h+='<div class="gsec">Schmiede</div>';
- SLOTS.forEach(k=>{
-  h+='<div class="gr"><h4><span>'+SLI[k]+' '+SLN[k]+'</span><span class="gs">'+GEFF[k](0)+' bis '+GEFF[k](3)+'</span></h4><div class="gb">';
-  h+='<button data-gb="'+k+'"'+(ok&&me.gold>=FORGE.buy?'':' disabled')+'>Bronze kaufen · '+FORGE.buy+'</button>';
-  for(let t=0;t<3;t++)h+='<button data-gm="'+k+','+t+'"'+(ok&&free(k,t)>=3&&me.gold>=FORGE.merge[t]?'':' disabled')+' style="color:'+TC[t+1]+'">3× '+TN[t]+' → '+TN[t+1]+' · '+FORGE.merge[t]+'</button>';
-  h+='</div></div>';});
- h+='<div class="gsec">Inventar (frei / gesamt)</div><div class="tw"><table><tr><th></th>'+TN.map((n,t)=>'<th style="color:'+TC[t]+'">'+n+'</th>').join('')+'</tr>'+SLOTS.map(k=>'<tr><td>'+SLI[k]+' '+SLN[k]+'</td>'+[0,1,2,3].map(t=>'<td>'+free(k,t)+' / '+inv[k][t]+'</td>').join('')+'</tr>').join('')+'</table></div>';
- h+='<p class="hint">Die Ausrüstung bleibt dauerhaft auf diesem Gerät. Nach Wellen und Bossen gibt es Beute. Die KI bekommt im Schnitt so viel Ausrüstung wie du, die Wellen werden mit deiner Stärke härter.</p>';
- if(body._h!==h){body._h=h;body.innerHTML=h;}
+
+const SLOTS=['w','a','s','g'],SLN={w:'Waffe',a:'Rüstung',s:'Schuhe',g:'Handschuhe'},SLI={w:'⚔',a:'🛡',s:'👟',g:'🧤'},TN=['Bronze','Silber','Gold','Legende'],TC=['#d9934f','#d5dde6','#f4c93c','#c78bff'];
+const GEFF={w:t=>'+'+Math.round(GEAR.w[t]*100)+'% Schaden/Heilung',a:t=>'+'+Math.round(GEAR.a[t]*100)+'% Leben',s:t=>Math.round(GEAR.s[t]*100)+'% schnellere Angriffe',g:t=>Math.round(GEAR.g[t]*100)+'% Chance auf doppelten Schaden'};
+const ARS_BOX=12,ARS_BUY=60,ARS_MERGE=[40,90,200],ARS_SELL=[10,30,90,270];
+let arsFac=null,arsTab='units',arsSel=null;
+function arsGet(){const sv=loadSave(),a=sv.ars||{};const o={fg:a.fg===undefined?100:Math.max(0,a.fg|0),box:(a.box||[]).filter(x=>x&&SLOTS.includes(x.k)&&x.t>=0&&x.t<=3).slice(0,ARS_BOX),eq:a.eq||{},af:a.af?1:0};return o;}
+function arsPut(o){const sv=loadSave();sv.ars=o;storeSave(sv);}
+function arsAuto(a){if(!a.af)return 0;let n=0,ch=true;while(ch){ch=false;for(let t=0;t<3&&!ch;t++)for(const k of SLOTS){const idx=[];a.box.forEach((x,i)=>{if(x.k===k&&x.t===t)idx.push(i);});if(idx.length>=3&&a.fg>=ARS_MERGE[t]){idx.slice(0,3).reverse().forEach(i=>a.box.splice(i,1));a.fg-=ARS_MERGE[t];a.box.push({k,t:t+1});n++;ch=true;break;}}}return n;}
+function arsAdd(a,k,t){if(a.box.length>=ARS_BOX){a.fg+=ARS_SELL[t];return false;}a.box.push({k,t});return true;}
+function arsReward(g,w){
+  try{const wave=g.wave,win=(typeof mpSwap!=='undefined'&&mpSwap)?w===1:w===0;if(wave<3)return'';
+  const m=g.insane?1.6:({easy:.6,normal:1,hard:1.3}[g.diff]||1);
+  const fg=Math.round((8*Math.min(wave,15)+12*Math.max(0,wave-15)+(win?40:0))*m);
+  const a=arsGet();a.fg+=fg;const got=[];let lost=0;
+  const n=1+(wave>=10?1:0);
+  for(let i=0;i<n;i++){const k=SLOTS[Math.floor(Math.random()*4)],r=Math.random();let t=0;
+    if(wave>=15)t=r<0.10?2:r<0.50?1:0;else if(wave>=10)t=r<0.30?1:0;else if(wave>=7)t=r<0.12?1:0;
+    if(arsAdd(a,k,t))got.push(TN[t]+'-'+SLN[k]);else lost++;}
+  const mg=arsAuto(a);arsPut(a);
+  return ' · Schmiedegold +'+fg+(got.length?' · Beute: '+got.join(', '):'')+(lost?' · Box voll, '+lost+' Teil(e) verkauft':'')+(mg?' · '+mg+'× automatisch verschmolzen':'');}catch(e){return'';}
 }
-document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('#gearbody [data-ge],#gearbody [data-gu],#gearbody [data-gb],#gearbody [data-gm]');if(!b||!g||b.disabled)return;
- const u=gearUnit&&g.lanes[0].units.includes(gearUnit)?gearUnit:null,inv=invGet(),used=invUsed();
- if(b.dataset.ge&&u){const [k,t]=b.dataset.ge.split(',');const ti=+t;if(inv[k][ti]-used[k][ti]>0){const r=equipUnit(g,MEI,u.cx,u.cy,k,ti);if(r===true){Snd.sfx('up');msg(SLN[k]+' '+TN[ti]+' angelegt: '+GEFF[k](ti)+'.');}else msgFail(r,0);}}
- else if(b.dataset.gu&&u){equipUnit(g,MEI,u.cx,u.cy,b.dataset.gu,-1);}
- else if(b.dataset.gb){const k=b.dataset.gb,r=spendGold(g,MEI,FORGE.buy);if(r===true){inv[k][0]++;invSet(inv);Snd.sfx('coin');msg('Bronze-'+SLN[k]+' geschmiedet.');}else msgFail(r,FORGE.buy);}
- else if(b.dataset.gm){const [k,t]=b.dataset.gm.split(','),ti=+t;if(inv[k][ti]-used[k][ti]>=3){const c=FORGE.merge[ti],r=spendGold(g,MEI,c);if(r===true){inv[k][ti]-=3;inv[k][ti+1]++;invSet(inv);Snd.sfx('up');msg(TN[ti+1]+'-'+SLN[k]+' geschmiedet!');}else msgFail(r,c);}}
- ui();renderGear();});
+function arsLoadout(fac,type){const E=arsGet().eq[fac+':'+type]||{};return E;}
+function arsApply(cx,cy,type){try{if(!g)return;const E=arsLoadout(g.lanes[0].fac,type);SLOTS.forEach(k=>{if(E[k]>=0&&E[k]<=3)equipUnit(g,MEI,cx,cy,k,E[k]);});}catch(e){}}
+function arsKeys(){return Object.keys(FACTIONS);}
+function arsHtml(){
+  const a=arsGet();if(!arsFac||!FACTIONS[arsFac])arsFac=pf&&FACTIONS[pf]?pf:arsKeys()[0];
+  const it=(x,i,extra)=>'<button class="chip ait" '+extra+' style="border-color:'+TC[x.t]+';color:'+TC[x.t]+'">'+SLI[x.k]+' '+TN[x.t]+'</button>';
+  let h='<div class="hv"><h2>Arsenal</h2><div class="arsb"><span>⚒ <b>'+a.fg+'</b> Schmiedegold</span><span>Box '+a.box.length+'/'+ARS_BOX+'</span><button class="chip" data-ar="auto" aria-pressed="'+(a.af?'true':'false')+'">Auto-Fusion '+(a.af?'an':'aus')+'</button></div>';
+  h+='<div class="costabs"><button class="chip'+(arsTab==='units'?' act':'')+'" data-ar="tab:units">Einheiten</button><button class="chip'+(arsTab==='forge'?' act':'')+'" data-ar="tab:forge">Schmiede</button></div>';
+  if(arsTab==='units'){
+    h+='<div class="arsf">'+arsKeys().map(f=>'<button class="chip'+(f===arsFac?' act':'')+'" data-ar="fac:'+f+'">'+FACTIONS[f].name+'</button>').join('')+'</div>';
+    h+='<p style="margin:6px 0;color:var(--muted);font-size:13px">Die Ausrüstung gilt für jede Einheit dieses Typs, die du baust. Stärke: Waffe Schaden, Rüstung Leben, Schuhe Angriffstempo, Handschuhe Chance auf doppelten Schaden.</p><div class="arsg">';
+    Object.keys(FACTIONS[arsFac].units).forEach(type=>{
+      const d=FACTIONS[arsFac].units[type],key=arsFac+':'+type,E=a.eq[key]||{};
+      h+='<div class="cosc arsc"><div class="arsh">'+unitImg(arsFac,type,48)+'<div><b>'+d.name+'</b><small>'+(ROLE_NAME[type]||type)+'</small></div></div><div class="arss">'
+       +SLOTS.map(k=>{const t=E[k]===undefined?-1:E[k];const on=arsSel&&arsSel.key===key&&arsSel.k===k;
+         return '<button class="slot'+(on?' on':'')+'" data-ar="slot:'+key.replace(':','|')+':'+k+'" style="'+(t>=0?'border-color:'+TC[t]+';color:'+TC[t]:'')+'" aria-label="'+SLN[k]+(t>=0?' '+TN[t]:' leer')+'">'+SLI[k]+'<i>'+(t>=0?TN[t]:'–')+'</i></button>';}).join('')+'</div>';
+      if(arsSel&&arsSel.key===key){const k=arsSel.k,cur=E[k]===undefined?-1:E[k];
+        h+='<div class="arsp"><small><b>'+SLN[k]+'</b>'+(cur>=0?' · '+TN[cur]+': '+GEFF[k](cur):'')+'</small>';
+        const opts=a.box.map((x,i)=>x.k===k?'<button class="chip ait" data-ar="eq:'+i+'" style="border-color:'+TC[x.t]+';color:'+TC[x.t]+'">'+TN[x.t]+' · '+GEFF[k](x.t)+'</button>':'').join('');
+        h+=(opts||'<small>Keine passenden Teile in der Box.</small>')+(cur>=0?'<button class="chip" data-ar="off">Ablegen</button>':'')+'</div>';}
+      h+='</div>';});
+    h+='</div>';
+  }else{
+    h+='<p style="margin:6px 0;color:var(--muted);font-size:13px">Schmiedegold gibt es nach jeder Partie, je länger du durchhältst, desto mehr. Teile fallen nach der Partie. Je länger die Partie, desto seltener die Teile. 3 gleiche Teile ergeben ein Teil der nächsten Stufe.</p>';
+    h+='<div class="dxh">Bronze kaufen ('+ARS_BUY+')</div><div class="arsm2">'+SLOTS.map(k=>'<button class="chip" data-ar="buy:'+k+'"'+(a.fg>=ARS_BUY&&a.box.length<ARS_BOX?'':' disabled')+'>'+SLI[k]+' '+SLN[k]+'</button>').join('')+'</div>';
+    h+='<div class="dxh">Verschmelzen (3 gleiche Teile)</div><div class="arsm">';
+    SLOTS.forEach(k=>{h+='<span class="arsl">'+SLI[k]+'</span>';for(let t=0;t<3;t++){const n=a.box.filter(x=>x.k===k&&x.t===t).length;h+='<button class="chip" data-ar="mer:'+k+':'+t+'"'+(n>=3&&a.fg>=ARS_MERGE[t]?'':' disabled')+' style="color:'+TC[t+1]+'">'+TN[t]+' '+n+'/3<br><small>→ '+TN[t+1]+' · '+ARS_MERGE[t]+'</small></button>';}});
+    h+='</div><div class="dxh">Box ('+a.box.length+'/'+ARS_BOX+') · antippen zum Verkaufen</div><div class="chips">'+(a.box.length?a.box.map((x,i)=>it(x,i,'data-ar="sell:'+i+'" title="Verkaufen für '+ARS_SELL[x.t]+'"')+'').join(''):'<small>Leer.</small>')+'</div><small style="color:var(--muted)">Verkaufswert: '+ARS_SELL.map((v,i)=>TN[i]+' '+v).join(' · ')+'</small>';
+  }
+  return h+'</div>';
+}
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-ar]');if(!b||b.disabled)return;const [c,x,y]=b.dataset.ar.split(':');const a=arsGet();let ok=true;
+  if(c==='auto'){a.af=a.af?0:1;arsAuto(a);}
+  else if(c==='tab'){arsTab=x;arsSel=null;ok=false;}
+  else if(c==='fac'){arsFac=x;arsSel=null;ok=false;}
+  else if(c==='slot'){{const kk=x.replace('|',':');arsSel=(arsSel&&arsSel.key===kk&&arsSel.k===y)?null:{key:kk,k:y};}ok=false;}
+  else if(c==='eq'&&arsSel){const i=+x,it=a.box[i];if(it&&it.k===arsSel.k){const E=a.eq[arsSel.key]=a.eq[arsSel.key]||{},old=E[it.k];a.box.splice(i,1);if(old>=0)a.box.push({k:it.k,t:old});E[it.k]=it.t;Snd.sfx('up');}}
+  else if(c==='off'&&arsSel){const E=a.eq[arsSel.key]||{},old=E[arsSel.k];if(old>=0){if(a.box.length>=ARS_BOX){msg('Box voll. Verkaufe zuerst ein Teil.',true);ok=false;}else{a.box.push({k:arsSel.k,t:old});E[arsSel.k]=-1;}}}
+  else if(c==='buy'&&a.fg>=ARS_BUY&&a.box.length<ARS_BOX){a.fg-=ARS_BUY;a.box.push({k:x,t:0});arsAuto(a);Snd.sfx('coin');}
+  else if(c==='mer'){const t=+y,idx=[];a.box.forEach((q,i)=>{if(q.k===x&&q.t===t)idx.push(i);});if(idx.length>=3&&a.fg>=ARS_MERGE[t]){idx.slice(0,3).reverse().forEach(i=>a.box.splice(i,1));a.fg-=ARS_MERGE[t];a.box.push({k:x,t:t+1});Snd.sfx('up');arsAuto(a);}}
+  else if(c==='sell'){const i=+x,q=a.box[i];if(q){a.box.splice(i,1);a.fg+=ARS_SELL[q.t];Snd.sfx('coin');arsAuto(a);}}
+  if(ok)arsPut(a);showHome();});
 function infoText(u){
   const df=udef(u),s=ustats(u),arm=(df.dr?Math.round(df.dr*100)+'%':'')+(df.flat?(df.dr?' + ':'')+df.flat+' flach':'');
   const val=s.heal||s.dmg,dps=val?(val/s.rate).toFixed(1):'0';
@@ -2085,7 +2102,6 @@ function cmds(){
     const u=inspect,max=u.lvl>=CFG.MAX_LVL,fork=u.lvl===2&&!u.br&&!u.fz,uc=upCost(u);
     const sellB={g:'✕',l:'+'+Math.floor((u.paid||0)*CFG.SELL_RATE),cc:'g',need:1,tip:{t:'Verkaufen',c:'+'+Math.floor((u.paid||0)*CFG.SELL_RATE)+' Gold',d:['Entfernt die Einheit.']},on:()=>{pendUp=null;sell(g,MEI,u.cx,u.cy);inspect=null;page='build';}};
     A[8]=sellB;
-    {const E=u.eq,n=E?SLOTS.filter(k=>E[k]>=0).length:0;A[4]={g:'⚒',l:'Ausrüstung '+n+'/3',gs:1,cc:'g',need:1,tip:{t:'Ausrüstung',d:['Waffe, Rüstung und Schuhe für diese Einheit aus deinem Inventar anlegen.','Schmiede: Bronze kaufen und je 3 gleiche Teile für Gold zur nächsten Stufe verschmelzen.']},on:()=>{gearUnit=u;openModal('gear');}};}
     {const mc=moveCost(me,u),on2=movePend===u;A[7]={g:'⇄',l:on2?'Abbrechen':mc,cc:'g',need:1,act:on2,poor:!on2&&me.gold<mc,tip:{t:'Verschieben',c:mc+' Gold (25% vom bisher eingesetzten Gold)',d:['Tippe danach auf ein freies Feld deines Bauplatzes. Die Einheit behält Stufe und Zweig.','Nur in der Bauphase.']},on:()=>{fusePend=null;movePend=on2?null:u;msg(movePend?'Tippe auf ein freies Feld, wohin die Einheit soll.':'Verschieben abgebrochen.');}};}
     if(FACTIONS[u.fac].fuse&&!u.fz&&FZK[u.type]){const on_=fusePend===u;A[2]={g:'⊕',l:on_?'Abbrechen':FUSE_FEE,cc:'g',need:1,act:on_,poor:!on_&&me.gold<FUSE_FEE,tip:{t:'Verschmelzen',c:FUSE_FEE+' Gold',d:['Tippe danach auf eine Grundeinheit direkt daneben. Beide werden zu einer neuen Einheit.','Gleich + gleich: größere Version. Verschieden: ganz neue Einheit.','Steinling+Funkenwicht: Lavagolem · Steinling+Sporling: Moosgolem · Funkenwicht+Sporling: Zunderpilz']},on:()=>{movePend=null;fusePend=on_?null:u;msg(fusePend?'Tippe auf eine benachbarte Grundeinheit (grün markiert).':'Verschmelzen abgebrochen.');}};}
     const pend=k=>pendUp&&pendUp.u===u&&pendUp.k===k;
@@ -2159,8 +2175,8 @@ function infoHtml(){
   return '<b>Baumeister</b><br>'+FACTIONS[pf].name+'<br><span class="gd">'+FACTIONS[pf].passive+'</span><br>'+mode+'<br>Arbeiter: <span class="k">'+me.mines.gold+'</span> Gold (+'+rates(me)[0].toFixed(2)+'/s) · <span class="k">'+me.mines.myth+'</span> Holz (+'+rates(me)[1].toFixed(2)+'/s)<br>Tippe Gebäude oder Einheiten an.';
 }
 
-function openModal(id){closeModals();modal=id;$(id).hidden=false;if(id==='score')renderScore();if(id==='gear')renderGear();}
-function closeModals(){['score','menu','gear'].forEach(i=>{const e=$(i);if(e)e.hidden=true;});modal=null;}
+function openModal(id){closeModals();modal=id;$(id).hidden=false;if(id==='score')renderScore();}
+function closeModals(){['score','menu'].forEach(i=>{const e=$(i);if(e)e.hidden=true;});modal=null;}
 function renderScore(){
   TABS.forEach(([k,l])=>{const b=$('st-'+k);if(b)b.setAttribute('aria-pressed',String(scoreTab===k));});
   let h='';
@@ -2196,7 +2212,7 @@ function buildModals(){
   $('sb').addEventListener('click',()=>{sbMin=!sbMin;try{localStorage.setItem('squadtd-sb',sbMin?'1':'0');}catch(_){}sigH.sb='';renderSb();fit();});
   const t=$('stabs');t.innerHTML='';
   TABS.forEach(([k,l])=>{const b=document.createElement('button');b.className='chip';b.id='st-'+k;b.textContent=l;b.setAttribute('aria-pressed',String(k===scoreTab));b.addEventListener('click',()=>{scoreTab=k;sigH.scorebody='';renderScore();});t.appendChild(b);});
-  $('gearx').addEventListener('click',closeModals);$('gearbtn').addEventListener('click',()=>{gearUnit=null;openModal('gear');});$('scorex').addEventListener('click',closeModals);$('menux').addEventListener('click',closeModals);
+  $('scorex').addEventListener('click',closeModals);$('menux').addEventListener('click',closeModals);
   ['score','menu'].forEach(id=>$(id).addEventListener('pointerdown',ev=>{if(ev.target===$(id))closeModals();}));
   $('btn-score').addEventListener('click',()=>{scoreTab='game';sigH.scorebody='';openModal('score');});
   $('roundbtn').addEventListener('click',()=>{scoreTab='waves';sigH.scorebody='';openModal('score');});
@@ -2224,7 +2240,7 @@ function ui(){
   if(g.cardMsg){msg(g.cardMsg,false,4500);g.cardMsg=null;}
   {const kb=$('kskills');if(kb){const ks=ksOf(me),on=(ks.bolt>0||ks.pots>0);kb.hidden=!on;if(on){const bb=$('ksb'),pb=$('ksp');bb.hidden=!ks.bolt;bb.disabled=ks.bolt!==1||g.phase!=='fight';bb.textContent=ks.bolt===2?'⚡ benutzt':'⚡ Blitz';pb.hidden=ks.pots<=0&&true;pb.disabled=ks.pots<=0||me.kingHp>=CFG.KING_HP;pb.textContent='✚ Trank ×'+ks.pots;if(!bb.onclick){bb.onclick=()=>{if(mpGame==='guest'){if(mpRoom)mpRoom.emit('cmd',{c:'useBolt',a:[]}).catch(()=>{});msg('Kettenblitz!');}else if(useBoltL(g,g.lanes[0]))msg('Kettenblitz!');ui();};pb.onclick=()=>{if(mpGame==='guest'){if(mpRoom)mpRoom.emit('cmd',{c:'usePot',a:[]}).catch(()=>{});msg('König geheilt.');}else if(usePotL(g,g.lanes[0]))msg('König geheilt.');ui();};}}}}
   setT('gold',String(me.gold));setT('myth',String(me.myth));
-  {const gp=$('gpill'),fl=$('field'),pl=$('play');{const gbt=$('gearbtn');if(gbt)gbt.hidden=!(g&&pl&&!pl.hidden&&canBuild(g)&&g.phase!=='over'&&$('cards').hidden);}
+  {const gp=$('gpill'),fl=$('field'),pl=$('play');
   if(gp&&fl&&pl&&!pl.hidden&&g&&g.phase!=='over'&&$('cards').hidden){const r=fl.getBoundingClientRect();gp.hidden=false;gp.style.left=(r.left+6)+'px';gp.style.top=(r.top+6)+'px';$('gp1').textContent=Math.floor(me.gold);$('gp2').textContent=Math.floor(me.myth);const bn=me.fac==='sold'?Math.round(sBonus(g,me,0)*100):0;$('gp3').textContent=me.fac==='sold'?'+'+bn+'% Schaden':'';}else if(gp)gp.hidden=true;}
   setT('sup',pu(me).length+'/'+(CFG.GRID_H*CFG.GRID_W/(me.pl?2:1)));
   const hw=Math.max(0,Math.round(me.kingHp)),he=Math.max(0,Math.round(ai.kingHp));
@@ -2258,7 +2274,7 @@ function ui(){
     b.disabled=!c;
     if(c)b.setAttribute('aria-label',(c.tip&&c.tip.t?c.tip.t:'')+(c.l!==undefined?' '+c.l:'')+' ('+HOT[i]+')');
   }
-  if(modal==='score')renderScore();if(modal==='gear')renderGear();
+  if(modal==='score')renderScore();
 }
 
 function logMatchV(){}
@@ -2269,7 +2285,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-60)));}catch(_){}
 }
 
-const VERSION='2.089',VNAME='Ausrüstung';
+const VERSION='2.090',VNAME='Arsenal';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2429,6 +2445,7 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.090 · Arsenal im Hauptmenü',['Neu im Hauptmenü: Arsenal. Jeder Einheitentyp bekommt dauerhaft Waffe, Rüstung, Schuhe und Handschuhe (Handschuhe: Chance auf doppelten Schaden)','Vier Stufen: Bronze, Silber, Gold, Legende. Die Ausrüstung gilt automatisch für jede Einheit dieses Typs, die du baust (auch im Duell und 2 gegen 2)','Schmiede: Bronze kaufen, 3 gleiche Teile verschmelzen, Teile verkaufen, Auto-Verschmelzen. Die Itembox fasst nur 12 Teile','Schmiedegold und Beute gibt es nach jeder Partie: je länger du durchhältst, desto mehr Gold und desto bessere Teile','Die Schmiede im Kampf ist entfallen. Gegner passen sich deiner Ausrüstung an']],
  ['2.089 · Ausrüstung und Schmiede',['Jede Einheit bekommt Waffe, Rüstung und Schuhe aus deinem Inventar (Einheit antippen, dann ⚒)','Vier Stufen: Bronze, Silber, Gold, Legende. 3 gleiche Teile werden in der Schmiede für Gold zur nächsten Stufe','Beute nach Wellen und Bossen, Bronze lässt sich in der Schmiede kaufen (Knopf oben rechts im Bauplatz)','Das Inventar bleibt dauerhaft auf diesem Gerät','Die KI bekommt im Schnitt so viel Ausrüstung wie du, die Wellen wachsen mit deiner Stärke mit','Gilt in 1v1, 2v2 und mit Freunden']],
  ['2.088 · Keine Überschneidung',['Info-Fenster liegt unter der Goldanzeige und nicht mehr dahinter, Blitz/Trank-Knöpfe rechts oben','Goldanzeige verschwindet auf dem Endbildschirm und bei Kartenwahl','Verschieben kostet 25 % des gesamten bisher eingesetzten Golds der Einheit (Kauf plus Upgrades)']],
  ['2.087 · Verschieben',['Einheiten lassen sich in der Bauphase für 25 % des Kaufpreises auf ein freies Feld verschieben (Einheit antippen, dann ⇄), mit Stufe und Zweig','Gilt in 1v1, 2v2 und mit Freunden']],
@@ -2565,7 +2582,7 @@ function mpApply(data){
   if(pp!==g.phase){
     if(g.phase==='fight'){WXN=(g.wx&&!g.endless)?WEATHER[g.wx]:null;const wi=waveInfo(g.wave);Snd.sfx(wi&&wi.boss?'boss':'wave');page='build';openPanel=null;inspect=null;closeModals();acc=0;prevKills=g.lanes[0].kills+g.lanes[1].kills;prevHp=[g.lanes[0].kingHp,g.lanes[1].kingHp];
       if(wi&&QUOTES[wi.kind]&&(wi.boss||Math.random()<.5))msg(wi.name+': „'+quoteOf(wi.kind)+'“',false,wi.boss?4500:3000);}
-    else if(g.phase==='build'&&pp==='fight'){{const t=gearDropTxt();if(t)setTimeout(()=>msg(t.trim()),1800);}msg('Welle '+g.wave+' überstanden. Kopfgeld: +'+g.lanes[0].kg+' Gold.'+(g.lanes[0].loot?' Beute durch Söldner: +'+g.lanes[0].loot+'.':'')+(g.lanes[0].lost?' Verloren an Söldner: −'+g.lanes[0].lost+'.':''));Snd.sfx('waveWin');}
+    else if(g.phase==='build'&&pp==='fight'){msg('Welle '+g.wave+' überstanden. Kopfgeld: +'+g.lanes[0].kg+' Gold.'+(g.lanes[0].loot?' Beute durch Söldner: +'+g.lanes[0].loot+'.':'')+(g.lanes[0].lost?' Verloren an Söldner: −'+g.lanes[0].lost+'.':''));Snd.sfx('waveWin');}
     else if(g.phase==='over')showOver();
   }
 }
@@ -2700,6 +2717,7 @@ function showHome(){
       '<div class="row2"><button class="hbtn tile" id="h-4">'+ic('<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6M10 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/>')+'<b>2 gegen 2</b><small>Mit KI-Partner</small></button>'+
       '<button class="hbtn tile" id="h-mp">'+ic('<path d="M5 5l9 9M19 5l-9 9M4 16l4 4M20 16l-4 4M14 14l2 2M10 14l-2 2"/>')+'<b>Mit Freund</b><small>1v1 oder 2v2 per Raumcode</small></button></div>'+
       '<div class="row2"><button class="hbtn tile" id="h-prof"><b>Profil</b><small>'+pname()+' · 1v1 '+rankInfo((sv.rk||{}).m1).name+' · 2v2 '+rankInfo((sv.rk||{}).m4).name+'</small></button><button class="hbtn tile" id="h-cos"><b>Sammlung</b><small>Skins, Banner, Posen</small></button></div>'+
+      '<button class="hbtn" id="h-ars"><b>⚒ Arsenal</b><small>Waffen, Rüstung, Schuhe und Handschuhe für jede Einheit · Schmiede</small></button>'+
       '<button class="hbtn" id="h-top"><b>Bestenlisten</b><small>Deine besten Partien und Bilanz gegen Freunde</small></button>'+
       '<div class="sec">Wissen</div>'+
       '<div class="tiles3"><button class="hbtn tile" id="h-dex">'+ic('<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>')+'<b>Lexikon</b><small>Einheiten, Gegner, Karten</small></button>'+
@@ -2708,6 +2726,7 @@ function showHome(){
       '<p class="foot">Spielstände und Statistik bleiben nur in deinem Browser.</p>';
   }else if(homeView==='stats'){h=back+'<div class="hv"><h2>Statistik</h2>'+statsHtml()+'</div>';}
   else if(homeView==='cos'){h=back+cosHtml();}
+  else if(homeView==='ars'){h=back+arsHtml();}
   else if(homeView==='prof'){h=back+profHtml();}
   else if(homeView==='top'){h=back+topHtml();}
   else if(homeView==='dex'){h=back+'<div class="hv"><h2>Lexikon</h2>'+dexHtml()+'</div>';}
@@ -2721,7 +2740,7 @@ function showHome(){
   on('h-mp',()=>{homeView='mp';showHome();});on('h-daily',startDaily);
   on('mp-host',mpHost);on('mp-join',()=>mpJoin($('mpin').value));
   if(homeView==='mp'){const hm=(location.hash||'').match(/join=([A-Za-z0-9]+)/);if(hm&&!mpRoom){$('mpin').value=hm[1].toUpperCase();mpJoin(hm[1]);}}
-  on('h-st',()=>{homeView='stats';showHome();});on('h-dex',()=>{homeView='dex';showHome();});on('h-cos',()=>{homeView='cos';showHome();});on('h-prof',()=>{homeView='prof';showHome();});on('h-top',()=>{homeView='top';showHome();});on('h-psave',()=>{const v=($('pn-in').value||'').replace(/[<>&"'`]/g,'').trim().slice(0,14),sv=loadSave();if(v)sv.name=v;else delete sv.name;storeSave(sv);PNM=null;lbPush();showHome();});on('h-news',()=>{homeView='news';showHome();});
+  on('h-st',()=>{homeView='stats';showHome();});on('h-dex',()=>{homeView='dex';showHome();});on('h-cos',()=>{homeView='cos';showHome();});on('h-ars',()=>{homeView='ars';showHome();});on('h-prof',()=>{homeView='prof';showHome();});on('h-top',()=>{homeView='top';showHome();});on('h-psave',()=>{const v=($('pn-in').value||'').replace(/[<>&"'`]/g,'').trim().slice(0,14),sv=loadSave();if(v)sv.name=v;else delete sv.name;storeSave(sv);PNM=null;lbPush();showHome();});on('h-news',()=>{homeView='news';showHome();});
   on('hback',()=>{mpClose();homeView='menu';showHome();});
   on('statclr',()=>{try{localStorage.removeItem('squadtd-matches');}catch(_){}showHome();});
   if(homeView==='dex')drawArts();if(homeView==='cos')drawCosPrevs();if(homeView==='top'&&topTab==='gl')lbOpen();
@@ -2752,10 +2771,10 @@ function renderOverStats(won){
 }
 function showOver(){
   const w=g.winner;
-  if(!g.saved){g.saved=true;const sv=loadSave();sv.games=(sv.games||0)+1;if(w===0)sv.wins=(sv.wins||0)+1;sv.best=sv.best||{};sv.best[pf]=Math.max(sv.best[pf]||0,g.wave);if(!mpGame){const l0=lvInfo(sv.xp).L;let gx=xpFor(g,w);const dz=dailyDone(g,w);if(dz){gx+=dz.bonus;}sv.xp=(sv.xp||0)+gx;const l1=lvInfo(sv.xp);const rkk=g.m4?'m4':'m1';sv.rk=sv.rk||{};const rb=sv.rk[rkk]||0,ri0=rankIdx(sv),dk=g.insane?'insane':(g.diff||'normal'),rd=w===0?RK_W[dk]:w===1?RK_L[dk]:0;sv.rk[rkk]=Math.max(0,rb+rd);const rn=rankInfo(sv.rk[rkk]),ri1=rankIdx(sv);sv.top=sv.top||{};const tl=sv.top[rkk]=sv.top[rkk]||[],tm_=g.insane?1.6:({easy:.6,normal:1,hard:1.3}[g.diff]||1),me_={n:pname(),s:Math.round((g.wave*10+(w===0?60:0)+Math.max(0,g.lanes[0].kingHp)/CFG.KING_HP*20)*tm_),wave:g.wave,win:w===0?1:0,fac:pf,d:dk,t:Date.now()};tl.push(me_);tl.sort((a,b)=>b.s-a.s);const tpos=tl.indexOf(me_);if(tl.length>10)tl.length=10;const tptxt=tpos>=0&&tpos<10?' · Bestenliste: Platz '+(tpos+1)+' ('+me_.s+' Punkte)':'';g.xpMsg=' · +'+gx+' XP'+(l1.L>l0?' · LEVEL '+l1.L+' erreicht ('+l1.title+')!':'')+cosNew(l0,l1.L,ri0,ri1)+' · Rang '+(g.m4?'2 gegen 2':'1 gegen 1')+': '+rn.name+' ('+(sv.rk[rkk]-rb>=0?'+':'')+(sv.rk[rkk]-rb)+', '+sv.rk[rkk]+' Punkte)'+(rn.i>rankInfo(rb).i?' · AUFSTIEG zu '+rn.name+'!':'')+tptxt+(dz?dz.txt:'');}else if(w!==2){const fn=FRN(),won=mpSwap?w===1:w===0;sv.fr=sv.fr||{};const f=sv.fr[fn]=sv.fr[fn]||{w:0,l:0,cw:0,cl:0};if(mpKind==='coop'){won?f.cw++:f.cl++;}else{won?f.w++:f.l++;}const ks=Object.keys(sv.fr);if(ks.length>30)delete sv.fr[ks[0]];}storeSave(sv);COSC=null;if(!mpGame)lbPush();}
+  if(!g.saved){g.saved=true;g.arsMsg=arsReward(g,w);const sv=loadSave();sv.games=(sv.games||0)+1;if(w===0)sv.wins=(sv.wins||0)+1;sv.best=sv.best||{};sv.best[pf]=Math.max(sv.best[pf]||0,g.wave);if(!mpGame){const l0=lvInfo(sv.xp).L;let gx=xpFor(g,w);const dz=dailyDone(g,w);if(dz){gx+=dz.bonus;}sv.xp=(sv.xp||0)+gx;const l1=lvInfo(sv.xp);const rkk=g.m4?'m4':'m1';sv.rk=sv.rk||{};const rb=sv.rk[rkk]||0,ri0=rankIdx(sv),dk=g.insane?'insane':(g.diff||'normal'),rd=w===0?RK_W[dk]:w===1?RK_L[dk]:0;sv.rk[rkk]=Math.max(0,rb+rd);const rn=rankInfo(sv.rk[rkk]),ri1=rankIdx(sv);sv.top=sv.top||{};const tl=sv.top[rkk]=sv.top[rkk]||[],tm_=g.insane?1.6:({easy:.6,normal:1,hard:1.3}[g.diff]||1),me_={n:pname(),s:Math.round((g.wave*10+(w===0?60:0)+Math.max(0,g.lanes[0].kingHp)/CFG.KING_HP*20)*tm_),wave:g.wave,win:w===0?1:0,fac:pf,d:dk,t:Date.now()};tl.push(me_);tl.sort((a,b)=>b.s-a.s);const tpos=tl.indexOf(me_);if(tl.length>10)tl.length=10;const tptxt=tpos>=0&&tpos<10?' · Bestenliste: Platz '+(tpos+1)+' ('+me_.s+' Punkte)':'';g.xpMsg=' · +'+gx+' XP'+(l1.L>l0?' · LEVEL '+l1.L+' erreicht ('+l1.title+')!':'')+cosNew(l0,l1.L,ri0,ri1)+' · Rang '+(g.m4?'2 gegen 2':'1 gegen 1')+': '+rn.name+' ('+(sv.rk[rkk]-rb>=0?'+':'')+(sv.rk[rkk]-rb)+', '+sv.rk[rkk]+' Punkte)'+(rn.i>rankInfo(rb).i?' · AUFSTIEG zu '+rn.name+'!':'')+tptxt+(dz?dz.txt:'');}else if(w!==2){const fn=FRN(),won=mpSwap?w===1:w===0;sv.fr=sv.fr||{};const f=sv.fr[fn]=sv.fr[fn]||{w:0,l:0,cw:0,cl:0};if(mpKind==='coop'){won?f.cw++:f.cl++;}else{won?f.w++:f.l++;}const ks=Object.keys(sv.fr);if(ks.length>30)delete sv.fr[ks[0]];}storeSave(sv);COSC=null;if(!mpGame)lbPush();}
   logMatch();
   $('ot').textContent=g.wave>CFG.WAVES?(w===0?'Du hast länger durchgehalten!':w===1?'Dein Gegner hat länger durchgehalten':'Gleichzeitig gefallen'):(w===0?'Sieg für West':w===1?'Ost gewinnt':'Unentschieden');
-  $('os').textContent=(g.wave>CFG.WAVES?(g.final?'Finale: ':'Endlos: ')+'bis Welle '+g.wave+' durchgehalten':'Welle '+g.wave+' ·')+' · König West '+Math.round(g.lanes[0].kingHp)+' · Ost '+Math.round(g.lanes[1].kingHp)+(g.xpMsg||'');
+  $('os').textContent=(g.wave>CFG.WAVES?(g.final?'Finale: ':'Endlos: ')+'bis Welle '+g.wave+' durchgehalten':'Welle '+g.wave+' ·')+' · König West '+Math.round(g.lanes[0].kingHp)+' · Ost '+Math.round(g.lanes[1].kingHp)+(g.xpMsg||'')+(g.arsMsg||'');
   $('over').hidden=false;renderOverStats(mpSwap?w===1:w===0);startPose(mpSwap?w===1:w===0);Snd.sfx(w===0?'victory':'defeat');if(g.xpMsg&&/LEVEL|AUFSTIEG/.test(g.xpMsg))setTimeout(()=>Snd.sfx('level'),1500);ui();
 }
 function loop(t){
@@ -2768,7 +2787,7 @@ function loop(t){
     let nSt=0;
     while(acc>=0.05&&g.phase==='fight'&&nSt<4){
       step(g,0.05);acc-=0.05;nSt++;
-      if(g.phase==='build'){mpReady=[false,false];g.rdMine=false;aiAll(g);acc=0;{const t=gearDropTxt();if(t)setTimeout(()=>msg(t.trim()),1800);}msg(g.wave===CFG.WAVES?(g.final?'Alle 15 Wellen überstanden! Runde 16 ist das Finale: alle 4 Sekunden kommt eine Creep-Welle, immer härter, bis ein König fällt. Bau weiter, auch im Kampf!':'Alle 15 Wellen überstanden! Ab jetzt geht es endlos weiter: weniger, aber stärkere Gegner und neue Typen. Wie lange hältst du durch?'):'Welle '+g.wave+' überstanden. Kopfgeld: +'+g.lanes[0].kg+' Gold.'+(g.lanes[0].loot?' Beute durch Söldner: +'+g.lanes[0].loot+'.':'')+(g.lanes[0].lost?' Verloren an Söldner: −'+g.lanes[0].lost+'.':''));Snd.sfx('waveWin');}
+      if(g.phase==='build'){mpReady=[false,false];g.rdMine=false;aiAll(g);acc=0;msg(g.wave===CFG.WAVES?(g.final?'Alle 15 Wellen überstanden! Runde 16 ist das Finale: alle 4 Sekunden kommt eine Creep-Welle, immer härter, bis ein König fällt. Bau weiter, auch im Kampf!':'Alle 15 Wellen überstanden! Ab jetzt geht es endlos weiter: weniger, aber stärkere Gegner und neue Typen. Wie lange hältst du durch?'):'Welle '+g.wave+' überstanden. Kopfgeld: +'+g.lanes[0].kg+' Gold.'+(g.lanes[0].loot?' Beute durch Söldner: +'+g.lanes[0].loot+'.':'')+(g.lanes[0].lost?' Verloren an Söldner: −'+g.lanes[0].lost+'.':''));Snd.sfx('waveWin');}
     }
     if(g.cards&&g._cs!==g.cards){g._cs=g.cards;Snd.sfx(g.cards.m?'ding':'card');}
     if(g.wx&&!g.endless&&g._ws!==g.wave&&g.phase==='fight'){g._ws=g.wave;Snd.sfx(g.wx==='frost'||g.wx==='sturm'?'wind':'rain');}
@@ -2824,7 +2843,7 @@ cv.addEventListener('pointerdown',ev=>{
     inspect=null;
     if(sel==='up'||sel==='sell')msg('Hier steht keine Einheit.',true);
     else if(!sel){}
-    else if(!place(g,MEI,cx,cy,sel))msg('Zu wenig Gold.',true);
+    else if(!place(g,MEI,cx,cy,sel))msg('Zu wenig Gold.',true);else arsApply(cx,cy,sel);
   }
   ui();
 });
