@@ -311,7 +311,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.091</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.092</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -1058,7 +1058,7 @@ function step(g,dt){
      if(e.ecr&&Math.random()<e.ecr)dm*=2;
      if(e.dive&&!e.dv){e.dv=1;dm*=3;}
      if(e.weak)n.o.wk=2;
-     if(e.steal){e.sc=(e.sc||0)+1;if(e.sc%e.steal===0){const GP=lane.pl?lane.pl[n.o.own||0]:lane;if(GP.gold>0)GP.gold-=1;}}
+     if(e.steal){e.sc=(e.sc||0)+1;if(e.sc%e.steal===0){const GP=lane.pl?lane.pl[n.o.own||0]:lane;if(GP.gold>0){GP.gold-=1;GP.gl=(GP.gl||0)+1;GP.lost=(GP.lost||0)+1;}}}
      if(e.chain){let cc=0;for(const a of alive){if(cc>=e.chain)break;if(a!==n.o&&!a.dead&&Math.hypot(a.x-n.o.x,a.y-n.o.y)<=40){cc++;const tk=dm*0.4*tmult(e.at,udef(a).ar)*(1-udr(a));a.hp-=tk;a.taken=(a.taken||0)+tk;}}}
      const ud=udef(n.o);
      {const bu=ubr(n.o)||{};if((n.o.bk>0&&(n.o.bk=0,true))||(n.o.fac==='schatten'&&Math.random()<0.22+(bu.ev||0))){}else{let tk=Math.max(1,dm*tmult(e.at,ud.ar)*(1-udr(n.o))-(ud.flat||0));
@@ -1073,7 +1073,7 @@ function step(g,dt){
      let dm=e.leak*(1+0.3*effMult(e,'dmgaura'))*Math.max(0.4,1-0.25*effMult(e,'curse'));
      if(e.stun){e.hits=(e.hits||0)+1;if(e.hits%e.stun===0)dm*=2;}
      lane.kingHp-=dm*(1-kingArmor(lane))*(lane.kshield>0?0.2:1);
-     if(e.merc){const sd=g.lanes[1-g.lanes.indexOf(lane)];if(sd){const SP=sd.pl?sd.pl[e.snd||0]:sd,VP=lane.pl?lane.pl[e.own||0]:lane;SP.gold+=1;SP.loot=(SP.loot||0)+1;const lo=Math.min(1,VP.gold);VP.gold-=lo;VP.lost=(VP.lost||0)+lo;}}
+     if(e.merc){const sd=g.lanes[1-g.lanes.indexOf(lane)];if(sd){const SP=sd.pl?sd.pl[e.snd||0]:sd,VP=lane.pl?lane.pl[e.own||0]:lane;SP.gold+=1;SP.loot=(SP.loot||0)+1;const lo=Math.min(1,VP.gold);VP.gold-=lo;VP.lost=(VP.lost||0)+lo;VP.gl=(VP.gl||0)+lo;}}
      e.cd=e.rate;e.fx=0.15;}
    }else if(!e.imm&&effCount(e,'root')>0){}else{
     let tx=CFG.KING_X,ty=CFG.KING_Y;
@@ -1236,7 +1236,7 @@ function arsReward(g,w){
     if(wave>=15)t=r<0.10?2:r<0.50?1:0;else if(wave>=10)t=r<0.30?1:0;else if(wave>=7)t=r<0.12?1:0;
     if(arsAdd(a,k,t))got.push(TN[t]+'-'+SLN[k]);else lost++;}
   const mg=arsAuto(a);arsPut(a);
-  return ' · Schmiedegold +'+fg+(got.length?' · Beute: '+got.join(', '):'')+(lost?' · Box voll, '+lost+' Teil(e) verkauft':'')+(mg?' · '+mg+'× automatisch verschmolzen':'');}catch(e){return'';}
+  return ' · Erz +'+fg+(got.length?' · Beute: '+got.join(', '):'')+(lost?' · Box voll, '+lost+' Teil(e) verkauft':'')+(mg?' · '+mg+'× automatisch verschmolzen':'');}catch(e){return'';}
 }
 function arsLoadout(fac,type){const E=arsGet().eq[fac+':'+type]||{};return E;}
 function arsApply(cx,cy,type){try{if(!g)return;const E=arsLoadout(g.lanes[0].fac,type);SLOTS.forEach(k=>{if(E[k]>=0&&E[k]<=3)equipUnit(g,MEI,cx,cy,k,E[k]);});if(E.k>0&&E.k<=6&&arsGet().sk.includes(E.k))equipUnit(g,MEI,cx,cy,'k',E.k);}catch(e){}}
@@ -1244,7 +1244,7 @@ function arsKeys(){return Object.keys(FACTIONS);}
 function arsHtml(){
   const a=arsGet();if(!arsFac||!FACTIONS[arsFac])arsFac=pf&&FACTIONS[pf]?pf:arsKeys()[0];
   const it=(x,i,extra)=>'<button class="chip ait" '+extra+' style="border-color:'+TC[x.t]+';color:'+TC[x.t]+'">'+SLI[x.k]+' '+TN[x.t]+'</button>';
-  let h='<div class="hv"><h2>Arsenal</h2><div class="arsb"><span>⚒ <b>'+a.fg+'</b> Schmiedegold</span><span>Box '+a.box.length+'/'+ARS_BOX+'</span><button class="chip" data-ar="auto" aria-pressed="'+(a.af?'true':'false')+'">Auto-Fusion '+(a.af?'an':'aus')+'</button></div>';
+  let h='<div class="hv"><h2>Arsenal</h2><div class="arsb"><span>⚒ <b>'+a.fg+'</b> Erz</span><span>Box '+a.box.length+'/'+ARS_BOX+'</span><button class="chip" data-ar="auto" aria-pressed="'+(a.af?'true':'false')+'">Auto-Fusion '+(a.af?'an':'aus')+'</button></div>';
   h+='<div class="costabs"><button class="chip'+(arsTab==='units'?' act':'')+'" data-ar="tab:units">Einheiten</button><button class="chip'+(arsTab==='forge'?' act':'')+'" data-ar="tab:forge">Schmiede</button></div>';
   if(arsTab==='units'){
     h+='<div class="arsf">'+arsKeys().map(f=>'<button class="chip'+(f===arsFac?' act':'')+'" data-ar="fac:'+f+'">'+FACTIONS[f].name+'</button>').join('')+'</div>';
@@ -1262,7 +1262,7 @@ function arsHtml(){
       h+='</div>';});
     h+='</div>';
   }else{
-    h+='<p style="margin:6px 0;color:var(--muted);font-size:13px">Schmiedegold gibt es nach jeder Partie, je länger du durchhältst, desto mehr. Teile fallen nach der Partie. Je länger die Partie, desto seltener die Teile. 3 gleiche Teile ergeben ein Teil der nächsten Stufe.</p>';
+    h+='<p style="margin:6px 0;color:var(--muted);font-size:13px">Erz gibt es nach jeder Partie, je länger du durchhältst, desto mehr. Teile fallen nach der Partie. Je länger die Partie, desto seltener die Teile. 3 gleiche Teile ergeben ein Teil der nächsten Stufe.</p>';
     h+='<div class="dxh">Bronze kaufen ('+ARS_BUY+')</div><div class="arsm2">'+SLOTS.map(k=>'<button class="chip" data-ar="buy:'+k+'"'+(a.fg>=ARS_BUY&&a.box.length<ARS_BOX?'':' disabled')+'>'+SLI[k]+' '+SLN[k]+'</button>').join('')+'</div>';
     h+='<div class="dxh">Verschmelzen (3 gleiche Teile)</div><div class="arsm">';
     SLOTS.forEach(k=>{h+='<span class="arsl">'+SLI[k]+'</span>';for(let t=0;t<3;t++){const n=a.box.filter(x=>x.k===k&&x.t===t).length;h+='<button class="chip" data-ar="mer:'+k+':'+t+'"'+(n>=3&&a.fg>=ARS_MERGE[t]?'':' disabled')+' style="color:'+TC[t+1]+'">'+TN[t]+' '+n+'/3<br><small>→ '+TN[t+1]+' · '+ARS_MERGE[t]+'</small></button>';}});
@@ -1996,7 +1996,7 @@ function drawArts(){
 }
 
 let prevEn=1,pendUp=null;
-const JF=[];let JT=new WeakMap();let JPrev=[[],[]],shakeT=0;
+let glSeen=0,glT=0;const JF=[];let JT=new WeakMap();let JPrev=[[],[]],shakeT=0;
 function juiceNum(x,y,txt,col,big,kind){if(JF.length<160)JF.push({k:'n',x,y,vy:kind==='h'?-18:-26,t:0,life:kind==='c'?.95:.7,txt:kind==='c'?txt+'!':txt,col,big,kind});}
 function castFx(x,y,kind){if(JF.length>180)return;const X=LOX(CURL)+x,col=kind==='h'?'#7bff9a':'#b48cff';JF.push({k:'cr',x:X,y:y-2,t:0,life:.42,col});for(let i=0;i<5;i++)JF.push({k:'p',x:X+(Math.random()-.5)*12,y:y-2,vx:(Math.random()-.5)*18,vy:-26-Math.random()*22,t:0,life:.55,col});}
 function sparkFx(x,y,col){for(let i=0;i<3&&JF.length<220;i++){const a=Math.random()*6.283,sp=70+Math.random()*60;JF.push({k:'sp',x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,t:0,life:.18+Math.random()*.1,col});}}
@@ -2291,7 +2291,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-60)));}catch(_){}
 }
 
-const VERSION='2.091',VNAME='Skins';
+const VERSION='2.092',VNAME='Goldverlust sichtbar';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2451,8 +2451,9 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
- ['2.091 · Skins im Arsenal',['Pro Einheitentyp eine Skin wählen: Glut, Frost, Gift, Schatten, Gold oder Regenbogen (leuchtender Ring mit Funken unter der Einheit)','Skins kaufst du mit Schmiedegold (120 bis 350), sie gelten für alle Einheitentypen','Nur Optik, ohne Einfluss auf die Stärke. Im Duell und 2 gegen 2 sieht dein Partner oder Gegner sie auch']],
- ['2.090 · Arsenal im Hauptmenü',['Neu im Hauptmenü: Arsenal. Jeder Einheitentyp bekommt dauerhaft Waffe, Rüstung, Schuhe und Handschuhe (Handschuhe: Chance auf doppelten Schaden)','Vier Stufen: Bronze, Silber, Gold, Legende. Die Ausrüstung gilt automatisch für jede Einheit dieses Typs, die du baust (auch im Duell und 2 gegen 2)','Schmiede: Bronze kaufen, 3 gleiche Teile verschmelzen, Teile verkaufen, Auto-Verschmelzen. Die Itembox fasst nur 12 Teile','Schmiedegold und Beute gibt es nach jeder Partie: je länger du durchhältst, desto mehr Gold und desto bessere Teile','Die Schmiede im Kampf ist entfallen. Gegner passen sich deiner Ausrüstung an']],
+ ['2.092 · Goldverlust sichtbar',['Verlierst du Gold an Söldner (Treffer auf den König) oder an Plünderer (klauen bei jedem 4. Treffer auf deine Einheiten), erscheint über dem König ein orangenes „−N Gold“','Die Zahlen werden gesammelt und höchstens etwa einmal pro Sekunde gezeigt','Das Gold im Arsenal heißt jetzt Erz, damit es nicht mit dem Gold im Spiel verwechselt wird']],
+ ['2.091 · Skins im Arsenal',['Pro Einheitentyp eine Skin wählen: Glut, Frost, Gift, Schatten, Gold oder Regenbogen (leuchtender Ring mit Funken unter der Einheit)','Skins kaufst du mit Erz (120 bis 350), sie gelten für alle Einheitentypen','Nur Optik, ohne Einfluss auf die Stärke. Im Duell und 2 gegen 2 sieht dein Partner oder Gegner sie auch']],
+ ['2.090 · Arsenal im Hauptmenü',['Neu im Hauptmenü: Arsenal. Jeder Einheitentyp bekommt dauerhaft Waffe, Rüstung, Schuhe und Handschuhe (Handschuhe: Chance auf doppelten Schaden)','Vier Stufen: Bronze, Silber, Gold, Legende. Die Ausrüstung gilt automatisch für jede Einheit dieses Typs, die du baust (auch im Duell und 2 gegen 2)','Schmiede: Bronze kaufen, 3 gleiche Teile verschmelzen, Teile verkaufen, Auto-Verschmelzen. Die Itembox fasst nur 12 Teile','Erz und Beute gibt es nach jeder Partie: je länger du durchhältst, desto mehr Gold und desto bessere Teile','Die Schmiede im Kampf ist entfallen. Gegner passen sich deiner Ausrüstung an']],
  ['2.089 · Ausrüstung und Schmiede',['Jede Einheit bekommt Waffe, Rüstung und Schuhe aus deinem Inventar (Einheit antippen, dann ⚒)','Vier Stufen: Bronze, Silber, Gold, Legende. 3 gleiche Teile werden in der Schmiede für Gold zur nächsten Stufe','Beute nach Wellen und Bossen, Bronze lässt sich in der Schmiede kaufen (Knopf oben rechts im Bauplatz)','Das Inventar bleibt dauerhaft auf diesem Gerät','Die KI bekommt im Schnitt so viel Ausrüstung wie du, die Wellen wachsen mit deiner Stärke mit','Gilt in 1v1, 2v2 und mit Freunden']],
  ['2.088 · Keine Überschneidung',['Info-Fenster liegt unter der Goldanzeige und nicht mehr dahinter, Blitz/Trank-Knöpfe rechts oben','Goldanzeige verschwindet auf dem Endbildschirm und bei Kartenwahl','Verschieben kostet 25 % des gesamten bisher eingesetzten Golds der Einheit (Kauf plus Upgrades)']],
  ['2.087 · Verschieben',['Einheiten lassen sich in der Bauphase für 25 % des Kaufpreises auf ein freies Feld verschieben (Einheit antippen, dann ⇄), mit Stufe und Zweig','Gilt in 1v1, 2v2 und mit Freunden']],
@@ -2589,7 +2590,7 @@ function mpApply(data){
   if(pp!==g.phase){
     if(g.phase==='fight'){WXN=(g.wx&&!g.endless)?WEATHER[g.wx]:null;const wi=waveInfo(g.wave);Snd.sfx(wi&&wi.boss?'boss':'wave');page='build';openPanel=null;inspect=null;closeModals();acc=0;prevKills=g.lanes[0].kills+g.lanes[1].kills;prevHp=[g.lanes[0].kingHp,g.lanes[1].kingHp];
       if(wi&&QUOTES[wi.kind]&&(wi.boss||Math.random()<.5))msg(wi.name+': „'+quoteOf(wi.kind)+'“',false,wi.boss?4500:3000);}
-    else if(g.phase==='build'&&pp==='fight'){msg('Welle '+g.wave+' überstanden. Kopfgeld: +'+g.lanes[0].kg+' Gold.'+(g.lanes[0].loot?' Beute durch Söldner: +'+g.lanes[0].loot+'.':'')+(g.lanes[0].lost?' Verloren an Söldner: −'+g.lanes[0].lost+'.':''));Snd.sfx('waveWin');}
+    else if(g.phase==='build'&&pp==='fight'){msg('Welle '+g.wave+' überstanden. Kopfgeld: +'+g.lanes[0].kg+' Gold.'+(g.lanes[0].loot?' Beute durch Söldner: +'+g.lanes[0].loot+'.':'')+(g.lanes[0].lost?' Gold verloren an Söldner und Plünderer: −'+g.lanes[0].lost+'.':''));Snd.sfx('waveWin');}
     else if(g.phase==='over')showOver();
   }
 }
@@ -2794,10 +2795,11 @@ function loop(t){
     let nSt=0;
     while(acc>=0.05&&g.phase==='fight'&&nSt<4){
       step(g,0.05);acc-=0.05;nSt++;
-      if(g.phase==='build'){mpReady=[false,false];g.rdMine=false;aiAll(g);acc=0;msg(g.wave===CFG.WAVES?(g.final?'Alle 15 Wellen überstanden! Runde 16 ist das Finale: alle 4 Sekunden kommt eine Creep-Welle, immer härter, bis ein König fällt. Bau weiter, auch im Kampf!':'Alle 15 Wellen überstanden! Ab jetzt geht es endlos weiter: weniger, aber stärkere Gegner und neue Typen. Wie lange hältst du durch?'):'Welle '+g.wave+' überstanden. Kopfgeld: +'+g.lanes[0].kg+' Gold.'+(g.lanes[0].loot?' Beute durch Söldner: +'+g.lanes[0].loot+'.':'')+(g.lanes[0].lost?' Verloren an Söldner: −'+g.lanes[0].lost+'.':''));Snd.sfx('waveWin');}
+      if(g.phase==='build'){mpReady=[false,false];g.rdMine=false;aiAll(g);acc=0;msg(g.wave===CFG.WAVES?(g.final?'Alle 15 Wellen überstanden! Runde 16 ist das Finale: alle 4 Sekunden kommt eine Creep-Welle, immer härter, bis ein König fällt. Bau weiter, auch im Kampf!':'Alle 15 Wellen überstanden! Ab jetzt geht es endlos weiter: weniger, aber stärkere Gegner und neue Typen. Wie lange hältst du durch?'):'Welle '+g.wave+' überstanden. Kopfgeld: +'+g.lanes[0].kg+' Gold.'+(g.lanes[0].loot?' Beute durch Söldner: +'+g.lanes[0].loot+'.':'')+(g.lanes[0].lost?' Gold verloren an Söldner und Plünderer: −'+g.lanes[0].lost+'.':''));Snd.sfx('waveWin');}
     }
     if(g.cards&&g._cs!==g.cards){g._cs=g.cards;Snd.sfx(g.cards.m?'ding':'card');}
     if(g.wx&&!g.endless&&g._ws!==g.wave&&g.phase==='fight'){g._ws=g.wave;Snd.sfx(g.wx==='frost'||g.wx==='sturm'?'wind':'rain');}
+    {{const P0=g.lanes[0].pl?g.lanes[0].pl[MEI]:g.lanes[0],gn=(P0&&P0.gl)||0;if(gn<glSeen)glSeen=gn;const nw=performance.now();if(gn>glSeen&&nw-glT>1300){juiceNum(LOX(0)+CFG.KING_X,CFG.KING_Y-58,'−'+(gn-glSeen)+' Gold','#ffb02e',false,'n');glSeen=gn;glT=nw;}}}
     {const k=g.lanes[0].kills+g.lanes[1].kills;if(k>prevKills)Snd.sfx('pop');prevKills=k;const h0=g.lanes[0].kingHp,h1=g.lanes[1].kingHp;if(h0<prevHp[0]-0.5){Snd.sfx('thud');juiceKing(0);if(prevHp[0]-h0>=1)juiceNum(LOX(0)+CFG.KING_X,CFG.KING_Y-34,'−'+Math.round(prevHp[0]-h0),'#ff4a3a',true);}if(h1<prevHp[1]-0.5){Snd.sfx('thud');juiceKing(1);if(prevHp[1]-h1>=1)juiceNum(LOX(1)+CFG.KING_X,CFG.KING_Y-34,'−'+Math.round(prevHp[1]-h1),'#ff4a3a',true);}prevHp=[h0,h1];if(g.lanes[0].lw&&!g.lwm){g.lwm=1;msg('LETZTER WILLE! Dein König leuchtet auf: 5 Sekunden Schild und eine Schockwelle.');Snd.sfx('zap');}}
     if(!window.__uiT||t-window.__uiT>(lowQ?220:110)||g.phase!=='fight'){window.__uiT=t;ui();}
     if(g.phase==='over')showOver();
