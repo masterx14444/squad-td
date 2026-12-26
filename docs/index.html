@@ -311,7 +311,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.090</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.091</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -613,7 +613,7 @@ function ustats(u){const s=ustats0(u),b=ubr(u);if(b){s.maxhp=Math.round(s.maxhp*
 const GEAR={w:[.08,.16,.26,.40],a:[.10,.20,.32,.50],s:[.04,.08,.12,.18],g:[.04,.08,.13,.20]};
 function gbonus(u,k){if(u.gb)return u.gb[k]||0;const E=u.eq;return E&&E[k]>=0?GEAR[k][E[k]]:0;}
 function spendGold(g,l,n){const lane=LP(g,l);if(!canBuild(g))return'phase';n=Math.ceil(n);if(!(n>0&&n<=2000))return'none';if(lane.gold<n)return'gold';lane.gold-=n;return true;}
-function equipUnit(g,l,cx,cy,slot,tier){const lane=LP(g,l);if(!canBuild(g))return'phase';const u=unitAt(lane,cx,cy);if(!u||(lane.pl&&u.own!==lane.cur))return'none';if(!['w','a','s','g'].includes(slot)||!(tier>=-1&&tier<=3))return'none';u.eq=u.eq||{w:-1,a:-1,s:-1,g:-1};u.eq[slot]=tier;const st=ustats(u);u.maxhp=st.maxhp;u.hp=st.maxhp;return true;}
+function equipUnit(g,l,cx,cy,slot,tier){const lane=LP(g,l);if(!canBuild(g))return'phase';const u=unitAt(lane,cx,cy);if(!u||(lane.pl&&u.own!==lane.cur))return'none';if(!['w','a','s','g','k'].includes(slot)||!(tier>=-1&&tier<=(slot==='k'?6:3)))return'none';u.eq=u.eq||{w:-1,a:-1,s:-1,g:-1,k:-1};u.eq[slot]=tier;const st=ustats(u);u.maxhp=st.maxhp;u.hp=st.maxhp;return true;}
 function aiGear(g){
  if(g.mp&&g.mpm!=='coop')return;
  const P=g.lanes[0],A=g.lanes[1];if(!A||!P)return;
@@ -1220,8 +1220,9 @@ function gearTxt(u){const E=u.eq;if(!E)return'';const p=SLOTS.filter(k=>E[k]>=0)
 const SLOTS=['w','a','s','g'],SLN={w:'Waffe',a:'Rüstung',s:'Schuhe',g:'Handschuhe'},SLI={w:'⚔',a:'🛡',s:'👟',g:'🧤'},TN=['Bronze','Silber','Gold','Legende'],TC=['#d9934f','#d5dde6','#f4c93c','#c78bff'];
 const GEFF={w:t=>'+'+Math.round(GEAR.w[t]*100)+'% Schaden/Heilung',a:t=>'+'+Math.round(GEAR.a[t]*100)+'% Leben',s:t=>Math.round(GEAR.s[t]*100)+'% schnellere Angriffe',g:t=>Math.round(GEAR.g[t]*100)+'% Chance auf doppelten Schaden'};
 const ARS_BOX=12,ARS_BUY=60,ARS_MERGE=[40,90,200],ARS_SELL=[10,30,90,270];
+const SKINS=[{n:'Standard'},{n:'Glut',c:'#ff7a2e'},{n:'Frost',c:'#6fd8ff'},{n:'Gift',c:'#7be25a'},{n:'Schatten',c:'#a15cff'},{n:'Gold',c:'#ffd84a'},{n:'Regenbogen',c:'#ffffff',rb:1}],SKIN_COST=[0,120,120,120,120,200,350];
 let arsFac=null,arsTab='units',arsSel=null;
-function arsGet(){const sv=loadSave(),a=sv.ars||{};const o={fg:a.fg===undefined?100:Math.max(0,a.fg|0),box:(a.box||[]).filter(x=>x&&SLOTS.includes(x.k)&&x.t>=0&&x.t<=3).slice(0,ARS_BOX),eq:a.eq||{},af:a.af?1:0};return o;}
+function arsGet(){const sv=loadSave(),a=sv.ars||{};const o={fg:a.fg===undefined?100:Math.max(0,a.fg|0),box:(a.box||[]).filter(x=>x&&SLOTS.includes(x.k)&&x.t>=0&&x.t<=3).slice(0,ARS_BOX),eq:a.eq||{},af:a.af?1:0,sk:(a.sk||[]).filter(x=>x>=1&&x<=6)};return o;}
 function arsPut(o){const sv=loadSave();sv.ars=o;storeSave(sv);}
 function arsAuto(a){if(!a.af)return 0;let n=0,ch=true;while(ch){ch=false;for(let t=0;t<3&&!ch;t++)for(const k of SLOTS){const idx=[];a.box.forEach((x,i)=>{if(x.k===k&&x.t===t)idx.push(i);});if(idx.length>=3&&a.fg>=ARS_MERGE[t]){idx.slice(0,3).reverse().forEach(i=>a.box.splice(i,1));a.fg-=ARS_MERGE[t];a.box.push({k,t:t+1});n++;ch=true;break;}}}return n;}
 function arsAdd(a,k,t){if(a.box.length>=ARS_BOX){a.fg+=ARS_SELL[t];return false;}a.box.push({k,t});return true;}
@@ -1238,7 +1239,7 @@ function arsReward(g,w){
   return ' · Schmiedegold +'+fg+(got.length?' · Beute: '+got.join(', '):'')+(lost?' · Box voll, '+lost+' Teil(e) verkauft':'')+(mg?' · '+mg+'× automatisch verschmolzen':'');}catch(e){return'';}
 }
 function arsLoadout(fac,type){const E=arsGet().eq[fac+':'+type]||{};return E;}
-function arsApply(cx,cy,type){try{if(!g)return;const E=arsLoadout(g.lanes[0].fac,type);SLOTS.forEach(k=>{if(E[k]>=0&&E[k]<=3)equipUnit(g,MEI,cx,cy,k,E[k]);});}catch(e){}}
+function arsApply(cx,cy,type){try{if(!g)return;const E=arsLoadout(g.lanes[0].fac,type);SLOTS.forEach(k=>{if(E[k]>=0&&E[k]<=3)equipUnit(g,MEI,cx,cy,k,E[k]);});if(E.k>0&&E.k<=6&&arsGet().sk.includes(E.k))equipUnit(g,MEI,cx,cy,'k',E.k);}catch(e){}}
 function arsKeys(){return Object.keys(FACTIONS);}
 function arsHtml(){
   const a=arsGet();if(!arsFac||!FACTIONS[arsFac])arsFac=pf&&FACTIONS[pf]?pf:arsKeys()[0];
@@ -1252,8 +1253,9 @@ function arsHtml(){
       const d=FACTIONS[arsFac].units[type],key=arsFac+':'+type,E=a.eq[key]||{};
       h+='<div class="cosc arsc"><div class="arsh">'+unitImg(arsFac,type,48)+'<div><b>'+d.name+'</b><small>'+(ROLE_NAME[type]||type)+'</small></div></div><div class="arss">'
        +SLOTS.map(k=>{const t=E[k]===undefined?-1:E[k];const on=arsSel&&arsSel.key===key&&arsSel.k===k;
-         return '<button class="slot'+(on?' on':'')+'" data-ar="slot:'+key.replace(':','|')+':'+k+'" style="'+(t>=0?'border-color:'+TC[t]+';color:'+TC[t]:'')+'" aria-label="'+SLN[k]+(t>=0?' '+TN[t]:' leer')+'">'+SLI[k]+'<i>'+(t>=0?TN[t]:'–')+'</i></button>';}).join('')+'</div>';
-      if(arsSel&&arsSel.key===key){const k=arsSel.k,cur=E[k]===undefined?-1:E[k];
+         return '<button class="slot'+(on?' on':'')+'" data-ar="slot:'+key.replace(':','|')+':'+k+'" style="'+(t>=0?'border-color:'+TC[t]+';color:'+TC[t]:'')+'" aria-label="'+SLN[k]+(t>=0?' '+TN[t]:' leer')+'">'+SLI[k]+'<i>'+(t>=0?TN[t]:'–')+'</i></button>';}).join('')+'</div><button class="chip" data-ar="slot:'+key.replace(':','|')+':k" style="margin-top:6px;'+(E.k>0?'border-color:'+(SKINS[E.k].c||'#fff')+';color:'+(SKINS[E.k].c||'#fff'):'')+'">🎨 Skin: '+SKINS[E.k>0?E.k:0].n+'</button>';
+      if(arsSel&&arsSel.key===key&&arsSel.k==='k'){h+='<div class="arsp"><small>Skins sind nur Optik (Leuchtspur unter der Einheit). Gekaufte Skins gelten für alle Einheitentypen.</small><div class="arsm2">'+SKINS.map((q,i)=>i===0?'':(a.sk.includes(i)?'<button class="chip" data-ar="sk:'+i+'" style="color:'+q.c+';'+(E.k===i?'border-color:'+q.c:'')+'">'+q.n+(E.k===i?' ✓':'')+'</button>':'<button class="chip" data-ar="bsk:'+i+'"'+(a.fg>=SKIN_COST[i]?'':' disabled')+'>🔒 '+q.n+' · '+SKIN_COST[i]+'</button>')).join('')+'</div>'+(E.k>0?'<button class="chip" data-ar="off">Standard-Optik</button>':'')+'</div>';}
+      else if(arsSel&&arsSel.key===key){const k=arsSel.k,cur=E[k]===undefined?-1:E[k];
         h+='<div class="arsp"><small><b>'+SLN[k]+'</b>'+(cur>=0?' · '+TN[cur]+': '+GEFF[k](cur):'')+'</small>';
         const opts=a.box.map((x,i)=>x.k===k?'<button class="chip ait" data-ar="eq:'+i+'" style="border-color:'+TC[x.t]+';color:'+TC[x.t]+'">'+TN[x.t]+' · '+GEFF[k](x.t)+'</button>':'').join('');
         h+=(opts||'<small>Keine passenden Teile in der Box.</small>')+(cur>=0?'<button class="chip" data-ar="off">Ablegen</button>':'')+'</div>';}
@@ -1274,6 +1276,9 @@ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.clos
   else if(c==='fac'){arsFac=x;arsSel=null;ok=false;}
   else if(c==='slot'){{const kk=x.replace('|',':');arsSel=(arsSel&&arsSel.key===kk&&arsSel.k===y)?null:{key:kk,k:y};}ok=false;}
   else if(c==='eq'&&arsSel){const i=+x,it=a.box[i];if(it&&it.k===arsSel.k){const E=a.eq[arsSel.key]=a.eq[arsSel.key]||{},old=E[it.k];a.box.splice(i,1);if(old>=0)a.box.push({k:it.k,t:old});E[it.k]=it.t;Snd.sfx('up');}}
+  else if(c==='sk'){const q=+x;if(arsSel&&a.sk.includes(q)){const E=a.eq[arsSel.key]=a.eq[arsSel.key]||{};E.k=q;Snd.sfx('up');}}
+  else if(c==='bsk'){const q=+x;if(!a.sk.includes(q)&&q>=1&&q<=6&&a.fg>=SKIN_COST[q]){a.fg-=SKIN_COST[q];a.sk.push(q);Snd.sfx('coin');}}
+  else if(c==='off'&&arsSel&&arsSel.k==='k'){const E=a.eq[arsSel.key]||{};E.k=-1;}
   else if(c==='off'&&arsSel){const E=a.eq[arsSel.key]||{},old=E[arsSel.k];if(old>=0){if(a.box.length>=ARS_BOX){msg('Box voll. Verkaufe zuerst ein Teil.',true);ok=false;}else{a.box.push({k:arsSel.k,t:old});E[arsSel.k]=-1;}}}
   else if(c==='buy'&&a.fg>=ARS_BUY&&a.box.length<ARS_BOX){a.fg-=ARS_BUY;a.box.push({k:x,t:0});arsAuto(a);Snd.sfx('coin');}
   else if(c==='mer'){const t=+y,idx=[];a.box.forEach((q,i)=>{if(q.k===x&&q.t===t)idx.push(i);});if(idx.length>=3&&a.fg>=ARS_MERGE[t]){idx.slice(0,3).reverse().forEach(i=>a.box.splice(i,1));a.fg-=ARS_MERGE[t];a.box.push({k:x,t:t+1});Snd.sfx('up');arsAuto(a);}}
@@ -1842,6 +1847,7 @@ function waterFx(l){
     }
     ctx.restore();});
 }
+function skinFx(k,x,y,r){const q=SKINS[k];if(!q)return;const T=performance.now()/1000;const col=q.rb?'hsl('+Math.floor(T*120%360)+',90%,60%)':q.c;ctx.save();ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=1.6;ctx.globalAlpha=.55;ctx.beginPath();ctx.ellipse(x,y+r*0.95,r*1.5,r*0.7,0,0,7);ctx.stroke();ctx.globalAlpha=.18;ctx.fill();ctx.globalAlpha=.85;for(let i=0;i<3;i++){const a=T*2+i*2.094,px=x+Math.cos(a)*r*1.3,py=y+r*0.95+Math.sin(a)*r*0.6-((T*14+i*5)%10);ctx.beginPath();ctx.arc(px,py,1.4,0,7);ctx.fill();}ctx.restore();}
 function drawUnitArt(fac,type,x,y,r,team,br,an){const f=ART['u_'+fac+'_'+type]||ART['u_'+type];if(!f){shape(type,x,y,r,team);return;}const s=r*2.9/64,ga=ctx.globalAlpha;ctx.save();ctx.fillStyle=team;ctx.globalAlpha=ga*0.55;ctx.beginPath();ctx.ellipse(x,y+r*0.95,r*1.15,r*0.5,0,0,7);ctx.fill();ctx.globalAlpha=ga;if(an){ctx.translate(x+an.dx,y+an.dy);ctx.rotate(an.rot);ctx.scale(s*an.sx,s*an.sy);ctx.translate(-32,-32);}else{ctx.translate(x-32*s,y-32*s);ctx.scale(s,s);}f(ctx);flashAn(an);if(br&&br.sg)drawEmb(ctx,br.sg,fac,br===(BRX(fac,type)||{}).b?'b':'a');ctx.restore();slashFx(an,x,y,r);}
 const LEX_AB={
  swarm:'Schwarmflut: weicht 12% aller Angriffe aus',
@@ -2285,7 +2291,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-60)));}catch(_){}
 }
 
-const VERSION='2.090',VNAME='Arsenal';
+const VERSION='2.091',VNAME='Skins';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2445,6 +2451,7 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.091 · Skins im Arsenal',['Pro Einheitentyp eine Skin wählen: Glut, Frost, Gift, Schatten, Gold oder Regenbogen (leuchtender Ring mit Funken unter der Einheit)','Skins kaufst du mit Schmiedegold (120 bis 350), sie gelten für alle Einheitentypen','Nur Optik, ohne Einfluss auf die Stärke. Im Duell und 2 gegen 2 sieht dein Partner oder Gegner sie auch']],
  ['2.090 · Arsenal im Hauptmenü',['Neu im Hauptmenü: Arsenal. Jeder Einheitentyp bekommt dauerhaft Waffe, Rüstung, Schuhe und Handschuhe (Handschuhe: Chance auf doppelten Schaden)','Vier Stufen: Bronze, Silber, Gold, Legende. Die Ausrüstung gilt automatisch für jede Einheit dieses Typs, die du baust (auch im Duell und 2 gegen 2)','Schmiede: Bronze kaufen, 3 gleiche Teile verschmelzen, Teile verkaufen, Auto-Verschmelzen. Die Itembox fasst nur 12 Teile','Schmiedegold und Beute gibt es nach jeder Partie: je länger du durchhältst, desto mehr Gold und desto bessere Teile','Die Schmiede im Kampf ist entfallen. Gegner passen sich deiner Ausrüstung an']],
  ['2.089 · Ausrüstung und Schmiede',['Jede Einheit bekommt Waffe, Rüstung und Schuhe aus deinem Inventar (Einheit antippen, dann ⚒)','Vier Stufen: Bronze, Silber, Gold, Legende. 3 gleiche Teile werden in der Schmiede für Gold zur nächsten Stufe','Beute nach Wellen und Bossen, Bronze lässt sich in der Schmiede kaufen (Knopf oben rechts im Bauplatz)','Das Inventar bleibt dauerhaft auf diesem Gerät','Die KI bekommt im Schnitt so viel Ausrüstung wie du, die Wellen wachsen mit deiner Stärke mit','Gilt in 1v1, 2v2 und mit Freunden']],
  ['2.088 · Keine Überschneidung',['Info-Fenster liegt unter der Goldanzeige und nicht mehr dahinter, Blitz/Trank-Knöpfe rechts oben','Goldanzeige verschwindet auf dem Endbildschirm und bei Kartenwahl','Verschieben kostet 25 % des gesamten bisher eingesetzten Golds der Einheit (Kauf plus Upgrades)']],
@@ -3052,6 +3059,7 @@ function draw(){
       if(u.lvl>=3){ctx.strokeStyle=u.br==='a'?'#ff7a5c':u.br==='b'?'#5cc8ff':COL.gold;ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(ux,uy,rr+3,0,Math.PI*2);ctx.stroke();}
       if(u.lvl>=5){ctx.beginPath();ctx.arc(ux,uy,rr+5.5,0,Math.PI*2);ctx.stroke();}
       if(l===MEI)auraFx(ux,uy,rr);
+      if(u.eq&&u.eq.k>0)skinFx(u.eq.k,ux,uy,rr);
       if(u.stun>0)ctx.globalAlpha=.45;
       drawUnitArt(u.fac,u.type,ux,uy,rr,team,ubr(u),animOf(u,ux,uy,u.tx,u.ty,u.type==='archer'||u.type==='f_aa'||u.type==='f_fa'?'r':u.type==='mage'?'c':u.type==='healer'||u.type==='f_ta'?'h':'m'));
       if(movePend&&l===0&&u===movePend&&page==='unit'&&inspect===movePend){ctx.strokeStyle=COL.gold;ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(ux,uy,rr+5+Math.sin(performance.now()/160),0,Math.PI*2);ctx.stroke();}
