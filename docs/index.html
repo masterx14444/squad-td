@@ -193,6 +193,9 @@ tr.w td:first-child{color:var(--west);font-weight:700} tr.e td:first-child{color
 .hint{font-size:14px;color:var(--muted);line-height:1.35;margin:0}
 #home{display:flex;flex-direction:column;gap:10px;max-width:520px;margin:0 auto;padding:8px 0 24px}
 #home .hero{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 2px}
+#home .hero{position:relative;background:radial-gradient(ellipse at 50% 0%,rgba(233,185,73,.16),transparent 70%);border-radius:18px;padding:12px 0 6px}#home .hchips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:6px}#home .hchips span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700;color:var(--fg)}
+#home .tile.acc{border-color:color-mix(in srgb,var(--ac) 55%,var(--line))}#home .tile.acc i{color:var(--ac)}#home .tile.acc{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 14%,transparent),var(--panel))}#home .newsb{flex-direction:row;align-items:baseline;gap:10px;position:relative;min-height:0;padding:10px 14px}#home .newsb small{color:var(--muted)}
+
 #home .logo svg{width:72px;height:72px;filter:drop-shadow(0 4px 10px rgba(233,185,73,.25))}
 #home .hero h1{margin:4px 0 0}#home .hero .sub{margin:4px 0 0;max-width:300px}
 #home .ver{background:rgba(233,185,73,.1);border:1px solid rgba(233,185,73,.35);border-radius:999px;padding:3px 12px;margin-top:6px;letter-spacing:.1em}
@@ -323,7 +326,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.098</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.099</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -2345,7 +2348,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-60)));}catch(_){}
 }
 
-const VERSION='2.098',VNAME='Neue Partie';
+const VERSION='2.099',VNAME='Hauptmenü';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2505,6 +2508,7 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.099 · Hauptmenü neu geordnet',['Neue Gruppen: Spielen, Entwicklung (Arsenal, Sammlung, Profil) und Wissen (Lexikon, Statistik, Bestenliste). Alle Kacheln mit Symbolen und Farben','Oben siehst du Siege, beste Welle und dein Erz auf einen Blick; das Arsenal zeigt, wie viele Teile in der Box liegen']],
  ['2.098 · Neue Partie, überarbeitet',['Die Seite „Neue Partie“ ist neu gestaltet: Schwierigkeit mit Farbmarkierung und Kurzbeschreibung, Volk per Symbol-Raster, dazu eine große Volkskarte in der Farbe des Volkes mit allen sechs Einheiten, Kosten und Volkskraft']],
  ['2.097 · Volk-Symbole',['Im Lexikon und im Arsenal wählst du ein Volk jetzt über runde Symbole mit Farbe und Figur statt über lange Textknöpfe. Alle 17 Völker passen auf einen Blick auf den Bildschirm']],
  ['2.096 · Neue Creeps und härtere Wellen',['5 neue Gegner: Nebelläufer (schnell, weicht aus), Sprengkäfer (explodiert beim Tod), Eisenpanzer (25 % weniger Schaden), Wundpriester (heilt die Welle) und Kriegsrufer (die Welle in der Nähe macht mehr Schaden)','Priester und Kriegsrufer kommen nur als Begleiter in Mischwellen, ab Welle 8. Die anderen ab Welle 4 bis 8, dazu mehr Abwechslung in der Reihenfolge','Alle Gegner haben auf Normal und höher etwa 8 % mehr Leben. Neues Lexikon-Kapitel mit Tipps','Auf Leicht bleibt alles wie vorher']],
@@ -2775,22 +2779,24 @@ function showHome(){
     const sv=loadSave();let seen='';try{seen=localStorage.getItem('squadtd-seen')||'';}catch(_){}
     const nw=NEWS[0],card=seen!==VERSION?'<div class="hbtn" style="border-color:var(--gold);cursor:default"><b>Neu in '+nw[0]+'</b><small style="color:var(--fg)">'+nw[1].map(x=>'• '+x).join('<br>')+'</small><button class="chip" id="h-seen" style="align-self:flex-start;margin-top:6px">Verstanden</button></div>':'';
     const LI=lvInfo(sv.xp),DD=dailyDef(),DR=loadDaily(),dok=DR.date===DD.key&&DR.done,db=dok&&DR.best?(DR.best.win?'Sieg':'Welle '+DR.best.wave)+' · König '+DR.best.hp:'';
-    const ic=(p)=>'<i><svg viewBox="0 0 24 24">'+p+'</svg></i>';
+    const ic=(p)=>'<i><svg viewBox="0 0 24 24">'+p+'</svg></i>';const AR=arsGet();
     const logo='<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#16273a" stroke="#e9b949" stroke-width="2.5"/><path d="M15 43 L13 24 L25 33 L32 19 L39 33 L51 24 L49 43 Z" fill="#e9b949"/><rect x="15" y="45" width="34" height="5" rx="2" fill="#c99a2e"/><circle cx="32" cy="16" r="2.6" fill="#fff3b0"/><circle cx="13" cy="22" r="2.2" fill="#fff3b0"/><circle cx="51" cy="22" r="2.2" fill="#fff3b0"/></svg>';
     const nb=seen!==VERSION?'<div class="newsbar"><b>Neu in '+nw[0]+'</b>'+nw[1].slice(0,2).map(x=>'<span>• '+x+'</span>').join('')+'<button class="chip" id="h-seen" style="align-self:flex-start;margin-top:4px">Verstanden</button></div>':'';
-    h='<div class="hero"><div class="logo">'+logo+'</div><h1>Squad TD</h1><div class="ver">Version '+VERSION+' · '+VNAME+'</div><p class="sub">Baue deine Armee, schicke Söldner, verteidige deinen König.</p><div class="lvl"><b>'+pname()+' · Level '+LI.L+' · '+LI.title+'</b><div class="lvbar"><i style="width:'+(LI.need?Math.round(100*LI.rem/LI.need):100)+'%"></i></div><small>'+(LI.need?LI.rem+' / '+LI.need+' XP bis Level '+(LI.L+1):'Höchstes Level')+'</small></div></div>'+nb+
+    h='<div class="hero"><div class="logo">'+logo+'</div><h1>Squad TD</h1><div class="ver">Version '+VERSION+' · '+VNAME+'</div><p class="sub">Baue deine Armee, schicke Söldner, verteidige deinen König.</p><div class="hchips"><span>🏆 '+(sv.wins||0)+' Siege</span><span>⚔ beste Welle '+(sv.best?Math.max(0,...Object.values(sv.best)):0)+'</span><span>⚒ '+AR.fg+' Erz</span></div><div class="lvl"><b>'+pname()+' · Level '+LI.L+' · '+LI.title+'</b><div class="lvbar"><i style="width:'+(LI.need?Math.round(100*LI.rem/LI.need):100)+'%"></i></div><small>'+(LI.need?LI.rem+' / '+LI.need+' XP bis Level '+(LI.L+1):'Höchstes Level')+'</small></div></div>'+nb+
       '<div class="sec">Spielen</div>'+
       '<button class="hbtn main play1" id="h-ai"><span class="pi"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span><span class="pt"><b>Gegen die KI</b><small>1 gegen 1 · Volk wählen · 15 Wellen oder Endlos</small></span></button>'+
       '<button class="hbtn daily" id="h-daily"><span class="dt"><b>Tagesherausforderung'+(dok?' ✓':'')+'</b><small>'+FACTIONS[DD.pf].name+' gegen '+FACTIONS[DD.af].name+' · '+DD.mod.n+'</small><small>'+DD.mod.d+'</small><small class="dm">'+(dok?'Bestwert heute: '+db+' · ':'Heute noch offen · ')+'Serie: '+dailyStreak()+' Tage'+(dok?'':' · +60 Bonus-XP')+'</small></span></button>'+
       '<div class="row2"><button class="hbtn tile" id="h-4">'+ic('<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6M10 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/>')+'<b>2 gegen 2</b><small>Mit KI-Partner</small></button>'+
       '<button class="hbtn tile" id="h-mp">'+ic('<path d="M5 5l9 9M19 5l-9 9M4 16l4 4M20 16l-4 4M14 14l2 2M10 14l-2 2"/>')+'<b>Mit Freund</b><small>1v1 oder 2v2 per Raumcode</small></button></div>'+
-      '<div class="row2"><button class="hbtn tile" id="h-prof"><b>Profil</b><small>'+pname()+' · 1v1 '+rankInfo((sv.rk||{}).m1).name+' · 2v2 '+rankInfo((sv.rk||{}).m4).name+'</small></button><button class="hbtn tile" id="h-cos"><b>Sammlung</b><small>Skins, Banner, Posen</small></button></div>'+
-      '<button class="hbtn" id="h-ars"><b>⚒ Arsenal</b><small>Waffen, Rüstung, Schuhe und Handschuhe für jede Einheit · Schmiede</small></button>'+
-      '<button class="hbtn" id="h-top"><b>Bestenlisten</b><small>Deine besten Partien und Bilanz gegen Freunde</small></button>'+
+      '<div class="sec">Entwicklung</div>'+
+      '<div class="tiles3"><button class="hbtn tile acc" id="h-ars" style="--ac:#ff9a3c">'+(AR.box.length?'<span class="badge">'+AR.box.length+'</span>':'')+ic('<path d="M4 20l9-9M13 11l7-7v5l-4 4zM3 17l4 4"/>')+'<b>Arsenal</b><small>'+AR.fg+' Erz</small></button>'+
+      '<button class="hbtn tile acc" id="h-cos" style="--ac:#c78bff">'+ic('<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 6 3-6M12 21V9"/>')+'<b>Sammlung</b><small>Skins, Banner</small></button>'+
+      '<button class="hbtn tile acc" id="h-prof" style="--ac:#7bd88f">'+ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>')+'<b>Profil</b><small>'+rankInfo(Math.max((sv.rk||{}).m1||0,(sv.rk||{}).m4||0)).name+'</small></button></div>'+
       '<div class="sec">Wissen</div>'+
-      '<div class="tiles3"><button class="hbtn tile" id="h-dex">'+ic('<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>')+'<b>Lexikon</b><small>Einheiten, Gegner, Karten</small></button>'+
-      '<button class="hbtn tile" id="h-st">'+ic('<path d="M5 20V10M12 20V4M19 20v-7"/>')+'<b>Statistik</b><small>'+(sv.games?sv.games+' Partien · '+(sv.wins||0)+' Siege':'Noch keine Partie')+'</small></button>'+
-      '<button class="hbtn tile" id="h-news">'+(seen!==VERSION?'<span class="badge">NEU</span>':'')+ic('<path d="M12 3l2.4 5.6L20 9.5l-4.3 3.8 1.3 5.7L12 16l-5 3 1.3-5.7L4 9.5l5.6-.9z"/>')+'<b>Neuigkeiten</b><small>Alle Versionen</small></button></div>'+
+      '<div class="tiles3"><button class="hbtn tile" id="h-dex">'+ic('<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>')+'<b>Lexikon</b><small>Völker, Gegner</small></button>'+
+      '<button class="hbtn tile" id="h-st">'+ic('<path d="M5 20V10M12 20V4M19 20v-7"/>')+'<b>Statistik</b><small>'+(sv.games?sv.games+' Partien':'Noch leer')+'</small></button>'+
+      '<button class="hbtn tile" id="h-top">'+ic('<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 20h8"/>')+'<b>Bestenliste</b><small>Rekorde</small></button></div>'+
+      '<button class="hbtn newsb" id="h-news">'+(seen!==VERSION?'<span class="badge">NEU</span>':'')+'<b>Neuigkeiten</b><small>Alle Versionen ansehen</small></button>'+
       '<p class="foot">Spielstände und Statistik bleiben nur in deinem Browser.</p>';
   }else if(homeView==='stats'){h=back+'<div class="hv"><h2>Statistik</h2>'+statsHtml()+'</div>';}
   else if(homeView==='cos'){h=back+cosHtml();}
