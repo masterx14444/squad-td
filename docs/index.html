@@ -137,6 +137,19 @@ h1{margin:0;font-family:var(--font-display);font-size:22px;letter-spacing:.04em;
 .info .k{color:var(--fg);font-variant-numeric:tabular-nums}
 .info .gd{color:var(--gold)}
 .card4{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:42px;gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px}
+
+#gpill{background:linear-gradient(180deg,rgba(24,34,50,.94),rgba(8,14,22,.92))!important;border-color:rgba(233,185,73,.5)!important;gap:5px!important;padding:3px 12px 3px 8px!important}
+#gpill small{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 6px 0 -2px;align-self:flex-end;padding-bottom:3px}
+#gpill em{font-style:normal;font-size:11px;font-weight:600;color:var(--muted);align-self:flex-end;padding-bottom:3px;border-left:1px solid var(--line);padding-left:6px}
+#gpill .gd{width:16px!important;height:16px!important;background:radial-gradient(circle at 35% 30%,#fff3b0,#e9b949 55%,#a8761a)!important;box-shadow:0 0 0 2px rgba(233,185,73,.25)}
+#gpill .wd{width:15px!important;height:10px!important;border:0!important;margin-left:2px!important;border-radius:3px;background:linear-gradient(180deg,#b9824f,#7a4e2a);box-shadow:inset -3px 0 0 #d9a572,0 0 0 1px rgba(0,0,0,.4)}
+.king .lab{font-size:11.5px!important}.king .lab span:first-child:before{content:"♛ ";color:var(--gold)}
+.king .bar{height:9px!important;border-radius:5px!important;border:1px solid rgba(255,255,255,.1)}.king .bar i{border-radius:4px}
+.round{background:linear-gradient(180deg,var(--panel-2),var(--panel))!important;border-radius:12px!important;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#wave{font-size:15px!important}
+.cb{border-radius:10px!important;background:linear-gradient(180deg,var(--panel-2),var(--panel))!important;box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 2px 4px rgba(0,0,0,.25)}
+.cb.bld{background:linear-gradient(180deg,#245552,#1c3b3a)!important}.cb.go2{background:linear-gradient(180deg,#f2cb62,var(--gold))!important}
+.cb .lb.g{color:#ffd45a}.cb .lb.m{color:#8de6a0}.cb.act{box-shadow:0 0 0 1px var(--gold),0 0 10px rgba(233,185,73,.35)}
 .cb{position:relative;background:var(--panel-2);border:1.5px solid var(--line);border-radius:6px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1;min-width:0}
 .cb .hk{position:absolute;top:1px;left:3px;font-style:normal;font-size:9px;font-weight:700;color:var(--muted)}
 .cb .gl{font-size:17px;line-height:1.05}.cb .gl .uimg{display:block;margin:0 auto}
@@ -326,7 +339,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.099</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.100</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -2304,7 +2317,7 @@ function ui(){
   {const kb=$('kskills');if(kb){const ks=ksOf(me),on=(ks.bolt>0||ks.pots>0);kb.hidden=!on;if(on){const bb=$('ksb'),pb=$('ksp');bb.hidden=!ks.bolt;bb.disabled=ks.bolt!==1||g.phase!=='fight';bb.textContent=ks.bolt===2?'⚡ benutzt':'⚡ Blitz';pb.hidden=ks.pots<=0&&true;pb.disabled=ks.pots<=0||me.kingHp>=CFG.KING_HP;pb.textContent='✚ Trank ×'+ks.pots;if(!bb.onclick){bb.onclick=()=>{if(mpGame==='guest'){if(mpRoom)mpRoom.emit('cmd',{c:'useBolt',a:[]}).catch(()=>{});msg('Kettenblitz!');}else if(useBoltL(g,g.lanes[0]))msg('Kettenblitz!');ui();};pb.onclick=()=>{if(mpGame==='guest'){if(mpRoom)mpRoom.emit('cmd',{c:'usePot',a:[]}).catch(()=>{});msg('König geheilt.');}else if(usePotL(g,g.lanes[0]))msg('König geheilt.');ui();};}}}}
   setT('gold',String(me.gold));setT('myth',String(me.myth));
   {const gp=$('gpill'),fl=$('field'),pl=$('play');
-  if(gp&&fl&&pl&&!pl.hidden&&g&&g.phase!=='over'&&$('cards').hidden){const r=fl.getBoundingClientRect();gp.hidden=false;gp.style.left=(r.left+6)+'px';gp.style.top=(r.top+6)+'px';$('gp1').textContent=Math.floor(me.gold);$('gp2').textContent=Math.floor(me.myth);const bn=me.fac==='sold'?Math.round(sBonus(g,me,0)*100):0;$('gp3').textContent=me.fac==='sold'?'+'+bn+'% Schaden':'';}else if(gp)gp.hidden=true;}
+  if(gp&&fl&&pl&&!pl.hidden&&g&&g.phase!=='over'&&$('cards').hidden){const r=fl.getBoundingClientRect();gp.hidden=false;gp.style.left=(r.left+6)+'px';gp.style.top=(r.top+6)+'px';$('gp1').textContent=Math.floor(me.gold);$('gp2').textContent=Math.floor(me.myth);const bn=me.fac==='sold'?Math.round(sBonus(g,me,0)*100):0;$('gp4').textContent='+'+(CFG.BASE_INCOME+(me.income||0))+' pro Runde';$('gp3').textContent=me.fac==='sold'?'+'+bn+'% Schaden':'';}else if(gp)gp.hidden=true;}
   setT('sup',pu(me).length+'/'+(CFG.GRID_H*CFG.GRID_W/(me.pl?2:1)));
   const hw=Math.max(0,Math.round(me.kingHp)),he=Math.max(0,Math.round(ai.kingHp));
   setT('khw',String(hw));setT('khe',String(he));
@@ -2348,7 +2361,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-60)));}catch(_){}
 }
 
-const VERSION='2.099',VNAME='Hauptmenü';
+const VERSION='2.100',VNAME='Spielansicht';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2508,6 +2521,7 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.100 · Spielansicht aufgeräumt',['Goldanzeige mit Münze, Holzsymbol, Beschriftung und dem Einkommen pro Runde','Wellenkarte, Königsleisten (mit Krone, dicker) und Befehlsknöpfe runder und klarer, Kosten in Gold- und Holzfarbe']],
  ['2.099 · Hauptmenü neu geordnet',['Neue Gruppen: Spielen, Entwicklung (Arsenal, Sammlung, Profil) und Wissen (Lexikon, Statistik, Bestenliste). Alle Kacheln mit Symbolen und Farben','Oben siehst du Siege, beste Welle und dein Erz auf einen Blick; das Arsenal zeigt, wie viele Teile in der Box liegen']],
  ['2.098 · Neue Partie, überarbeitet',['Die Seite „Neue Partie“ ist neu gestaltet: Schwierigkeit mit Farbmarkierung und Kurzbeschreibung, Volk per Symbol-Raster, dazu eine große Volkskarte in der Farbe des Volkes mit allen sechs Einheiten, Kosten und Volkskraft']],
  ['2.097 · Volk-Symbole',['Im Lexikon und im Arsenal wählst du ein Volk jetzt über runde Symbole mit Farbe und Figur statt über lange Textknöpfe. Alle 17 Völker passen auf einen Blick auf den Bildschirm']],
@@ -3243,5 +3257,5 @@ if(window.ResizeObserver)new ResizeObserver(fit).observe($('field'));
 requestAnimationFrame(loop);
 })();
 </script>
-<div id="gpill" hidden><span class="gd"></span><b id="gp1">0</b><span class="wd"></span><b id="gp2">0</b><i id="gp3"></i></div>
+<div id="gpill" hidden><span class="gd"></span><b id="gp1">0</b><small>Gold</small><span class="wd"></span><b id="gp2">0</b><small>Holz</small><em id="gp4"></em><i id="gp3"></i></div>
 </body></html>
