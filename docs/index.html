@@ -103,6 +103,7 @@ h1{margin:0;font-family:var(--font-display);font-size:22px;letter-spacing:.04em;
 #kw i{background:var(--west)} #ke i{background:var(--east)}
 .field{position:relative;flex:1;min-height:230px;border:0;border-radius:6px;overflow:hidden;background:var(--water)}
 #cv{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;touch-action:manipulation}
+#home .facg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:4px 0 8px}.fic{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0;background:var(--panel);border:2px solid var(--line);border-radius:12px;color:var(--muted);min-width:0}.fic span{display:flex;width:40px;height:40px;border-radius:50%;align-items:center;justify-content:center;background:radial-gradient(circle,color-mix(in srgb,var(--fc) 45%,#0b1420),#0b1420);border:2px solid var(--fc)}.fic span img{width:32px;height:32px}.fic i{font-style:normal;font-size:9.5px;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:clip;white-space:nowrap}.fic.on{border-color:var(--gold);color:var(--fg);background:rgba(233,185,73,.12)}
 #glf{position:fixed;z-index:9;pointer-events:none;font:900 30px Rajdhani,system-ui,sans-serif;color:#ffd21f;text-shadow:0 2px 0 #000,0 0 8px rgba(0,0,0,.8);opacity:0}#glf.go{animation:glfa 1.3s ease-out}@keyframes glfa{0%{opacity:1;transform:scale(1.7)}15%{transform:scale(1)}70%{opacity:1}100%{opacity:0;transform:translateY(22px)}}
 #glg{position:fixed;z-index:9;pointer-events:none;font:900 30px Rajdhani,system-ui,sans-serif;color:#7bff9a;text-shadow:0 2px 0 #000,0 0 8px rgba(0,0,0,.8);opacity:0}#glg.go{animation:glfa 1.3s ease-out}
 #itoast{position:fixed;z-index:9;pointer-events:none;display:flex;flex-direction:column;gap:3px;opacity:0;transition:opacity .35s}#itoast.on{opacity:1}#itoast span{background:rgba(8,14,22,.9);border:1px solid var(--gold);border-radius:8px;padding:2px 9px;font:700 15px Rajdhani,system-ui,sans-serif;color:#ffe27a;width:max-content}#itoast span.ok{border-color:#7bff9a;color:#b8ffcb}#itoast span.bad{border-color:#ff6a5a;color:#ffb0a0}
@@ -315,7 +316,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.096</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.097</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -1258,7 +1259,7 @@ function arsHtml(){
   let h='<div class="hv"><h2>Arsenal</h2><div class="arsb"><span>⚒ <b>'+a.fg+'</b> Erz</span><span>Box '+a.box.length+'/'+ARS_BOX+'</span><button class="chip" data-ar="auto" aria-pressed="'+(a.af?'true':'false')+'">Auto-Fusion '+(a.af?'an':'aus')+'</button></div>';
   h+='<div class="costabs"><button class="chip'+(arsTab==='units'?' act':'')+'" data-ar="tab:units">Einheiten</button><button class="chip'+(arsTab==='forge'?' act':'')+'" data-ar="tab:forge">Schmiede</button></div>';
   if(arsTab==='units'){
-    h+='<div class="arsf">'+arsKeys().map(f=>'<button class="chip'+(f===arsFac?' act':'')+'" data-ar="fac:'+f+'">'+FACTIONS[f].name+'</button>').join('')+'</div>';
+    h+='<div class="facg">'+arsKeys().map(f=>facIco(f,f===arsFac,'data-ar="fac:'+f+'"')).join('')+'</div><div style="text-align:center;font-family:var(--font-display);font-size:18px;margin:4px 0">'+FACTIONS[arsFac].name+'</div>';
     h+='<p style="margin:6px 0;color:var(--muted);font-size:13px">Die Ausrüstung gilt für jede Einheit dieses Typs, die du baust. Stärke: Waffe Schaden, Rüstung Leben, Schuhe Angriffstempo, Handschuhe Chance auf doppelten Schaden.</p><div class="arsg">';
     Object.keys(FACTIONS[arsFac].units).forEach(type=>{
       const d=FACTIONS[arsFac].units[type],key=arsFac+':'+type,E=a.eq[key]||{};
@@ -1975,9 +1976,10 @@ const DEX_TIPPS=[
  'Der König ist neutral gegen alle Typen. Rüstung und Regeneration helfen gegen Durchbrecher, Waffe gegen Fernkämpfer.',
  'Ab Welle 16 beginnt der Endlos-Modus. Hier zählen Einkommen und ein starker König mehr als einzelne starke Einheiten.'
 ];
+function facIco(k,on,attrs){const c=FACC[k]||'#8affc8';return '<button class="fic'+(on?' on':'')+'" '+attrs+' style="--fc:'+c+'" aria-label="'+FACTIONS[k].name+'" aria-pressed="'+(on?'true':'false')+'"><span>'+unitImg(k,'tank',34)+'</span></button>';}
 function facChips(){
   if(!dexFac||!FACTIONS[dexFac])dexFac=(typeof pf!=='undefined'&&FACTIONS[pf])?pf:'natur';
-  return '<div class="chips dxt">'+Object.keys(FACTIONS).map(k=>'<button class="chip" data-dx="fac" data-k="'+k+'" aria-pressed="'+(dexFac===k)+'">'+FACTIONS[k].name+'</button>').join('')+'</div>';
+  return '<div class="facg">'+Object.keys(FACTIONS).map(k=>facIco(k,dexFac===k,'data-dx="fac" data-k="'+k+'"')).join('')+'</div>';
 }
 function facCards(k){
   const f=FACTIONS[k];
@@ -2332,7 +2334,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-60)));}catch(_){}
 }
 
-const VERSION='2.096',VNAME='Neue Creeps';
+const VERSION='2.097',VNAME='Volk-Symbole';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2492,6 +2494,7 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.097 · Volk-Symbole',['Im Lexikon und im Arsenal wählst du ein Volk jetzt über runde Symbole mit Farbe und Figur statt über lange Textknöpfe. Alle 17 Völker passen auf einen Blick auf den Bildschirm']],
  ['2.096 · Neue Creeps und härtere Wellen',['5 neue Gegner: Nebelläufer (schnell, weicht aus), Sprengkäfer (explodiert beim Tod), Eisenpanzer (25 % weniger Schaden), Wundpriester (heilt die Welle) und Kriegsrufer (die Welle in der Nähe macht mehr Schaden)','Priester und Kriegsrufer kommen nur als Begleiter in Mischwellen, ab Welle 8. Die anderen ab Welle 4 bis 8, dazu mehr Abwechslung in der Reihenfolge','Alle Gegner haben auf Normal und höher etwa 8 % mehr Leben. Neues Lexikon-Kapitel mit Tipps','Auf Leicht bleibt alles wie vorher']],
  ['2.095 · Zinsen, Serie und Goldanzeigen',['Zinsen: Nicht ausgegebenes Gold bringt nach jeder Welle 5 % (höchstens 12), Holz 10 % (höchstens 4). Am Rundenanfang wird es kurz unter der Goldanzeige eingeblendet','Kopfgeld-Serie: Jede Welle ohne Durchbruch gibt mehr Bonus-Gold (+2, +4, +6 … bis +20). Ein Durchbruch setzt die Serie zurück. Gilt auch für die KI','Gold, das du beim Feind holst (deine Söldner treffen seinen König), zeigt ein grünes „+1g“','Jeder gefallene Gegner zeigt sein Gold klein darüber, bei vielen Kills gesammelt']],
  ['2.094 · Endbildschirm repariert',['Der Endbildschirm wurde bisher in jedem Bild neu aufgebaut, dadurch gingen Antipper verloren und Sieg-/Niederlage-Sound und Pose liefen immer wieder los. Jetzt wird er einmal aufgebaut und lässt sich normal bedienen','Die Goldanzeige verschwindet jetzt sicher im Hauptmenü und bei der Volkswahl']],
