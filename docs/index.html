@@ -239,6 +239,13 @@ tr.w td:first-child{color:var(--west);font-weight:700} tr.e td:first-child{color
 #pick{display:flex;flex-direction:column;gap:8px}
 #pick h2{margin:4px 0 0;font-family:var(--font-display);font-size:22px;text-wrap:balance}
 #pick p{margin:0;color:var(--muted);font-size:15px}
+#pick .pkh{display:flex;flex-direction:column;gap:2px}#pick .pkc{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}#pick .pkl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+#pick .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#pick .seg.s2{grid-template-columns:1fr 1fr}#pick .seg button{min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg,#0d1520);color:var(--fg);font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;min-width:0}#pick #dpick button span{font-size:12px;letter-spacing:-.2px}#pick .seg button i{width:18px;height:4px;border-radius:2px;background:var(--dc,var(--line))}#pick .seg button small{font-size:11px;font-weight:500;color:var(--muted)}#pick .seg button[aria-pressed="true"]{border-color:var(--dc,var(--gold));background:var(--panel-2);box-shadow:0 0 0 1px var(--dc,var(--gold)) inset}#pick .seg.s2 button[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+#pick .pkd{font-size:13px;margin-top:6px;min-height:18px}#pick .pkv{margin-top:10px}#pick .facg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#fcard{--fc:#e9b949;display:flex;flex-direction:column;gap:10px;border:2px solid var(--fc);border-radius:16px;padding:12px;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--fc) 22%,transparent),transparent 65%),var(--panel);box-shadow:0 0 18px color-mix(in srgb,var(--fc) 25%,transparent)}
+#fcard .fch{text-align:center}#fcard h3{margin:0;font-family:var(--font-display);font-size:28px;color:var(--fc)}#fcard .s{color:var(--fg);font-size:14px}
+#fcard .fut{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#fcard .fu{display:flex;flex-direction:column;align-items:center;gap:1px;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;padding:6px 2px;min-width:0;text-align:center}#fcard .fu b{font-size:12px;line-height:1.1}#fcard .fu small{font-size:11px;color:var(--muted)}
+#fcard .fpas2{font-size:14px;line-height:1.35;color:var(--fg);background:rgba(0,0,0,.25);border-left:3px solid var(--fc);border-radius:6px;padding:8px 10px}#fcard .fpas2 b{display:block;color:var(--fc);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
 #fcar{display:flex;flex-direction:column;gap:10px}#pick .chips{flex-wrap:wrap}#pick .chips .chip{padding:0 8px;font-size:15px;flex:1 1 22%;min-width:0}#dpick .chip{white-space:nowrap;font-size:13px;padding:0 3px}#fgo{width:100%}.fhead .s{font-size:14px}
 #mpgame .chip{padding:0 6px;font-size:14px;min-width:0;flex:1 1 auto}.fnav{display:flex;align-items:center;gap:8px}.fnav .chip{flex:0 0 48px;min-height:48px;font-size:20px}.fhead{flex:1;text-align:center;display:flex;flex-direction:column;gap:2px;min-width:0}.fhead h3{margin:0;font-family:var(--font-display);font-size:28px;text-wrap:balance}
 #fhero{display:flex;align-items:flex-end;justify-content:center;gap:2px;padding:14px 6px 10px;border-radius:12px;border:1.5px solid var(--line);background:radial-gradient(ellipse at 50% 85%,var(--panel-2),var(--panel) 70%)}#fhero .fh{display:block;line-height:0}#fhero .fh.mid{margin:0 4px}
@@ -316,7 +323,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.097</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.098</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -1337,26 +1344,30 @@ function dailyDone(g,w){if(!g.daily)return'';const dd=loadDaily(),sc=Math.round(
  else{const b=dd.best||{win:0,wave:0,hp:0};if(rec.win>b.win||(rec.win===b.win&&(rec.wave>b.wave||(rec.wave===b.wave&&rec.hp>b.hp))))dd.best=rec;if(!dd.done){dd.done=1;bonus=60;}}
  storeDaily(dd);return {bonus,txt:' · Tagesherausforderung'+(bonus?' (+'+bonus+' Bonus-XP)':'')+' · Serie: '+dd.streak+' Tag'+(dd.streak===1?'':'e')};}
 function buildPick(){
-  const p=$('pick');p.innerHTML='<h2>Squad TD</h2><p id="savetxt"></p><div class="lab2" style="font-size:14px;color:var(--muted)">Schwierigkeit der KI</div><div class="chips" id="dpick"></div><div class="lab2" style="font-size:14px;color:var(--muted)">Spielende</div><div class="chips" id="mpick"></div><h2>Wähle dein Volk</h2><p>Die KI spielt ein anderes Volk.</p>';
-  [['easy','Leicht'],['normal','Normal'],['hard','Schwer'],['insane','Unbesiegbar']].forEach(([k,l])=>{const b=document.createElement('button');b.className='chip';b.id='dp-'+k;b.textContent=l;b.setAttribute('aria-pressed',String(k===diff));
-    b.addEventListener('click',()=>{diff=k;['easy','normal','hard','insane'].forEach(m=>$('dp-'+m).setAttribute('aria-pressed',String(m===k)));});$('dpick').appendChild(b);});
-  [['w15','Bis Welle 15'],['endless','Endlos']].forEach(([k,l])=>{const b=document.createElement('button');b.className='chip';b.id='mp-'+k;b.textContent=l;b.setAttribute('aria-pressed',String(k===gmode));
+  const p=$('pick');
+  p.innerHTML='<div class="pkh"><h2>Neue Partie</h2><p id="savetxt"></p></div>'
+   +'<div class="pkc"><div class="pkl">Schwierigkeit</div><div class="seg" id="dpick"></div><div class="pkd" id="dpdesc"></div>'
+   +'<div class="pkl" style="margin-top:10px">Spielende</div><div class="seg s2" id="mpick"></div></div>'
+   +'<h2 class="pkv">Wähle dein Volk</h2><div class="facg" id="fgrid"></div><div id="fcard"></div>';
+  const DD={easy:['#7bd88f','Entspannt: Gegner schwächer, die KI baut wenig aus.'],normal:['#e9b949','Faire Herausforderung für die meisten Spieler.'],hard:['#ff9a3c','Stärkere KI mit Wirtschaftsbonus.'],insane:['#ff5a4a','Die KI lässt nichts durch und spart nicht.']};
+  const dsc=()=>{$('dpdesc').textContent=DD[diff][1];$('dpdesc').style.color=DD[diff][0];};
+  [['easy','Leicht'],['normal','Normal'],['hard','Schwer'],['insane','Unbesiegbar']].forEach(([k,l])=>{const b=document.createElement('button');b.id='dp-'+k;b.style.setProperty('--dc',DD[k][0]);b.innerHTML='<i></i><span>'+l+'</span>';b.setAttribute('aria-pressed',String(k===diff));
+    b.addEventListener('click',()=>{diff=k;['easy','normal','hard','insane'].forEach(m=>$('dp-'+m).setAttribute('aria-pressed',String(m===k)));dsc();});$('dpick').appendChild(b);});
+  dsc();
+  [['w15','Bis Welle 15','Ziel: alle 15 Wellen'],['endless','Endlos','Immer härter']].forEach(([k,l,d])=>{const b=document.createElement('button');b.id='mp-'+k;b.innerHTML='<span>'+l+'</span><small>'+d+'</small>';b.setAttribute('aria-pressed',String(k===gmode));
     b.addEventListener('click',()=>{gmode=k;CFG.ENDLESS=k==='endless';['w15','endless'].forEach(m=>$('mp-'+m).setAttribute('aria-pressed',String(m===k)));});$('mpick').appendChild(b);});
-  {const car=document.createElement('div');car.id='fcar';
-   car.innerHTML='<div class="fnav"><button class="chip" id="fprev" aria-label="Voriges Volk">◀</button><div class="fhead"><h3 id="fname"></h3><span class="s" id="fstyle"></span></div><button class="chip" id="fnext" aria-label="Nächstes Volk">▶</button></div><div id="fhero"></div><div class="p" id="fpas"></div><div class="fdots" id="fdots"></div><details class="fdet"><summary>Einheiten ansehen</summary><ul id="funits"></ul></details><button class="go" id="fgo"></button>';
-   p.appendChild(car);
-   let fi=0;const keys=()=>Object.keys(FACTIONS).filter(facUnlocked);
-   const rend=()=>{const K=keys(),k=K[fi],f=FACTIONS[k],R=rolesOf(k);
-    $('fname').textContent=f.name;$('fstyle').textContent=f.style;$('fpas').textContent=f.passive;
-    $('fhero').innerHTML=R.map((r,i)=>'<span class="fh'+(i===Math.floor(R.length/2)?' mid':'')+'">'+unitImg(k,r,i===Math.floor(R.length/2)?72:52)+'</span>').join('');
-    $('fdots').innerHTML=K.map((x,i)=>'<i'+(i===fi?' class="on"':'')+'></i>').join('');
-    $('funits').innerHTML=R.map(r=>'<li><b>'+f.units[r].name+'</b> ('+f.units[r].cost+'): '+f.units[r].tag+'</li>').join('');
-    $('fgo').textContent='Mit '+f.name+' spielen';};
-   const go=d=>{const n=keys().length;fi=(fi+d+n)%n;rend();};
-   $('fprev').addEventListener('click',()=>go(-1));$('fnext').addEventListener('click',()=>go(1));
-   $('fgo').addEventListener('click',()=>choose(keys()[fi]));
-   let tx=null;car.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
-   car.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>45)go(dx<0?1:-1);},{passive:true});
+  {let fi=0;const keys=()=>Object.keys(FACTIONS).filter(facUnlocked);
+   {const K=keys(),ix=K.indexOf(typeof pf!=='undefined'?pf:'');if(ix>=0)fi=ix;}
+   const rend=()=>{const K=keys();if(fi>=K.length)fi=0;const k=K[fi],f=FACTIONS[k],R=rolesOf(k),c=FACC[k]||'#8affc8';
+    $('fgrid').innerHTML=K.map((x,i)=>facIco(x,i===fi,'data-pk="'+i+'"')).join('');
+    $('fcard').style.setProperty('--fc',c);
+    $('fcard').innerHTML='<div class="fch"><h3>'+f.name+'</h3><span class="s">'+f.style+'</span></div>'
+     +'<div class="fut">'+R.map(r=>{const u=f.units[r];return '<div class="fu"><span>'+unitImg(k,r,46)+'</span><b>'+u.name+'</b><small>'+(ROLE_NAME[r]||r)+' · '+u.cost+'g</small></div>';}).join('')+'</div>'
+     +'<div class="fpas2"><b>Volkskraft</b>'+f.passive+'</div>'
+     +'<details class="fdet"><summary>Fähigkeiten der Einheiten</summary><ul>'+R.map(r=>'<li><b>'+f.units[r].name+'</b> ('+f.units[r].cost+'): '+f.units[r].tag+'</li>').join('')+'</ul></details>'
+     +'<button class="go" id="fgo">Mit '+f.name+' spielen</button>';
+    $('fgo').addEventListener('click',()=>choose(keys()[fi]));};
+   $('fgrid').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b)return;fi=+b.dataset.pk;rend();});
    rend();window.__pickRend=rend;}
   {const li=lvInfo(loadSave().xp),n=document.createElement('p');n.className='hint';n.style.textAlign='center';n.textContent='Level '+li.L+' · Alle Völker sind frei spielbar. Für Level gibt es Skins in der Sammlung.';p.appendChild(n);}
 }
@@ -2334,7 +2345,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-60)));}catch(_){}
 }
 
-const VERSION='2.097',VNAME='Volk-Symbole';
+const VERSION='2.098',VNAME='Neue Partie';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2494,6 +2505,7 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.098 · Neue Partie, überarbeitet',['Die Seite „Neue Partie“ ist neu gestaltet: Schwierigkeit mit Farbmarkierung und Kurzbeschreibung, Volk per Symbol-Raster, dazu eine große Volkskarte in der Farbe des Volkes mit allen sechs Einheiten, Kosten und Volkskraft']],
  ['2.097 · Volk-Symbole',['Im Lexikon und im Arsenal wählst du ein Volk jetzt über runde Symbole mit Farbe und Figur statt über lange Textknöpfe. Alle 17 Völker passen auf einen Blick auf den Bildschirm']],
  ['2.096 · Neue Creeps und härtere Wellen',['5 neue Gegner: Nebelläufer (schnell, weicht aus), Sprengkäfer (explodiert beim Tod), Eisenpanzer (25 % weniger Schaden), Wundpriester (heilt die Welle) und Kriegsrufer (die Welle in der Nähe macht mehr Schaden)','Priester und Kriegsrufer kommen nur als Begleiter in Mischwellen, ab Welle 8. Die anderen ab Welle 4 bis 8, dazu mehr Abwechslung in der Reihenfolge','Alle Gegner haben auf Normal und höher etwa 8 % mehr Leben. Neues Lexikon-Kapitel mit Tipps','Auf Leicht bleibt alles wie vorher']],
  ['2.095 · Zinsen, Serie und Goldanzeigen',['Zinsen: Nicht ausgegebenes Gold bringt nach jeder Welle 5 % (höchstens 12), Holz 10 % (höchstens 4). Am Rundenanfang wird es kurz unter der Goldanzeige eingeblendet','Kopfgeld-Serie: Jede Welle ohne Durchbruch gibt mehr Bonus-Gold (+2, +4, +6 … bis +20). Ein Durchbruch setzt die Serie zurück. Gilt auch für die KI','Gold, das du beim Feind holst (deine Söldner treffen seinen König), zeigt ein grünes „+1g“','Jeder gefallene Gegner zeigt sein Gold klein darüber, bei vielen Kills gesammelt']],
