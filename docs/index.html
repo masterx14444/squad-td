@@ -315,7 +315,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.095</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.096</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -656,6 +656,11 @@ const KINDS={
  kriecher:{name:'Seuchenkriecher',weak:1,gold:4,n:5,hp:85,dmg:10,rate:1,range:14,spd:22,leak:1.5,regen:0.015},
  falke:{name:'Sturmfalke',dive:1,gold:3,n:6,hp:42,dmg:7,rate:0.9,range:18,spd:42,leak:1.5,air:1},
  wolke:{name:'Wolkenschütze',chain:1,gold:4,n:2,hp:75,dmg:11,rate:1.3,range:55,spd:26,leak:2,air:1},
+ schleicher:{name:'Nebelläufer',ev:0.15,gold:3,n:6,hp:42,dmg:8,rate:1,range:14,spd:40,leak:1.5},
+ priester:{name:'Wundpriester',hl:0.022,hr:50,gold:4,n:2,hp:80,dmg:5,rate:1.2,range:14,spd:21,leak:2},
+ trommel:{name:'Kriegsrufer',cba:50,gold:4,n:2,hp:105,dmg:9,rate:1.2,range:14,spd:22,leak:2.5},
+ eisen:{name:'Eisenpanzer',edr:0.25,gold:5,n:3,hp:130,dmg:10,rate:1.2,range:16,spd:15,leak:2.5},
+ sprenger:{name:'Sprengkäfer',boom:1,gold:3,n:5,hp:45,dmg:11,rate:1,range:14,spd:30,leak:1.5},
  adler:{name:'Donneradler',abil:'bolts',abcd:11,gold:7,n:2,hp:240,dmg:20,rate:1.2,range:22,spd:20,leak:4,air:1,aoe:16}
 };
 const BOSS_F=0.8;
@@ -681,7 +686,7 @@ const UT={
  metal:{tank:['wucht','schwer'],fighter:['wucht','leicht'],archer:['magie','leicht'],healer:['wucht','leicht'],mage:['magie','arkan'],spec:['wucht','leicht']},
  fusion:{tank:['wucht','schwer'],fighter:['wucht','arkan'],archer:['magie','leicht'],healer:['magie','leicht']}
 };
-const EN_T={swarm:['wucht','leicht'],normal:['stich','schwer'],fast:['stich','leicht'],tanky:['wucht','schwer'],ranged:['magie','arkan'],boss:['wucht','arkan'],bossplit:['wucht','schwer'],urboss:['magie','schwer'],brecher:['wucht','schwer'],geist:['magie','arkan'],jaeger:['magie','leicht'],koloss:['wucht','schwer'],kriecher:['stich','arkan'],falke:['stich','leicht'],wolke:['magie','arkan'],adler:['wucht','schwer']};
+const EN_T={swarm:['wucht','leicht'],normal:['stich','schwer'],fast:['stich','leicht'],tanky:['wucht','schwer'],ranged:['magie','arkan'],boss:['wucht','arkan'],bossplit:['wucht','schwer'],urboss:['magie','schwer'],brecher:['wucht','schwer'],geist:['magie','arkan'],jaeger:['magie','leicht'],koloss:['wucht','schwer'],kriecher:['stich','arkan'],falke:['stich','leicht'],wolke:['magie','arkan'],adler:['wucht','schwer'],schleicher:['stich','leicht'],priester:['magie','leicht'],trommel:['wucht','schwer'],eisen:['stich','schwer'],sprenger:['wucht','leicht']};
 const MERC_T={imp:['magie','leicht'],streuner:['wucht','leicht'],brute:['wucht','schwer'],hetzer:['stich','leicht'],schild:['wucht','schwer'],drake:['magie','arkan'],heiler:['magie','leicht'],trommler:['wucht','schwer'],belagerer:['wucht','arkan'],herald:['magie','schwer']};
 Object.keys(UT).forEach(f=>Object.keys(UT[f]).forEach(r=>{FACTIONS[f].units[r].at=UT[f][r][0];FACTIONS[f].units[r].ar=UT[f][r][1];}));
 Object.keys(EN_T).forEach(k=>{KINDS[k].at=EN_T[k][0];KINDS[k].ar=EN_T[k][1];});
@@ -703,13 +708,13 @@ function newLane(fac){return{fac,units:[],enemies:[],pendingIn:[],gold:CFG.START
 function newGame(f0,f1,diff){const ins=diff==='insane';if(ins)diff='hard';const r=newGame_(f0,f1,diff);r.insane=ins;return r;}
 function newGame_(f0,f1,diff){applyGeo(false);const order=makeOrder();CUR_ORDER=order;const ng={order,diff:diff||'normal',wave:0,phase:'build',lanes:[newLane(f0||'natur'),newLane(f1||'elementar')],winner:null,fightT:0,buildT:CFG.BUILD_TIME,history:[]};const sg={easy:200,normal:170,hard:140}[ng.diff];if(sg)ng.lanes[0].gold=sg;{const ag={easy:170,normal:250,hard:270}[ng.diff];if(ag)ng.lanes[1].gold=ag;}return ng;}
 let CUR_ORDER=WAVE_ORDER;
-function makeOrder(){const fixed={5:'boss',10:'bossplit',15:'urboss'},early=['swarm','normal','fast'],mid=['swarm','normal','fast','tanky','ranged','brecher','geist'],late=mid.concat(['jaeger','koloss','kriecher']),o=[],mix=[];let tk=0;
+function makeOrder(){const fixed={5:'boss',10:'bossplit',15:'urboss'},early=['swarm','normal','fast'],mid=['swarm','normal','fast','tanky','ranged','brecher','geist'],late=mid.concat(['jaeger','koloss','kriecher','schleicher','sprenger','eisen','priester','trommel']),o=[],mix=[];let tk=0;
  for(let w=1;w<=80;w++){
   if(w>15&&w%5===0){o.push(['boss','bossplit','urboss'][(w/5-4)%3]);mix.push(w%10===0?['jaeger','geist']:['kriecher']);continue;}
   if(fixed[w]){o.push(fixed[w]);mix.push(w===15?['swarm','geist']:[]);continue;}
-  const P=w>15?late.concat(['falke','wolke','adler']):w>=6?mid.concat(['falke','wolke']):mid;
+  const P=w>15?late.concat(['falke','wolke','adler']):w>=8?mid.concat(['falke','wolke','schleicher','sprenger','eisen','priester','trommel']):w>=6?mid.concat(['falke','wolke','schleicher','sprenger','eisen']):w>=4?mid.concat(['schleicher','sprenger']):mid;
   if(w<=15&&(w===7||w===12)){o.push(w===7?'falke':'wolke');mix.push([]);continue;}
-  const pool=(w<=3?early:P).filter(k=>k!==o[w-2]&&!(k==='tanky'&&(w>15?false:(tk>=3||w<4))));
+  const pool=(w<=3?early:P).filter(k=>k!==o[w-2]&&k!=='priester'&&k!=='trommel'&&!(k==='tanky'&&(w>15?false:(tk>=3||w<4))));
   const k=pool[Math.floor(Math.random()*pool.length)];if(k==='tanky'&&w<=15)tk++;o.push(k);
   const m=[];if(w>=3&&Math.random()<(w>15?0.7:w>=7?0.55:0.4)){const p2=P.filter(x=>x!==k&&(x!=='tanky'||w>=7));const a2=p2[Math.floor(Math.random()*p2.length)];m.push(a2);
    if(w>=7&&Math.random()<(w>15?0.5:0.4)){const p3=P.filter(x=>x!==k&&x!==a2&&x!=='tanky');m.push(p3[Math.floor(Math.random()*p3.length)]);}}
@@ -847,9 +852,9 @@ function mkSplit(gen,hpM,dmM,x,y){const d=KINDS.bossplit,b=BOSSGEN[gen];
  const e=mkEnemy({at:d.at,ar:d.ar,hp:d.hp*b.hp,dmg:d.dmg*b.dmg,rate:d.rate,range:gen?14:d.range,spd:b.spd,leak:b.leak,gold:b.gold,aoe:gen?0:d.aoe,regen:gen?0:0.004,abil:'rally'},hpM,dmM,0,false,'bossplit');
  e.x=x;e.y=y;e.gen=gen;e.sz=b.sz;e.hpM=hpM;e.dmM=dmM;return e;}
 function mkEnemy(def,hpM,dmM,i,merc,type){
- return{id:_id++,type,merc,at:def.at,ar:def.ar,x:14+Math.random()*(CFG.LANE_W-28),y:-10-i*13,hp:def.hp*hpM,maxhp:def.hp*hpM,dmg:def.dmg*dmM,rate:def.rate,range:def.range,spd:def.spd,leak:def.leak,cd:0,bounty:def.gold||def.inc||0,aura:def.aura?def.aura.r:0,stun:def.stun||0,healps:def.healps||0,healr:def.healr||0,dmgaura:def.dmgaura||0,rres:def.rres||0,regen:def.regen||0,aoe:def.aoe||0,air:def.air||0,ab:def.abil||0,abc:def.abcd||0,ev:def.ev||0,dive:def.dive||0,spr:def.spr||0,pz:def.pz||0,fog:def.fog||0,ecr:def.ecr||0,chain:def.chain||0,steal:def.steal||0,boom:def.boom||0,edr:def.edr||0,imm:def.imm||0,weak:def.weak||0};
+ return{id:_id++,type,merc,at:def.at,ar:def.ar,x:14+Math.random()*(CFG.LANE_W-28),y:-10-i*13,hp:def.hp*hpM,maxhp:def.hp*hpM,dmg:def.dmg*dmM,rate:def.rate,range:def.range,spd:def.spd,leak:def.leak,cd:0,bounty:def.gold||def.inc||0,aura:def.aura?def.aura.r:0,stun:def.stun||0,healps:def.healps||0,healr:def.healr||0,dmgaura:def.dmgaura||0,rres:def.rres||0,regen:def.regen||0,aoe:def.aoe||0,air:def.air||0,ab:def.abil||0,abc:def.abcd||0,ev:def.ev||0,dive:def.dive||0,spr:def.spr||0,pz:def.pz||0,fog:def.fog||0,ecr:def.ecr||0,chain:def.chain||0,steal:def.steal||0,boom:def.boom||0,edr:def.edr||0,imm:def.imm||0,weak:def.weak||0,hl:def.hl||0,hr:def.hr||0,cba:def.cba||0};
 }
-const ENDLESS_KINDS=['swarm','normal','fast','tanky','ranged','brecher','geist'];
+const ENDLESS_KINDS=['swarm','normal','fast','tanky','ranged','brecher','geist','schleicher','sprenger','eisen'];
 function spawnEndless(g){
  const kind=ENDLESS_KINDS[Math.floor(Math.random()*ENDLESS_KINDS.length)],k=KINDS[kind],t=g.endT||0;
  const F=g.final,hpM=F?(1+CFG.HP_SCALE*14)*1.2*(1+t/110):1+CFG.HP_SCALE*(14+t/20),dmM=F?(1+CFG.DMG_SCALE*14)*1.1*(1+t/150):1+CFG.DMG_SCALE*(14+t/20),n=F?Math.max(3,Math.round(k.n*0.6*(1+t/80))):Math.max(2,Math.round(k.n*0.5+t/60));
@@ -872,7 +877,7 @@ function startFight(g){g.lanes.forEach(l=>{l.scr=0;});g.lanes.forEach(l=>l.units
  aiGear(g);
  if(g.relax){g.relax=false;g.endless=true;g.wave++;g.endT=0;g.spawnT=g.final?3:2.5;g.aiT=0;g.lanes.forEach(l=>{l.enemies=[];l.pendingIn=[];l.units.forEach(u=>{u.dealt=0;u.taken=0;u.mr=1;u.tp=0;u.rt=0;});});g.phase='fight';g.fightT=0;g.lanes.forEach(l=>{l.kg=0;});return;}
  g.wave++;g.lanes.forEach(l=>{(l.pl||[l]).forEach(P=>{P.loot=0;P.lost=0;});});g.lanes.forEach(l=>l.units.forEach(u=>{u.dealt=0;u.taken=0;u.mr=1;u.sh=(udef(u).shield||0)+((ubr(u)||{}).sh||0)*ustats(u).maxhp+(((ubr(u)||{}).sg==='ward')?0.25*ustats(u).maxhp:0);u.bk=((ubr(u)||{}).sg==='blk'||u.fac==='sturm')?1:0;u.rv=0;}));const info=waveInfo(g.wave),k=KINDS[info.kind];
- const dk={easy:0.85,normal:1.2,hard:1.4}[g.diff||'normal'],hpM=(1+CFG.HP_SCALE*(g.wave-1))*dk*({easy:1.1,normal:1.25,hard:1.3}[g.diff||'normal'])*(g.diff==='easy'?1:1+0.048*Math.max(0,Math.min(g.wave,14)-3))*(g.wave>15?1+0.07*(g.wave-15):1)*(g.m4?1.15:1)*(g.dhp||1),dmM=(1+CFG.DMG_SCALE*(g.wave-1))*(dk>1.2?1.12:dk>1?1.05:dk<1?0.9:1);
+ const dk={easy:0.85,normal:1.2,hard:1.4}[g.diff||'normal'],hpM=(1+CFG.HP_SCALE*(g.wave-1))*dk*({easy:1.1,normal:1.25,hard:1.3}[g.diff||'normal'])*(g.diff==='easy'?1:1+0.048*Math.max(0,Math.min(g.wave,14)-3))*(g.wave>15?1+0.07*(g.wave-15):1)*(g.m4?1.15:1)*(g.dhp||1)*(g.diff==='easy'||g.m4?1:1.08),dmM=(1+CFG.DMG_SCALE*(g.wave-1))*(dk>1.2?1.12:dk>1?1.05:dk<1?0.9:1);
  g.lanes.forEach(lane=>{
   lane.enemies=[];const HH=lane.pl?2:1;let i=0;
   const LVv=lane.units.reduce((q,u)=>q+(u.paid||0)*(1+0.8*(gbonus(u,'w')+gbonus(u,'a')+gbonus(u,'s')+gbonus(u,'g'))),0)/(lane.pl?2:1),ad=g.diff==='easy'?1:Math.min(2.2,Math.max(1,LVv/(150+42*g.wave))),hpL=hpM*ad,dmL=dmM*(1+0.4*(ad-1));lane.adapt=ad;const BF=info.boss?BOSS_F*(info.kind==='urboss'?0.85:1):1;
@@ -1037,6 +1042,8 @@ function step(g,dt){
   }
   for(const e of lane.enemies){
    if(e.aura){for(const o of lane.enemies){if(Math.hypot(o.x-e.x,o.y-e.y)<=e.aura)applyEff(o,'aura',e.id,0.25);}}
+   if(e.cba&&e.hp>0){for(const o of lane.enemies){if(!o.merc&&o!==e&&Math.hypot(o.x-e.x,o.y-e.y)<=e.cba)applyEff(o,'dmgaura',e.id,0.25);}}
+   if(e.hl&&e.hp>0){for(const o of lane.enemies){if(!o.merc&&o!==e&&o.hp>0&&o.hp<o.maxhp&&Math.hypot(o.x-e.x,o.y-e.y)<=e.hr)o.hp=Math.min(o.maxhp,o.hp+o.maxhp*e.hl*dt);}}
    if(e.dmgaura){for(const o of lane.enemies){if(o.merc&&Math.hypot(o.x-e.x,o.y-e.y)<=e.dmgaura)applyEff(o,'dmgaura',e.id,0.25);}}
    if(e.healps&&e.hp>0){for(const o of lane.enemies){if(o.merc&&o.hp>0&&o.hp<o.maxhp&&Math.hypot(o.x-e.x,o.y-e.y)<=e.healr)o.hp=Math.min(o.maxhp,o.hp+e.healps*dt);}}
   }
@@ -1570,6 +1577,7 @@ function dxStats(d,extra){
   return ['Typ: Kreatur · '+melee,typeStr(d),'Leben '+d.hp+' · Schaden '+d.dmg+' · Tempo '+d.spd,(extra||'')].filter(Boolean).join('<br>');
 }
 const QUOTES={"swarm": ["Wir sind viele. Wir sind klein. Wir haben keinen Plan.", "Hat jemand die Karte? Egal, wir rennen einfach.", "Wir sind nur zum Zählen da!"], "normal": ["Klaut alles, was nicht festgenagelt ist. Auch die Nägel.", "Wir wollten nur mal gucken. Und mitnehmen.", "Ist das Gold da hinten etwa gratis?"], "fast": ["Hat den Herd angelassen und muss ganz dringend nach Hause.", "Keine Zeit für Pläne, ich renne!", "Wer zuletzt ankommt, zahlt die Runde!"], "tanky": ["Trägt Rüstung aus Pappe und tut so, als wäre es Stahl.", "Ich bin nicht langsam, ich bin gründlich.", "Autsch? Nein. Ich fühle nichts. Nur Pappe."], "ranged": ["Wirft mit Steinen und manchmal mit Beleidigungen.", "Mein Zielen ist super. Das Ziel bewegt sich nur zu viel.", "Ich werfe mit Steinen und mit Würde."], "brecher": ["Klopft an. Mit dem ganzen Dach.", "Tür offen? Egal, ich klopfe trotzdem.", "Wer braucht schon Türen?"], "geist": ["Buh! Äh, ich meine: Bleib bitte stehen.", "Ich bin tot und trotzdem besser gelaunt als du.", "Huuuu. ... Habe ich das richtig gemacht?"], "urboss": ["Ich bin der Letzte. Der Allerletzte. Und ich habe Hunger.", "Ihr habt 14 Wellen überlebt? Ich bin die fünfzehnte, und ich bin schlecht gelaunt.", "Zittert! Oder setzt euch. Ist mir egal."], "boss": ["Hat keine Hobbys außer Zerstören. Und Mittagsschlaf.", "Ich bin kein Boss, ich bin eine Lebenseinstellung.", "Hat jemand Schaden bestellt? Hier ist der Lieferdienst."], "bossplit": ["Drei Brüder, ein Gehirn. Wer es gerade hat, weiß keiner.", "Wir sind drei! Zusammen sind wir vielleicht zwei Gehirne.", "Ich bin der Kluge. – Nein, ich! – Wir wechseln uns ab."]};
+Object.assign(QUOTES,{schleicher:['Hast du mich gesehen? Nein? Gut.','Nebel ist mein Freund.'],priester:['Keine Sorge, ich flicke euch wieder zusammen!','Aufstehen, Jungs, noch nicht sterben!'],trommel:['BUM BUM BUM! Lauter!','Schneller marschieren, ihr Lahmen!'],eisen:['Kratzer? Nenn das einen Kratzer?','Ich rolle durch dich durch.'],sprenger:['Ich hab was für dich dabei!','Die Zündschnur brennt schon!']});
 function quoteOf(k){const a=QUOTES[k];return a?a[Math.floor(Math.random()*a.length)]:'';}
 function L2(c,x1,y1,x2,y2,w,col){c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();}
 function A2(c,x,y,r,a0,a1,w,col){c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.beginPath();c.arc(x,y,r,a0,a1);c.stroke();}
@@ -1734,6 +1742,11 @@ const FACC={myko:'#b88adf',swarm:'#9bd23a',scrap:'#d98a4a',pirat:'#e0b24a',frost
 function drawEmb(c,sg,f,k){const col=k==='b'?'#8fe3ff':FACC[f]||'#fff';c.save();c.translate(50,14);c.scale(1.3,1.3);c.translate(-50,-14);blob(c,50,14,10.5,10.5,'rgba(10,12,20,.95)');A2(c,50,14,10.5,0,6.3,1.8,col);const fn=EMBF[sg];if(fn)fn(c,50,14,col);c.restore();}
 Object.keys(BRF).forEach(f=>Object.keys(BRF[f]).forEach(t=>['a','b'].forEach(k=>{const key='b_'+f+'_'+t+'_'+k;ART[key]=c=>{const u=ART['u_'+f+'_'+t];if(u)u(c);drawEmb(c,BRF[f][t][k].sg,f,k);};})));
 Object.assign(ART,{
+ schleicher(c){poly(c,[[32,8],[48,30],[44,56],[32,62],[20,56],[16,30]],'rgba(150,175,205,.85)');poly(c,[[32,16],[42,32],[32,54],[22,32]],'#b9d0ea');blob(c,32,28,8,7,'#e8f2ff');eyes(c,32,28,4,2.6,0);L2(c,16,40,6,52,2,'rgba(150,175,205,.6)');L2(c,48,40,58,52,2,'rgba(150,175,205,.6)');L2(c,26,58,22,63,1.6,'rgba(150,175,205,.6)');L2(c,38,58,42,63,1.6,'rgba(150,175,205,.6)');},
+ priester(c){poly(c,[[32,12],[50,58],[14,58]],'#3f8a5a');poly(c,[[32,12],[40,24],[24,24]],'#2c6a42');blob(c,32,26,8,8,'#2c6a42');blob(c,32,28,5.5,5,'#e8c9a0');eyes(c,32,28,2.6,1.4,0);L2(c,52,60,52,14,2.4,'#6a4a2a');blob(c,52,12,5,5,'#7bff9a');blob(c,52,12,2.4,2.4,'#eaffef');L2(c,32,40,32,52,1.6,'#d8f5e0');L2(c,26,46,38,46,1.6,'#d8f5e0');},
+ trommel(c){blob(c,32,22,11,10,'#6a9a4a');eyes(c,32,22,4.4,2.4,0);poly(c,[[27,28],[29,33],[31,28]],'#f1ece0');poly(c,[[33,28],[35,33],[37,28]],'#f1ece0');blob(c,32,46,17,12,'#8a5a3a');blob(c,32,40,17,5,'#c9a06a');for(let i=0;i<6;i++){L2(c,17+i*6,41,22+i*4,54,1.2,'#c94a3a');}L2(c,6,10,22,34,2.6,'#e0c898');L2(c,58,10,42,34,2.6,'#e0c898');blob(c,6,10,3.4,3.4,'#e0c898');blob(c,58,10,3.4,3.4,'#e0c898');},
+ eisen(c){blob(c,32,44,22,16,'#6a707c');blob(c,32,42,17,11,'#8a909c');for(let i=0;i<5;i++){blob(c,18+i*7,40+(i%2)*4,1.6,1.6,'#c8ced8');}poly(c,[[14,28],[32,6],[50,28],[46,34],[18,34]],'#7a808c');poly(c,[[32,6],[36,24],[28,24]],'#a4aab6');L2(c,22,30,42,30,3,'#15181e');blob(c,27,30,1.8,1.8,'#ff9a3a');blob(c,37,30,1.8,1.8,'#ff9a3a');L2(c,12,52,6,62,3,'#4a4f58');L2(c,52,52,58,62,3,'#4a4f58');},
+ sprenger(c){blob(c,32,40,19,17,'#3a2a2a');blob(c,32,40,16,14,'#c9482e');for(const [x,y] of [[24,34],[38,32],[30,46],[41,44],[22,45]])blob(c,x,y,2.8,2.8,'#2a1818');L2(c,32,24,36,12,2,'#a58a5a');for(let i=0;i<6;i++){const a=i*1.047;L2(c,36+Math.cos(a)*1.5,12+Math.sin(a)*1.5,36+Math.cos(a)*6,12+Math.sin(a)*6,1.4,'#ffe14a');}blob(c,36,12,2.4,2.4,'#fff6b0');eyes(c,32,34,5,2.8,0);L2(c,14,46,8,56,2,'#2a1818');L2(c,50,46,56,56,2,'#2a1818');},
  jaeger(c){blob(c,32,44,14,14,'#7a5a3a');poly(c,[[16,34],[32,10],[48,34]],'#3a5a3a');blob(c,32,36,9,7,'#e0b98a');eyes(c,32,36,4,2.6,0);A2(c,52,32,16,-1.2,1.2,3,'#6b4a2b');L2(c,36,32,56,32,1.6,'#e8e4d8');poly(c,[[58,32],[51,28],[51,36]],'#d0d0c8');},
  koloss(c){blob(c,32,40,23,21,'#6a4a5a');blob(c,10,44,8,10,'#5a3e4c');blob(c,54,44,8,10,'#5a3e4c');poly(c,[[16,20],[20,6],[26,18]],'#cfc4a8');poly(c,[[48,20],[44,6],[38,18]],'#cfc4a8');eyes(c,32,34,8,4.4,0);L2(c,22,50,42,50,3,'#2a1a24');poly(c,[[24,50],[27,56],[30,50]],'#f1ece0');poly(c,[[34,50],[37,56],[40,50]],'#f1ece0');},
  kriecher(c){blob(c,32,42,24,12,'#5a7a3a');blob(c,32,38,15,9,'#7a9a4a');for(let i=0;i<4;i++){L2(c,14+i*12,48,10+i*13,60,2.2,'#3a5a2a');}L2(c,24,32,20,20,2,'#3a5a2a');L2(c,40,32,44,20,2,'#3a5a2a');blob(c,20,19,3.4,3.4,'#ffe14a');blob(c,44,19,3.4,3.4,'#ffe14a');},
@@ -1876,6 +1889,11 @@ const LEX_AB={
  boss:'Erdstoß: alle 7 Sekunden betäubt er Einheiten in seiner Nähe für 1,2 Sekunden, dazu Flächenschaden und Regeneration',
  bossplit:'Rache: fällt ein Bruder, werden die anderen schneller und härter (bis 4-mal); beim Tod teilt er sich',
  urboss:'Brut rufen: alle 10 Sekunden erscheinen 3 Schwärmer und er heilt sich; dazu Flächenschaden',
+ schleicher:'Nebelschritt: weicht 15% aller Angriffe aus und ist schnell',
+ priester:'Wundenheilung: heilt Gegner in der Nähe laufend (2,2% ihres Lebens pro Sekunde)',
+ trommel:'Kriegstrommel: Gegner in der Nähe machen 30% mehr Schaden',
+ eisen:'Eisenhaut: nimmt dauerhaft 25% weniger Schaden, aber sehr langsam',
+ sprenger:'Sprengladung: explodiert beim Tod und verletzt Einheiten in der Nähe',
  imp:'Funkenflug: explodiert beim Tod und verletzt Einheiten in der Nähe',
  streuner:'Zäh: nimmt 15% weniger Schaden',
  brute:'Betäubungsschlag: jeder 3. Schlag macht doppelten Schaden und betäubt',
@@ -1888,6 +1906,11 @@ const LEX_AB={
  herald:'Heeresruf: Aura mit +25% Tempo und 20% Rüstung für Söldner in der Nähe'
 };
 const LEX_CREEPS=[
+  {id:'schleicher',tip:'Schnell und schwer zu treffen. Flächenschaden und viele schnelle Angriffe treffen öfter.'},
+  {id:'sprenger',tip:'Nicht mit Nahkämpfern allein stoppen: die Explosion trifft die Front. Fernkämpfer nehmen.'},
+  {id:'eisen',tip:'Hohe Einzelschläge und Magie wirken am besten. Langsam, also früh anfangen.'},
+  {id:'priester',tip:'Immer zuerst ausschalten. Er heilt die ganze Welle.'},
+  {id:'trommel',tip:'Macht die Welle um ihn herum gefährlicher. Zuerst fällen.'},
   {id:'jaeger',tip:'Schießt aus der Ferne und trifft oft doppelt. Tanks vorn, Heiler hinten.'},
   {id:'koloss',tip:'Langsam, aber sein Erdbeben legt deine Front lahm. Schaden bündeln, bevor er ankommt.'},
   {id:'kriecher',tip:'Macht deine Einheiten langsamer und heilt sich. Hoher Einzelschaden räumt ihn ab.'},
@@ -1985,7 +2008,7 @@ function dexHtml(){
     h+='<div class="dxc"><div class="tx"><span class="st">Bauphase: 45 Sekunden Zeit. Danach startet die Welle automatisch. Einheiten kosten Gold, Söldner kosten Holz.</span><span class="st">Stufen: Jede Einheit hat 5 Stufen, jede gibt +50 % Werte. Auf Stufe 3 wählst du einen Zweig (links oder rechts). Auf Stufe 3 und 5 bekommt sie einen neuen Namen.</span><span class="st">Wirtschaft: Bis zu 5 Gold- und 5 Holzarbeiter im Hauptgebäude, dazu ein Tempo-Upgrade für alle. Dein Einkommen kommt zusätzlich jede Runde.</span><span class="st">Söldner schickst du zur KI. Sie erhöhen dein Einkommen. Stirbt dein Söldner nicht, bekommst du es jede Runde.</span><span class="st">Der König hat Waffe, Rüstung und Regeneration zum Ausbauen. Dazu kannst du beim König einmal pro Spiel einen Kettenblitz (100 Gold, springt im Kampf auf bis zu 8 Gegner) und bis zu 2 Heiltränke (je 40 Gold, heilen 40% König-Leben) kaufen und mit den Knöpfen im Spielfeld auslösen. Die KI nutzt sie auch. Fällt er, ist das Spiel verloren. Gegner, die ihn erreichen, richten Schaden an (Leaks).</span><span class="st">Welle 5, 10 und 15 sind Boss-Wellen. Ab Welle 16 beginnt der Endlos-Modus ohne Pausen.</span><span class="st">Wenn die Zeit knapp wird, werden Gegner nach und nach wütender (schneller).</span></div></div>'
      +'<div class="dxh">Typen</div>'+typeTable();
   }else if(dexTab==='voelker'){h+=facChips()+facCards(dexFac);}
-  else if(dexTab==='creeps'){h+='<p class="hint" style="margin-top:0">Basiswerte. Gegner werden mit jeder Welle stärker (+25 % Leben pro Welle auf Normal mit Schwierigkeitsbonus).</p>'+creepCards(['swarm','normal','fast','tanky','ranged','brecher','geist'])+'<div class="dxh">Späte Gegner (ab Welle 6)</div>'+creepCards(['jaeger','koloss','kriecher'])+'<div class="dxh">Flieger (nur Fernkämpfer und der König treffen sie)</div>'+creepCards(['falke','wolke','adler']);}
+  else if(dexTab==='creeps'){h+='<p class="hint" style="margin-top:0">Basiswerte. Gegner werden mit jeder Welle stärker (+25 % Leben pro Welle auf Normal mit Schwierigkeitsbonus).</p>'+creepCards(['swarm','normal','fast','tanky','ranged','brecher','geist','schleicher','sprenger'])+'<div class="dxh">Späte Gegner (ab Welle 6)</div>'+creepCards(['jaeger','koloss','kriecher','eisen','priester','trommel'])+'<div class="dxh">Flieger (nur Fernkämpfer und der König treffen sie)</div>'+creepCards(['falke','wolke','adler']);}
   else if(dexTab==='bosse'){h+='<p class="hint" style="margin-top:0">Boss-Wellen: 5 (Bossgolem), 10 (Boss-Brüder), 15 (Urgolem). Spare vorher Gold und baue den König aus.</p>'+creepCards(['boss','bossplit','urboss']);}
   else if(dexTab==='karten'){
     h+='<p class="hint" style="margin-top:0">Nach jedem besiegten Boss (Welle 5, 10, 15) erscheinen 3 zufällige Karten. Du hast 15 Sekunden, eine zu wählen; der Bau-Timer wartet so lange. Besiegt heißt: kein Boss kommt bis zum König durch. Segen mit „5 Wellen“ halten die nächsten 5 Wellen, „dauerhaft“ bis zum Ende. Die KI zieht auch eine zufällige Karte.</p><div class="dx">';
@@ -2309,7 +2332,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-60)));}catch(_){}
 }
 
-const VERSION='2.095',VNAME='Zinsen und Serie';
+const VERSION='2.096',VNAME='Neue Creeps';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2469,6 +2492,7 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.096 · Neue Creeps und härtere Wellen',['5 neue Gegner: Nebelläufer (schnell, weicht aus), Sprengkäfer (explodiert beim Tod), Eisenpanzer (25 % weniger Schaden), Wundpriester (heilt die Welle) und Kriegsrufer (die Welle in der Nähe macht mehr Schaden)','Priester und Kriegsrufer kommen nur als Begleiter in Mischwellen, ab Welle 8. Die anderen ab Welle 4 bis 8, dazu mehr Abwechslung in der Reihenfolge','Alle Gegner haben auf Normal und höher etwa 8 % mehr Leben. Neues Lexikon-Kapitel mit Tipps','Auf Leicht bleibt alles wie vorher']],
  ['2.095 · Zinsen, Serie und Goldanzeigen',['Zinsen: Nicht ausgegebenes Gold bringt nach jeder Welle 5 % (höchstens 12), Holz 10 % (höchstens 4). Am Rundenanfang wird es kurz unter der Goldanzeige eingeblendet','Kopfgeld-Serie: Jede Welle ohne Durchbruch gibt mehr Bonus-Gold (+2, +4, +6 … bis +20). Ein Durchbruch setzt die Serie zurück. Gilt auch für die KI','Gold, das du beim Feind holst (deine Söldner treffen seinen König), zeigt ein grünes „+1g“','Jeder gefallene Gegner zeigt sein Gold klein darüber, bei vielen Kills gesammelt']],
  ['2.094 · Endbildschirm repariert',['Der Endbildschirm wurde bisher in jedem Bild neu aufgebaut, dadurch gingen Antipper verloren und Sieg-/Niederlage-Sound und Pose liefen immer wieder los. Jetzt wird er einmal aufgebaut und lässt sich normal bedienen','Die Goldanzeige verschwindet jetzt sicher im Hauptmenü und bei der Volkswahl']],
  ['2.093 · Angriffs-Animationen',['Fernkämpfer schießen sichtbare Pfeile, Magier Zauberkugeln in der Farbe ihres Volks, Heiler schicken einen grünen Heilstrahl','Nahkämpfer schlagen mit gekreuzten Hieben zu, Tanks und große Gegner lösen eine Druckwelle am Ziel aus; Gegner haben dieselben Effekte in Rot','Goldverlust: großes gelbes „−1g“ über dem König und direkt unter der Goldanzeige, gesammelt und gedrosselt']],
