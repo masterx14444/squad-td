@@ -313,7 +313,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.093</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.094</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -1386,7 +1386,7 @@ function buildFeedback(){
     }catch(e){fallback();}
   });
 }
-function showPick(){
+function showPick(){{const gp=$('gpill');if(gp)gp.hidden=true;}
   if(mpGame){mpExit();return;}
   const sv=loadSave(),st=$('savetxt');
   if(st){const b=sv.best?Math.max(0,...Object.values(sv.best)):0;st.textContent=sv.games?('Partien: '+sv.games+' · Siege: '+(sv.wins||0)+' · beste Welle: '+b):'Noch keine Partie gespielt.';}$('home').hidden=true;closeModals();if(!$('pickback')){const bb=document.createElement('button');bb.className='chip';bb.id='pickback';bb.textContent='← Hauptmenü';bb.style.alignSelf='flex-start';bb.addEventListener('click',()=>{homeView='menu';showHome();});$('pick').insertBefore(bb,$('pick').firstChild);}
@@ -2305,7 +2305,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-60)));}catch(_){}
 }
 
-const VERSION='2.093',VNAME='Angriffs-Animationen';
+const VERSION='2.094',VNAME='Endbildschirm';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2465,6 +2465,7 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.094 · Endbildschirm repariert',['Der Endbildschirm wurde bisher in jedem Bild neu aufgebaut, dadurch gingen Antipper verloren und Sieg-/Niederlage-Sound und Pose liefen immer wieder los. Jetzt wird er einmal aufgebaut und lässt sich normal bedienen','Die Goldanzeige verschwindet jetzt sicher im Hauptmenü und bei der Volkswahl']],
  ['2.093 · Angriffs-Animationen',['Fernkämpfer schießen sichtbare Pfeile, Magier Zauberkugeln in der Farbe ihres Volks, Heiler schicken einen grünen Heilstrahl','Nahkämpfer schlagen mit gekreuzten Hieben zu, Tanks und große Gegner lösen eine Druckwelle am Ziel aus; Gegner haben dieselben Effekte in Rot','Goldverlust: großes gelbes „−1g“ über dem König und direkt unter der Goldanzeige, gesammelt und gedrosselt']],
  ['2.092 · Goldverlust sichtbar',['Verlierst du Gold an Söldner (Treffer auf den König) oder an Plünderer (klauen bei jedem 4. Treffer auf deine Einheiten), erscheint über dem König ein orangenes „−N Gold“','Die Zahlen werden gesammelt und höchstens etwa einmal pro Sekunde gezeigt','Das Gold im Arsenal heißt jetzt Erz, damit es nicht mit dem Gold im Spiel verwechselt wird']],
  ['2.091 · Skins im Arsenal',['Pro Einheitentyp eine Skin wählen: Glut, Frost, Gift, Schatten, Gold oder Regenbogen (leuchtender Ring mit Funken unter der Einheit)','Skins kaufst du mit Erz (120 bis 350), sie gelten für alle Einheitentypen','Nur Optik, ohne Einfluss auf die Stärke. Im Duell und 2 gegen 2 sieht dein Partner oder Gegner sie auch']],
@@ -2723,7 +2724,7 @@ function statsHtml(){
 }
 function showHome(){
   if(mpGame){mpClose();mpGame=null;}
-  closeModals();$('pick').hidden=true;$('play').hidden=true;const el=$('home');el.hidden=false;
+  {const gp=$('gpill');if(gp)gp.hidden=true;}closeModals();$('pick').hidden=true;$('play').hidden=true;const el=$('home');el.hidden=false;
   const back='<button class="chip back" id="hback">← Hauptmenü</button>';
   let h='';
   if(homeView==='menu'){
@@ -2792,12 +2793,14 @@ function renderOverStats(won){
    st.mc?['Söldner',String(st.mc),'aus der Karawane']:['König',st.king+' LP','Rest-Leben']];
   el.className='ost'+(won?' win':'');el.innerHTML=T.map((t,i)=>'<div style="animation-delay:'+(0.25+i*0.14).toFixed(2)+'s"><small>'+t[0]+'</small><b>'+t[1]+'</b><em>'+t[2]+'</em></div>').join('');el.hidden=false;
 }
+let ovKey='';
 function showOver(){
   const w=g.winner;
   if(!g.saved){g.saved=true;g.arsMsg=arsReward(g,w);const sv=loadSave();sv.games=(sv.games||0)+1;if(w===0)sv.wins=(sv.wins||0)+1;sv.best=sv.best||{};sv.best[pf]=Math.max(sv.best[pf]||0,g.wave);if(!mpGame){const l0=lvInfo(sv.xp).L;let gx=xpFor(g,w);const dz=dailyDone(g,w);if(dz){gx+=dz.bonus;}sv.xp=(sv.xp||0)+gx;const l1=lvInfo(sv.xp);const rkk=g.m4?'m4':'m1';sv.rk=sv.rk||{};const rb=sv.rk[rkk]||0,ri0=rankIdx(sv),dk=g.insane?'insane':(g.diff||'normal'),rd=w===0?RK_W[dk]:w===1?RK_L[dk]:0;sv.rk[rkk]=Math.max(0,rb+rd);const rn=rankInfo(sv.rk[rkk]),ri1=rankIdx(sv);sv.top=sv.top||{};const tl=sv.top[rkk]=sv.top[rkk]||[],tm_=g.insane?1.6:({easy:.6,normal:1,hard:1.3}[g.diff]||1),me_={n:pname(),s:Math.round((g.wave*10+(w===0?60:0)+Math.max(0,g.lanes[0].kingHp)/CFG.KING_HP*20)*tm_),wave:g.wave,win:w===0?1:0,fac:pf,d:dk,t:Date.now()};tl.push(me_);tl.sort((a,b)=>b.s-a.s);const tpos=tl.indexOf(me_);if(tl.length>10)tl.length=10;const tptxt=tpos>=0&&tpos<10?' · Bestenliste: Platz '+(tpos+1)+' ('+me_.s+' Punkte)':'';g.xpMsg=' · +'+gx+' XP'+(l1.L>l0?' · LEVEL '+l1.L+' erreicht ('+l1.title+')!':'')+cosNew(l0,l1.L,ri0,ri1)+' · Rang '+(g.m4?'2 gegen 2':'1 gegen 1')+': '+rn.name+' ('+(sv.rk[rkk]-rb>=0?'+':'')+(sv.rk[rkk]-rb)+', '+sv.rk[rkk]+' Punkte)'+(rn.i>rankInfo(rb).i?' · AUFSTIEG zu '+rn.name+'!':'')+tptxt+(dz?dz.txt:'');}else if(w!==2){const fn=FRN(),won=mpSwap?w===1:w===0;sv.fr=sv.fr||{};const f=sv.fr[fn]=sv.fr[fn]||{w:0,l:0,cw:0,cl:0};if(mpKind==='coop'){won?f.cw++:f.cl++;}else{won?f.w++:f.l++;}const ks=Object.keys(sv.fr);if(ks.length>30)delete sv.fr[ks[0]];}storeSave(sv);COSC=null;if(!mpGame)lbPush();}
   logMatch();
   $('ot').textContent=g.wave>CFG.WAVES?(w===0?'Du hast länger durchgehalten!':w===1?'Dein Gegner hat länger durchgehalten':'Gleichzeitig gefallen'):(w===0?'Sieg für West':w===1?'Ost gewinnt':'Unentschieden');
   $('os').textContent=(g.wave>CFG.WAVES?(g.final?'Finale: ':'Endlos: ')+'bis Welle '+g.wave+' durchgehalten':'Welle '+g.wave+' ·')+' · König West '+Math.round(g.lanes[0].kingHp)+' · Ost '+Math.round(g.lanes[1].kingHp)+(g.xpMsg||'')+(g.arsMsg||'');
+  {const ok=g.wave+'|'+g.winner;if(ovKey===ok&&!$('over').hidden)return;ovKey=ok;}
   $('over').hidden=false;renderOverStats(mpSwap?w===1:w===0);startPose(mpSwap?w===1:w===0);Snd.sfx(w===0?'victory':'defeat');if(g.xpMsg&&/LEVEL|AUFSTIEG/.test(g.xpMsg))setTimeout(()=>Snd.sfx('level'),1500);ui();
 }
 function loop(t){
@@ -2817,7 +2820,7 @@ function loop(t){
     {{const P0=g.lanes[0].pl?g.lanes[0].pl[MEI]:g.lanes[0],gn=(P0&&P0.gl)||0;if(gn<glSeen)glSeen=gn;const nw=performance.now();if(gn>glSeen&&nw-glT>1300){{const n=gn-glSeen;juiceNum(LOX(0)+CFG.KING_X,CFG.KING_Y-58,'−'+n+'g','#ffd21f',true,'g');const gl=$('glf'),gp=$('gpill');if(gl&&gp){const rc=gp.getBoundingClientRect();gl.style.left=(rc.left+6)+'px';gl.style.top=(rc.bottom+2)+'px';gl.textContent='−'+n+'g';gl.classList.remove('go');void gl.offsetWidth;gl.classList.add('go');}}glSeen=gn;glT=nw;}}}
     {const k=g.lanes[0].kills+g.lanes[1].kills;if(k>prevKills)Snd.sfx('pop');prevKills=k;const h0=g.lanes[0].kingHp,h1=g.lanes[1].kingHp;if(h0<prevHp[0]-0.5){Snd.sfx('thud');juiceKing(0);if(prevHp[0]-h0>=1)juiceNum(LOX(0)+CFG.KING_X,CFG.KING_Y-34,'−'+Math.round(prevHp[0]-h0),'#ff4a3a',true);}if(h1<prevHp[1]-0.5){Snd.sfx('thud');juiceKing(1);if(prevHp[1]-h1>=1)juiceNum(LOX(1)+CFG.KING_X,CFG.KING_Y-34,'−'+Math.round(prevHp[1]-h1),'#ff4a3a',true);}prevHp=[h0,h1];if(g.lanes[0].lw&&!g.lwm){g.lwm=1;msg('LETZTER WILLE! Dein König leuchtet auf: 5 Sekunden Schild und eine Schockwelle.');Snd.sfx('zap');}}
     if(!window.__uiT||t-window.__uiT>(lowQ?220:110)||g.phase!=='fight'){window.__uiT=t;ui();}
-    if(g.phase==='over')showOver();
+    if(g.phase==='over')showOver();else ovKey='';
     if(g.endless&&!g.endMsg){g.endMsg=1;msg(g.final?'FINALE: Alle 4 Sekunden kommen neue Gegner, immer härter. Wer länger durchhält, gewinnt!':'ENDLOS-MODUS: Ab jetzt keine Pausen mehr. Halte so lange durch wie möglich!');}
     const en=enrage(g);if(en>(prevEn||1))msg('Die Gegner werden wütend: Tempo ×'+en+'!');prevEn=en;
   }else if(g.phase==='build'){
