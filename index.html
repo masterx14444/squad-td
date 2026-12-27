@@ -339,7 +339,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.102</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.103</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -2003,7 +2003,33 @@ const DEX_TIPPS=[
  'Der König ist neutral gegen alle Typen. Rüstung und Regeneration helfen gegen Durchbrecher, Waffe gegen Fernkämpfer.',
  'Ab Welle 16 beginnt der Endlos-Modus. Hier zählen Einkommen und ein starker König mehr als einzelne starke Einheiten.'
 ];
-function facIco(k,on,attrs){const c=FACC[k]||'#8affc8';return '<button class="fic'+(on?' on':'')+'" '+attrs+' style="--fc:'+c+'" aria-label="'+FACTIONS[k].name+'" aria-pressed="'+(on?'true':'false')+'"><span>'+unitImg(k,'tank',34)+'</span></button>';}
+const CREST_EM={
+ natur(c,W){poly(c,[[32,12],[46,26],[44,42],[32,52],[20,42],[18,26]],W);L2(c,32,18,32,58,2.6,W);L2(c,32,34,42,26,2,D);L2(c,32,40,22,32,2,D);L2(c,32,28,24,22,2,D);},
+ elementar(c,W){poly(c,[[32,8],[44,24],[48,38],[40,54],[24,54],[16,38],[22,26],[27,32],[28,18]],W);poly(c,[[32,30],[38,40],[36,50],[28,50],[26,40]],'rgba(255,170,40,.9)');},
+ mechanisch(c,W){cogA(c,32,32,14,W);blob(c,32,32,6,6,D);},
+ schatten(c,W){blob(c,32,32,17,17,W);blob(c,39,28,15,15,'#1c1530');blob(c,26,40,2.5,2.5,W);},
+ bestien(c,W){blob(c,32,40,12,10,W);blob(c,17,29,5,6.5,W);blob(c,27,19,5,6.5,W);blob(c,37,19,5,6.5,W);blob(c,47,29,5,6.5,W);},
+ bau(c,W){poly(c,[[16,52],[16,26],[22,26],[22,20],[27,20],[27,26],[37,26],[37,20],[42,20],[42,26],[48,26],[48,52]],W);poly(c,[[27,52],[27,40],[37,40],[37,52]],D);},
+ myko(c,W){poly(c,[[12,34],[16,22],[32,12],[48,22],[52,34]],W);poly(c,[[26,34],[38,34],[40,54],[24,54]],W);blob(c,25,25,3,3,D);blob(c,36,21,3.4,3.4,D);blob(c,42,29,2.4,2.4,D);},
+ swarm(c,W){blob(c,32,36,6,14,W);blob(c,32,20,5,5,W);blob(c,21,30,9,5,'rgba(255,255,255,.55)');blob(c,43,30,9,5,'rgba(255,255,255,.55)');L2(c,29,16,24,8,2,W);L2(c,35,16,40,8,2,W);L2(c,26,36,16,44,2,W);L2(c,38,36,48,44,2,W);},
+ scrap(c,W){poly(c,[[20,14],[44,14],[56,32],[44,50],[20,50],[8,32]],W);blob(c,32,32,9,9,D);L2(c,32,6,32,14,3,W);},
+ pirat(c,W){L2(c,32,12,32,50,3.4,W);L2(c,22,22,42,22,3.4,W);Q2(c,14,38,22,56,32,52,3.4,W);Q2(c,50,38,42,56,32,52,3.4,W);L2(c,10,38,18,38,3,W);L2(c,46,38,54,38,3,W);blob(c,32,12,4,4,W);},
+ frost(c,W){for(let i=0;i<3;i++){const a=i*Math.PI/3+Math.PI/2,ca=Math.cos(a),sa=Math.sin(a);L2(c,32-ca*20,32-sa*20,32+ca*20,32+sa*20,3,W);[-1,1].forEach(e=>{const bx=32+ca*e*13,by=32+sa*e*13;[-1,1].forEach(d=>{const b2=a+d*0.9;L2(c,bx,by,bx+Math.cos(b2)*e*7,by+Math.sin(b2)*e*7,2.2,W);});});}blob(c,32,32,3.6,3.6,W);},
+ bers(c,W){L2(c,22,54,42,12,4,W);poly(c,[[34,12],[52,10],[54,28],[44,30],[40,22]],W);},
+ sturm(c,W){poly(c,[[36,6],[18,34],[29,34],[24,58],[46,26],[35,26],[42,6]],W);},
+ bone(c,W){blob(c,32,28,15,14,W);poly(c,[[22,36],[42,36],[40,50],[24,50]],W);blob(c,26,28,4,5,D);blob(c,38,28,4,5,D);poly(c,[[30,36],[34,36],[32,41]],D);for(let i=0;i<3;i++)L2(c,27+i*5,42,27+i*5,49,1.6,D);},
+ sold(c,W){blob(c,32,32,18,18,W);blob(c,32,32,13,13,D);L2(c,32,21,32,43,3.4,W);Q2(c,40,26,34,23,26,28,3,W);Q2(c,26,28,30,32,38,35,3,W);Q2(c,38,35,40,42,24,40,3,W);},
+ metal(c,W){blob(c,26,44,11,10,W);blob(c,36,36,9,8,W);L2(c,40,32,52,12,4,W);poly(c,[[48,8],[56,6],[56,14],[52,16]],W);blob(c,26,44,3,3,D);},
+ fusion(c,W){blob(c,25,32,14,14,'rgba(255,255,255,.55)');blob(c,39,32,14,14,'rgba(255,255,255,.55)');blob(c,32,32,6,14,W);},
+};
+let D='rgba(0,0,0,.42)';
+const CRST={};
+function crest(k,px){const key=k+px;if(CRST[key])return CRST[key];const cv=document.createElement('canvas');cv.width=cv.height=px*2;const c=cv.getContext('2d');c.setTransform(px*2/64,0,0,px*2/64,0,0);
+ const col=FACC[k]||'#8affc8';const g=c.createLinearGradient(0,4,0,62);g.addColorStop(0,col);g.addColorStop(1,'rgba(20,24,34,.95)');
+ c.beginPath();c.moveTo(8,6);c.lineTo(56,6);c.lineTo(56,34);c.quadraticCurveTo(56,52,32,62);c.quadraticCurveTo(8,52,8,34);c.closePath();c.fillStyle=g;c.fill();c.lineWidth=2.6;c.strokeStyle='rgba(255,255,255,.85)';c.stroke();
+ c.save();c.translate(0,0);const f=CREST_EM[k];if(f)f(c,'rgba(255,255,255,.95)');c.restore();
+ return CRST[key]='<img class="uimg" alt="" width="'+px+'" height="'+px+'" src="'+cv.toDataURL()+'">';}
+function facIco(k,on,attrs){const c=FACC[k]||'#8affc8';return '<button class="fic'+(on?' on':'')+'" '+attrs+' style="--fc:'+c+'" aria-label="'+FACTIONS[k].name+'" aria-pressed="'+(on?'true':'false')+'"><span>'+crest(k,36)+'</span></button>';}
 function facChips(){
   if(!dexFac||!FACTIONS[dexFac])dexFac=(typeof pf!=='undefined'&&FACTIONS[pf])?pf:'natur';
   return '<div class="facg">'+Object.keys(FACTIONS).map(k=>facIco(k,dexFac===k,'data-dx="fac" data-k="'+k+'"')).join('')+'</div>';
@@ -2361,7 +2387,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-60)));}catch(_){}
 }
 
-const VERSION='2.102',VNAME='Mechaniker neu';
+const VERSION='2.103',VNAME='Wappen';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2521,6 +2547,7 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.103 · Volk-Wappen',['Jedes der 17 Völker hat jetzt ein eigenes Wappen (Schild in der Volksfarbe mit Zeichen: Blatt, Flamme, Zahnrad, Mond, Pfote, Burg, Pilz, Insekt, Mutter, Anker, Schneeflocke, Axt, Blitz, Totenkopf, Münze, Gitarre, Verschmelzung). Die Wappen ersetzen die Tank-Figur in den Symbol-Rastern von Lexikon, Arsenal und Neue Partie']],
  ['2.102 · Mechaniker neu gezeichnet',['Alle Mechaniker-Figuren haben jetzt eigene Silhouetten: Dampfgolem mit Schornstein (Tank), Uhrwerk-Ritter mit Schraubenschlüssel (Kämpfer), Armbrust-Dreibein mit Linse (Schütze), Reparatur-Drohne mit Propeller (Heiler), Spinnenroboter mit Säge (Spezial); der Blitzturm blieb']],
  ['2.101 · Balance-Runde',['Testspiele mit neutraler KI (rund 270 Partien) zeigten: Die Schildbürger waren viel zu schwach. Ihre Gebäude sind jetzt etwa 20 % günstiger und die gespawnten Bauern haben 25 % mehr Leben und Schaden']],
  ['2.100 · Spielansicht aufgeräumt',['Goldanzeige mit Münze, Holzsymbol, Beschriftung und dem Einkommen pro Runde','Wellenkarte, Königsleisten (mit Krone, dicker) und Befehlsknöpfe runder und klarer, Kosten in Gold- und Holzfarbe']],
