@@ -339,7 +339,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.100</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.102</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -2361,7 +2361,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-60)));}catch(_){}
 }
 
-const VERSION='2.100',VNAME='Spielansicht';
+const VERSION='2.102',VNAME='Mechaniker neu';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2521,6 +2521,8 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.102 · Mechaniker neu gezeichnet',['Alle Mechaniker-Figuren haben jetzt eigene Silhouetten: Dampfgolem mit Schornstein (Tank), Uhrwerk-Ritter mit Schraubenschlüssel (Kämpfer), Armbrust-Dreibein mit Linse (Schütze), Reparatur-Drohne mit Propeller (Heiler), Spinnenroboter mit Säge (Spezial); der Blitzturm blieb']],
+ ['2.101 · Balance-Runde',['Testspiele mit neutraler KI (rund 270 Partien) zeigten: Die Schildbürger waren viel zu schwach. Ihre Gebäude sind jetzt etwa 20 % günstiger und die gespawnten Bauern haben 25 % mehr Leben und Schaden']],
  ['2.100 · Spielansicht aufgeräumt',['Goldanzeige mit Münze, Holzsymbol, Beschriftung und dem Einkommen pro Runde','Wellenkarte, Königsleisten (mit Krone, dicker) und Befehlsknöpfe runder und klarer, Kosten in Gold- und Holzfarbe']],
  ['2.099 · Hauptmenü neu geordnet',['Neue Gruppen: Spielen, Entwicklung (Arsenal, Sammlung, Profil) und Wissen (Lexikon, Statistik, Bestenliste). Alle Kacheln mit Symbolen und Farben','Oben siehst du Siege, beste Welle und dein Erz auf einen Blick; das Arsenal zeigt, wie viele Teile in der Box liegen']],
  ['2.098 · Neue Partie, überarbeitet',['Die Seite „Neue Partie“ ist neu gestaltet: Schwierigkeit mit Farbmarkierung und Kurzbeschreibung, Volk per Symbol-Raster, dazu eine große Volkskarte in der Farbe des Volkes mit allen sechs Einheiten, Kosten und Volkskraft']],
