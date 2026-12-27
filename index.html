@@ -404,12 +404,12 @@ const FACTIONS={
    spec:{name:'Wildeber',names:['Wildeber','Kampfkeiler','Urkeiler'],tag:'Zäher Kämpfer: bis +50% Schaden bei wenig Leben',cost:38,fury:0.5,hp:140,dmg:12,rate:0.9,range:26}}},
  bau:{name:'Schildbürger',style:'Baut nur Gebäude, die im Kampf unendlich Bauern ausspucken.',passive:'Endloser Nachschub: Deine Gebäude greifen nicht an, halten aber viel aus und spawnen im Kampf immer wieder Bauern. Auf der höchsten Stufe spawnt jedes Gebäude zwei auf einmal.',
   units:{
-   tank:{name:'Wachhaus',names:['Wachhaus','Wachturm','Trutzburg'],tag:'Gebäude, greift nicht an: zieht Gegner auf sich und spawnt alle 7 s einen Torwächter mit Schild',cost:38,hp:380,dmg:0,rate:7,range:0,dr:0.1,taunt:1,bld:1},
-   fighter:{name:'Kaserne',names:['Kaserne','Garnison','Heerlager'],tag:'Gebäude, greift nicht an: spawnt alle 6,5 s einen Soldaten',cost:42,hp:300,dmg:0,rate:6.5,range:0,bld:1},
-   archer:{name:'Schießstand',names:['Schießstand','Bogenturm','Schützenburg'],tag:'Gebäude, greift nicht an: spawnt alle 7 s einen Bogenschützen',cost:54,hp:260,dmg:0,rate:7,range:0,bld:1},
-   healer:{name:'Lazarett',names:['Lazarett','Hospital','Klosterspital'],tag:'Gebäude, greift nicht an: spawnt alle 9 s einen Sanitäter, der Bauern heilt',cost:58,hp:280,dmg:0,rate:9,range:0,bld:1},
-   mage:{name:'Hexenhütte',names:['Hexenhütte','Zaubertürmchen','Magierakademie'],tag:'Gebäude, greift nicht an: spawnt alle 10 s eine Hexe mit Flächenzauber',cost:66,hp:240,dmg:0,rate:10,range:0,bld:1},
-   spec:{name:'Werkstatt',names:['Werkstatt','Brandstifterei','Alchemistenlabor'],tag:'Gebäude, greift nicht an: spawnt alle 8 s einen Brandstifter, der vergiftet',cost:48,hp:300,dmg:0,rate:8,range:0,bld:1}}},
+   tank:{name:'Wachhaus',names:['Wachhaus','Wachturm','Trutzburg'],tag:'Gebäude, greift nicht an: zieht Gegner auf sich und spawnt alle 7 s einen Torwächter mit Schild',cost:30,hp:380,dmg:0,rate:7,range:0,dr:0.1,taunt:1,bld:1},
+   fighter:{name:'Kaserne',names:['Kaserne','Garnison','Heerlager'],tag:'Gebäude, greift nicht an: spawnt alle 6,5 s einen Soldaten',cost:33,hp:300,dmg:0,rate:6.5,range:0,bld:1},
+   archer:{name:'Schießstand',names:['Schießstand','Bogenturm','Schützenburg'],tag:'Gebäude, greift nicht an: spawnt alle 7 s einen Bogenschützen',cost:42,hp:260,dmg:0,rate:7,range:0,bld:1},
+   healer:{name:'Lazarett',names:['Lazarett','Hospital','Klosterspital'],tag:'Gebäude, greift nicht an: spawnt alle 9 s einen Sanitäter, der Bauern heilt',cost:46,hp:280,dmg:0,rate:9,range:0,bld:1},
+   mage:{name:'Hexenhütte',names:['Hexenhütte','Zaubertürmchen','Magierakademie'],tag:'Gebäude, greift nicht an: spawnt alle 10 s eine Hexe mit Flächenzauber',cost:52,hp:240,dmg:0,rate:10,range:0,bld:1},
+   spec:{name:'Werkstatt',names:['Werkstatt','Brandstifterei','Alchemistenlabor'],tag:'Gebäude, greift nicht an: spawnt alle 8 s einen Brandstifter, der vergiftet',cost:38,hp:300,dmg:0,rate:8,range:0,bld:1}}},
  myko:{name:'Mykologen',style:'Pilzvolk: was fällt, düngt den Rest. Sporen heilen Freunde und lähmen Feinde.',passive:'Sporenwolke: Fällt eine Einheit der Mykologen, heilt eine Wolke alle Freunde in der Nähe um 15 Prozent ihres Lebens und bremst Gegner dort für 2 Sekunden.',
   units:{
    tank:{name:'Moosriese',names:['Moosriese', 'Waldkoloss', 'Urwald-Titan'],tag:'Bemooster Riese: zieht Gegner auf sich',cost:30,hp:250,dmg:6,rate:1.2,range:24,dr:0.05,taunt:1},
@@ -518,12 +518,12 @@ const CMERC={
 Object.keys(CMERC).forEach(k=>{const d=CMERC[k];d.names=[d.name,d.name,d.name];d.cost=d.base;d.fz=1;d.mc=1;});
 const mcCost=(g,id)=>CMERC[id].base+5*g.wave;
 const BSP={
- bs_tank:{name:'Torwächter',names:['Torwächter','Torwächter','Torwächter'],tag:'Gespawnter Bauer mit Schild',hp:83,dmg:5,rate:1.3,range:22,dr:0.1,at:'wucht',ar:'schwer',fz:1,bs:1},
- bs_fighter:{name:'Soldat',names:['Soldat','Soldat','Soldat'],tag:'Gespawnter Bauer mit Mistgabel',hp:51,dmg:8.5,rate:0.9,range:24,at:'wucht',ar:'leicht',fz:1,bs:1},
- bs_archer:{name:'Bogenschütze',names:['Bogenschütze','Bogenschütze','Bogenschütze'],tag:'Gespawnter Bauer mit Bogen',hp:35,dmg:9,rate:1.0,range:95,at:'stich',ar:'leicht',fz:1,bs:1},
- bs_healer:{name:'Sanitäter',names:['Sanitäter','Sanitäter','Sanitäter'],tag:'Gespawnter Bauer mit Verbandskasten',hp:37,dmg:0,heal:8,rate:1.6,range:70,kind:'heal',at:'magie',ar:'leicht',fz:1,bs:1},
- bs_mage:{name:'Hexe',names:['Hexe','Hexe','Hexe'],tag:'Gespawnte Dorfhexe',hp:32,dmg:17,rate:1.8,range:82,aoe:18,at:'magie',ar:'arkan',fz:1,bs:1},
- bs_spec:{name:'Brandstifter',names:['Brandstifter','Brandstifter','Brandstifter'],tag:'Gespawnter Bauer mit Fackel: vergiftet',hp:46,dmg:8,rate:1.0,range:26,poison:1,at:'wucht',ar:'leicht',fz:1,bs:1}};
+ bs_tank:{name:'Torwächter',names:['Torwächter','Torwächter','Torwächter'],tag:'Gespawnter Bauer mit Schild',hp:104,dmg:6.2,rate:1.3,range:22,dr:0.1,at:'wucht',ar:'schwer',fz:1,bs:1},
+ bs_fighter:{name:'Soldat',names:['Soldat','Soldat','Soldat'],tag:'Gespawnter Bauer mit Mistgabel',hp:64,dmg:10.6,rate:0.9,range:24,at:'wucht',ar:'leicht',fz:1,bs:1},
+ bs_archer:{name:'Bogenschütze',names:['Bogenschütze','Bogenschütze','Bogenschütze'],tag:'Gespawnter Bauer mit Bogen',hp:44,dmg:11.2,rate:1.0,range:95,at:'stich',ar:'leicht',fz:1,bs:1},
+ bs_healer:{name:'Sanitäter',names:['Sanitäter','Sanitäter','Sanitäter'],tag:'Gespawnter Bauer mit Verbandskasten',hp:46,dmg:0.0,heal:10,rate:1.6,range:70,kind:'heal',at:'magie',ar:'leicht',fz:1,bs:1},
+ bs_mage:{name:'Hexe',names:['Hexe','Hexe','Hexe'],tag:'Gespawnte Dorfhexe',hp:40,dmg:21.2,rate:1.8,range:82,aoe:18,at:'magie',ar:'arkan',fz:1,bs:1},
+ bs_spec:{name:'Brandstifter',names:['Brandstifter','Brandstifter','Brandstifter'],tag:'Gespawnter Bauer mit Fackel: vergiftet',hp:58,dmg:10.0,rate:1.0,range:26,poison:1,at:'wucht',ar:'leicht',fz:1,bs:1}};
 function spawnBS(g,lane,b){const t='bs_'+b.type;if(!BSP[t])return;let c=0;for(const u of lane.units)if(u.bs)c++;if(c>=40)return;
  const n=b.lvl>=CFG.MAX_LVL?2:1;for(let i=0;i<n;i++){const u={id:_id++,type:t,fac:lane.fac,bs:1,fz:1,own:b.own,cx:b.cx,cy:b.cy,x:Math.max(8,Math.min(CFG.LANE_W-8,b.x+(Math.random()-.5)*22)),y:CFG.GRID_Y-6-Math.random()*8,hp:1,maxhp:1,cd:0.5,lvl:1+Math.floor((b.lvl-1)/2),paid:0,bfs:lane.bf,mr:g.endless?1:0};const st=ustats(u);u.maxhp=st.maxhp;u.hp=st.maxhp;u.fx=0.3;lane.units.push(u);}}
 function sBonus(g,lane,o){const k='_sb'+(lane.pl?o:0),st=Math.floor((g.fightT||0)*2)+':'+g.wave+':'+lane.units.length;if(lane[k+'s']===st)return lane[k];const P=lane.pl?lane.pl[o]:lane;let v=P.gold;for(const u of lane.units)if(u.fac==='sold'&&(!lane.pl||(u.own||0)===o))v+=0.46*(u.paid||0);lane[k+'s']=st;return lane[k]=Math.min(0.6,Math.floor(v/6)*0.01);}
