@@ -339,7 +339,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.105</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.106</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -935,7 +935,7 @@ function sep(L,rf,dt){const mx=17*dt,CS=28,H=new Map();
     if(d<m){if(d<0.01){dx=Math.random()-.5;dy=Math.random()-.5;d=Math.hypot(dx,dy)||1;}const p=Math.min((m-d)/2,mx),ux=dx/d,uy=dy/d;a.x-=ux*p;a.y-=uy*p;b.x+=ux*p;b.y+=uy*p;}}}}}
 function rudel(u,alive){let n=0;for(const a of alive){if(a!==u&&Math.abs(a.cx-u.cx)<=1&&Math.abs(a.cy-u.cy)<=1)n++;}return Math.min(0.18,n*0.04);}
 function step(g,dt){
- if(g.phase==='fight'&&g.endless){g.endT+=dt;g.spawnT+=dt;const SI=g.final?4:3;while(g.spawnT>=SI){g.spawnT-=SI;if(g.lanes[0].enemies.length<110)spawnEndless(g);}g.aiT+=dt;if(g.aiT>=12){g.aiT=0;aiSlots(g).forEach(l=>aiBuy(g,l));}}
+ if(g.phase==='fight'&&g.endless){g.endT+=dt;g.spawnT+=dt;const SI=g.final?4:3;while(g.spawnT>=SI){g.spawnT-=SI;if(Math.max(...g.lanes.map(l=>l.enemies.length))<110)spawnEndless(g);}g.aiT+=dt;if(g.aiT>=12){g.aiT=0;aiSlots(g).forEach(l=>aiBuy(g,l));}}
  if(g.phase==='build'&&((g.cards&&g.cards.pick==null)||(g.cards2&&g.cards2.pick==null))){['cards','cards2'].forEach(k=>{const C=g[k];if(C&&C.pick==null){C.t-=dt;if(C.t<=0)pickCard(g,k==='cards'?0:1,C.m?-1:Math.floor(Math.random()*3));}});return;}
  if(g.phase==='build'){econTick(g,dt);g.buildT=Math.max(0,g.buildT-dt);return;}
  if(g.phase!=='fight')return;
@@ -1412,7 +1412,7 @@ function buildFeedback(){
   $('fbcopy').addEventListener('click',()=>{
     const me=g.lanes[0],ai=g.lanes[1];
     const state=g.phase==='over'?(g.winner===0?'Sieg':g.winner===1?'Niederlage':'Unentschieden')+' nach Welle '+g.wave:'Welle '+g.wave+' von '+CFG.WAVES+' ('+(g.phase==='fight'?'im Kampf':'Bauphase')+')';
-    const txt=['Squad TD Feedback (Prototyp)',
+    const txt=['Squad TD Feedback (Version '+VERSION+')',
       'Volk: '+FACTIONS[me.fac].name+' gegen '+FACTIONS[ai.fac].name+' (KI)',
       'Stand: '+state+', König West '+Math.round(Math.max(0,me.kingHp))+' / Ost '+Math.round(Math.max(0,ai.kingHp)),
       'Spaß: '+(FB.fun?FB.fun+'/5':'keine Angabe'),
@@ -1452,17 +1452,17 @@ const Snd=(function(){
     }catch(e){ctx=null;}
   }
   function resume(){init();if(ctx&&ctx.state==='suspended')ctx.resume();}
-  let voices=0;
+  let voices=0,vipOn=false;
   function vo(s){voices++;s.onended=()=>{voices--;};}
   function tone(f,d,type,v,t,f2,dest){
-    if(!ctx||voices>28)return;t=t||ctx.currentTime;
+    if(!ctx||voices>(vipOn?44:28))return;t=t||ctx.currentTime;
     const o=ctx.createOscillator(),gn=ctx.createGain();o.type=type||'square';o.frequency.setValueAtTime(f,t);
     if(f2)o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+d);
     gn.gain.setValueAtTime(0.0001,t);gn.gain.exponentialRampToValueAtTime(v||0.1,t+Math.min(0.012,d/3));gn.gain.exponentialRampToValueAtTime(0.0001,t+d);
     o.connect(gn);gn.connect(dest||sg);vo(o);o.start(t);o.stop(t+d+0.06);
   }
   function noise(d,v,fq,t,dest){
-    if(!ctx||voices>28)return;t=t||ctx.currentTime;
+    if(!ctx||voices>(vipOn?44:28))return;t=t||ctx.currentTime;
     const s=ctx.createBufferSource();s.buffer=nbuf;const f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=fq||2000;
     const gn=ctx.createGain();gn.gain.setValueAtTime(0.0001,t);gn.gain.linearRampToValueAtTime(v||0.1,t+Math.min(0.006,d/4));gn.gain.exponentialRampToValueAtTime(0.0001,t+d);
     s.connect(f);f.connect(gn);gn.connect(dest||sg);vo(s);s.start(t,Math.random()*0.3);s.stop(t+d+0.03);
@@ -1496,7 +1496,7 @@ const Snd=(function(){
   function sfx(n){
     if(!ctx||!on.sfx||!SFX[n])return;
     const t=performance.now();if(last[n]&&t-last[n]<(n==='pop'?45:n==='hit'?110:80))return;last[n]=t;
-    try{SFX[n]();}catch(e){}
+    vipOn=/^(boss|wave|waveWin|victory|defeat|level|card|ding|err|thud)$/.test(n);try{SFX[n]();}catch(e){}vipOn=false;
   }
   const ROOTS=[110,110,87.31,98],ARP=[0,3,7,12,7,3,7,3],ARPM=[0,4,7,12,7,4,7,4];
   const THEMES={
@@ -2389,7 +2389,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-60)));}catch(_){}
 }
 
-const VERSION='2.105',VNAME='Tutorial';
+const VERSION='2.106',VNAME='Aufräumen';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2549,6 +2549,7 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.106 · Aufräumen',['Wichtige Sounds (Boss, Welle, Sieg, Niederlage, Levelaufstieg, Karten, Fehler) werden bei vielen gleichzeitigen Kampfgeräuschen nicht mehr verschluckt','Das Feedback-Fenster nennt jetzt die Spielversion statt „Prototyp“','Endlos: Die Obergrenze für Gegner prüft jetzt alle Bahnen, nicht nur die erste','Stresstest in 2 gegen 2 mit vier Spielern (Söldner, Verkaufen, Ausbauen, Verschmelzen, Verschieben, Karten, Karawane): keine Fehler']],
  ['2.105 · Tutorial',['Neu im Hauptmenü: „Anleitung spielen“, eine geführte erste Partie (Volk Natur gegen eine leichte KI). Du baust Tank und Fernkämpfer, heuerst einen Goldarbeiter an, startest die erste Welle, baust eine Einheit aus und lernst Söldner und die Wellenvorschau kennen','Gelbe Markierungen zeigen, wo du tippen sollst, und die Bauphase wartet auf dich, bis du bereit bist','Belohnung für das Abschließen: 60 XP und 50 Erz. Überspringen geht jederzeit, später kannst du die Anleitung noch einmal spielen']],
  ['2.104 · Völker im Level-System',['Die zwölf neueren Völker werden jetzt über Level freigeschaltet: Söldnerbund ab Level 3, Sturmreiter 5, Frostclan 7, Berserker-Clan 9, Freibeuter 11, Knochenhorde 13, Mykologen 15, Schrott-Nomaden 17, Schwarm 19, Metalband 21, Schildbürger 23, Verschmelzer 25. Natur, Elementar, Mechanisch, Schatten und Bestien bleiben von Anfang an frei','Gesperrte Völker siehst du in der Volkswahl mit Schloss und Level, im Lexikon kannst du sie trotzdem ansehen','Wer ein Volk schon gespielt hat, behält es (wichtig für Tester)','Beim Levelaufstieg steht jetzt im Endbildschirm, welches Volk neu dazukommt; im Hauptmenü steht das nächste Volk unter der Erfahrungsleiste','Balance-Runde: rund 4300 Testspiele zwischen allen Völkern, alle liegen jetzt zwischen 45 und 55 % Siegen; Verschmelzer waren zu schwach und sind etwa 5 % stärker']],
  ['2.103 · Volk-Wappen',['Jedes der 17 Völker hat jetzt ein eigenes Wappen (Schild in der Volksfarbe mit Zeichen: Blatt, Flamme, Zahnrad, Mond, Pfote, Burg, Pilz, Insekt, Mutter, Anker, Schneeflocke, Axt, Blitz, Totenkopf, Münze, Gitarre, Verschmelzung). Die Wappen ersetzen die Tank-Figur in den Symbol-Rastern von Lexikon, Arsenal und Neue Partie']],
