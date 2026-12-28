@@ -339,7 +339,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.106</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.107</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -2252,6 +2252,7 @@ function buildCard(){
   }
 }
 function goFight(force){
+  if(typeof TUT!=='undefined'&&TUT&&!tutAllowFight()){msg('Feldwebel Schnauz: Erst zuhören, dann kämpfen, Rekrut!',true);return;}
   if(g.phase!=='build')return;
   msg(g.wx&&!g.endless?'Wetter: '+WEATHER[g.wx].n+' – '+WEATHER[g.wx].d:'');page='build';openPanel=null;inspect=null;closeModals();
   if(autoMerc){let n=0;while(sendMerc(g,MEI,autoMerc))n++;if(n)msg('Auto: '+n+'× '+MERCS[autoMerc].name+' geschickt.');}
@@ -2389,7 +2390,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-60)));}catch(_){}
 }
 
-const VERSION='2.106',VNAME='Aufräumen';
+const VERSION='2.107',VNAME='Tutorial 2';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2549,6 +2550,7 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.107 · Tutorial 2',['Das Tutorial ist komplett neu: Feldwebel Schnauz nimmt dich in 9 Kapiteln und 37 Schritten an die Hand – mit Humor und mit konkreten Anweisungen','Er zeigt dir genau, wohin du bauen sollst: Tank vorne in die Mitte, Fernkämpfer drei Zeilen dahinter, Heiler und Magier in der zweiten Reihe – das passende Feld leuchtet gelb','Du lernst Gold, Zinsen und Holz, wie du Goldarbeiter und Holzfäller anheuerst und warum sich das lohnt','Die Kaserne wird erklärt: Streuner schicken, Einkommen steigern, Doppeltippen für Auto-Senden – und was passiert, wenn Söldner sterben','Du erfährst, warum du Gold verlierst (Plünderer klauen bei jedem 4. Schlag), wie Stich, Wucht und Magie zusammenspielen, wie das Ausbauen mit ⬆ funktioniert und wie du anhand der Wellenvorschau reagierst (Moorgeister → Magier)','Drei echte Wellen werden gespielt, du bekommst unterwegs Bonus-Gold und am Ende 120 XP und 100 Erz (einmalig); „Anleitung noch einmal spielen“ geht jederzeit, auch ohne Belohnung','Während des Tutorials bleibt die Aufbauzeit stehen, damit nichts davonläuft; Tooltips und Mitteilungen verdecken die Anleitung nicht mehr']],
  ['2.106 · Aufräumen',['Wichtige Sounds (Boss, Welle, Sieg, Niederlage, Levelaufstieg, Karten, Fehler) werden bei vielen gleichzeitigen Kampfgeräuschen nicht mehr verschluckt','Das Feedback-Fenster nennt jetzt die Spielversion statt „Prototyp“','Endlos: Die Obergrenze für Gegner prüft jetzt alle Bahnen, nicht nur die erste','Stresstest in 2 gegen 2 mit vier Spielern (Söldner, Verkaufen, Ausbauen, Verschmelzen, Verschieben, Karten, Karawane): keine Fehler']],
  ['2.105 · Tutorial',['Neu im Hauptmenü: „Anleitung spielen“, eine geführte erste Partie (Volk Natur gegen eine leichte KI). Du baust Tank und Fernkämpfer, heuerst einen Goldarbeiter an, startest die erste Welle, baust eine Einheit aus und lernst Söldner und die Wellenvorschau kennen','Gelbe Markierungen zeigen, wo du tippen sollst, und die Bauphase wartet auf dich, bis du bereit bist','Belohnung für das Abschließen: 60 XP und 50 Erz. Überspringen geht jederzeit, später kannst du die Anleitung noch einmal spielen']],
  ['2.104 · Völker im Level-System',['Die zwölf neueren Völker werden jetzt über Level freigeschaltet: Söldnerbund ab Level 3, Sturmreiter 5, Frostclan 7, Berserker-Clan 9, Freibeuter 11, Knochenhorde 13, Mykologen 15, Schrott-Nomaden 17, Schwarm 19, Metalband 21, Schildbürger 23, Verschmelzer 25. Natur, Elementar, Mechanisch, Schatten und Bestien bleiben von Anfang an frei','Gesperrte Völker siehst du in der Volkswahl mit Schloss und Level, im Lexikon kannst du sie trotzdem ansehen','Wer ein Volk schon gespielt hat, behält es (wichtig für Tester)','Beim Levelaufstieg steht jetzt im Endbildschirm, welches Volk neu dazukommt; im Hauptmenü steht das nächste Volk unter der Erfahrungsleiste','Balance-Runde: rund 4300 Testspiele zwischen allen Völkern, alle liegen jetzt zwischen 45 und 55 % Siegen; Verschmelzer waren zu schwach und sind etwa 5 % stärker']],
@@ -3289,63 +3291,98 @@ function drawOverlay(){
 buildPick();buildHow();buildFeedback();buildCard();buildModals();reset();if(/join=/.test(location.hash))homeView='mp';showHome();
 window.addEventListener('resize',fit);
 if(window.ResizeObserver)new ResizeObserver(fit).observe($('field'));
-/* ---------- Tutorial: geführte erste Partie ---------- */
+/* ---------- Tutorial: geführte erste Partie mit Feldwebel Schnauz ---------- */
 let TUT=null;
-const TUTCSS=document.createElement('style');TUTCSS.textContent='#tut{position:absolute;left:8px;right:8px;bottom:6px;z-index:8;background:rgba(10,20,32,.96);border:2px solid var(--gold);border-radius:12px;padding:8px 10px;box-shadow:0 6px 24px rgba(0,0,0,.55)}#tut b{display:block;color:var(--gold);font-size:16px;margin-bottom:2px}#tut p{margin:0 0 6px;font-size:14px;line-height:1.25}#tut .tr{display:flex;gap:6px;align-items:center}#tut .tp{margin-left:auto;font-size:11px;color:var(--muted)}#tut button{border:0;border-radius:8px;min-height:34px;padding:0 14px;font-weight:700;font-size:14px}#tut .tn{background:var(--gold);color:var(--ink)}#tut .ts{background:transparent;color:var(--muted);border:1px solid var(--line)}#tutHl{position:fixed;z-index:60;pointer-events:none;border:3px solid #ffd34a;border-radius:10px;box-shadow:0 0 0 2px rgba(0,0,0,.5),0 0 16px rgba(255,211,74,.8);animation:tutp 1s ease-in-out infinite}@keyframes tutp{50%{transform:scale(1.04);opacity:.7}}body.tutOn .toast{bottom:auto;top:6px}body.tutOn #big{display:none}';document.head.appendChild(TUTCSS);
+const TUTCSS=document.createElement('style');TUTCSS.textContent='#tut{position:absolute;left:6px;right:6px;bottom:5px;z-index:8;background:rgba(10,20,32,.97);border:2px solid var(--gold);border-radius:12px;padding:7px 9px;box-shadow:0 6px 24px rgba(0,0,0,.6);display:flex;gap:8px;align-items:flex-start}#tut .av{flex:0 0 46px;height:46px;border-radius:50%;background:#2a3b50;border:2px solid var(--gold);overflow:hidden}#tut .tc{flex:1;min-width:0}#tut .ch{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}#tut b{display:block;color:var(--gold);font-size:15px;margin:0 0 2px}#tut p{margin:0 0 6px;font-size:13.5px;line-height:1.3}#tut .tr{display:flex;gap:6px;align-items:center}#tut .tp{margin-left:auto;font-size:11px;color:var(--muted)}#tut button{border:0;border-radius:8px;min-height:34px;padding:0 14px;font-weight:700;font-size:14px}#tut .tn{background:var(--gold);color:var(--ink)}#tut .ts{background:transparent;color:var(--muted);border:1px solid var(--line);font-size:12px;padding:0 10px}#tutHl{position:fixed;z-index:60;pointer-events:none;border:3px solid #ffd34a;border-radius:10px;box-shadow:0 0 0 2px rgba(0,0,0,.5),0 0 16px rgba(255,211,74,.8);animation:tutp 1s ease-in-out infinite}@keyframes tutp{50%{transform:scale(1.04);opacity:.7}}body.tutOn .toast{bottom:auto;top:52px}body.tutOn #big,body.tutOn #tip{display:none}';document.head.appendChild(TUTCSS);
+const TUT_AV='<svg viewBox="0 0 46 46" width="46" height="46"><rect width="46" height="46" fill="#2a3b50"/><path d="M8 46c0-9 6-13 15-13s15 4 15 13z" fill="#4d6a3a"/><circle cx="23" cy="22" r="11" fill="#f0c9a0"/><path d="M10 20c0-9 5-14 13-14s13 5 13 14z" fill="#8a96a3"/><rect x="9" y="19" width="28" height="3.5" rx="1.5" fill="#6b7783"/><circle cx="18.5" cy="25" r="1.7" fill="#222"/><circle cx="27.5" cy="25" r="1.7" fill="#222"/><path d="M10 31c4-5 9-3 13-1 4-2 9-4 13 1-3 5-8 3-13 1-5 2-10 4-13-1z" fill="#6a4a2a"/><path d="M19 36q4 2.5 8 0" stroke="#7a3b2e" stroke-width="1.6" fill="none"/></svg>';
 function tutN(role){return g.lanes[0].units.filter(u=>!u.bs&&u.type===role).length;}
+function tutU(role){return g.lanes[0].units.find(u=>!u.bs&&u.type===role);}
 function tutAny(){return g.lanes[0].units.filter(u=>!u.bs);}
+const FN=()=>FACTIONS[pf].units;
 const TUTS=[
- {id:'hi',t:'Willkommen bei Squad TD!',x:()=>'Ich zeige dir in ein paar Minuten, wie es geht. Du spielst mit dem Volk '+FACTIONS[pf].name+' gegen eine leichte KI. Überspringen kannst du jederzeit.',b:'Los geht\u2019s'},
- {id:'isl',t:'Deine Insel',x:()=>'Links baust du deine Armee. Die Einheiten kämpfen ganz allein gegen die Gegner, die von oben kommen. Unten steht dein König: Fällt er, ist die Partie vorbei.',hl:'grid',b:'Weiter'},
- {id:'tank',t:()=>'Baue: '+FACTIONS[pf].units.tank.name,x:()=>'Tippe unten links auf den Tank. Tanks halten viel aus und ziehen die Gegner auf sich.',hl:'#c0',w:()=>sel==='tank'||tutN('tank')>0},
- {id:'tank2',t:'Setze ihn aufs Feld',x:'Tippe ein Feld in den oberen Reihen deiner Insel, nah an den Gegnern. Dort steht dein Tank vorn.',hl:'grid',w:()=>tutN('tank')>0},
- {id:'arch',t:()=>'Dazu: '+FACTIONS[pf].units.archer.name,x:()=>'Fernkämpfer machen viel Schaden, halten aber wenig aus. Wähle den dritten Knopf und setze sie hinter den Tank, eine Reihe weiter unten.',hl:'#c2',w:()=>tutN('archer')>0},
- {id:'gold',t:'Gold',x:()=>'Hier oben siehst du dein Gold. Einheiten kosten Gold. Nach jeder Runde bekommst du Einkommen und Zinsen auf dein Erspartes.',hl:'#rg',b:'Weiter'},
- {id:'haupt',t:'Arbeiter',x:'Arbeiter verdienen dauerhaft mehr Gold und Holz. Tippe auf „Haupt“ (Hauptgebäude).',hl:'#c6',w:()=>page==='haupt'},
- {id:'work',t:'Goldarbeiter anheuern',x:'Tippe auf den Goldarbeiter (erster Knopf). Er läuft zur Mine und bringt Gold.',hl:'#c0',w:()=>g.lanes[0].mines.gold>=1},
- {id:'back',t:'Zurück zur Bau-Karte',x:'Tippe unten rechts auf „Zurück“.',hl:'#c11',w:()=>page==='build'},
- {id:'fight',t:'Erste Welle!',x:'Starte den Kampf mit dem Knopf unten rechts. Alles Weitere macht deine Armee allein. Für jeden besiegten Gegner bekommst du Gold.',hl:'#c11',w:()=>g.phase==='fight',fz:0},
- {id:'run',t:'Die Welle läuft',x:'Schau zu: Dein Tank hält vorn, die Fernkämpfer schießen. Dein König hilft mit, solange Gegner nah sind. Gleich geht es weiter.',w:()=>g.phase!=='fight',fz:0},
- {id:'up',t:'Geschafft! Jetzt ausbauen',x:'Tippe auf eine deiner Einheiten, dann unten links auf den Pfeil (⬆) für die Vorschau und noch einmal zum Bestätigen. Höhere Stufen machen sie stärker, ab Stufe 3 kommen Zweige zur Auswahl.',w:()=>tutAny().some(u=>u.lvl>=2),bonus:60},
- {id:'merc',t:'Söldner',x:'In der Kaserne schickst du Söldner zum Gegner. Sie kosten Holz und bringen dir dauerhaft mehr Einkommen. Der Gegner muss sie besiegen.',hl:'#c7',b:'Weiter'},
- {id:'wave',t:'Vorschau',x:'Oben siehst du, was als Nächstes kommt. Stich schlägt Leicht, Wucht schlägt Schwer, Magie schlägt Arkan. Baue passend zur nächsten Welle.',hl:'#roundbtn',b:'Weiter'},
- {id:'end',t:'Das war\u2019s!',x:'Du kennst jetzt das Wichtigste. Als Belohnung gibt es 60 XP und 50 Erz. Spiele weiter, so lange du magst, und versuche alle 15 Wellen zu überstehen.',b:'Fertig',fz:0}
+ {ch:'Kapitel 1 · Antreten',id:'hi',t:'Rekrut! Stillgestanden!',x:()=>'Ich bin Feldwebel Schnauz. Mein Schnurrbart hat mehr Schlachten gesehen als du Hauptmenüs. Ich bringe dir bei, wie man hier nicht verliert. Du spielst mit dem Volk '+FACTIONS[pf].name+' gegen eine leichte KI. Heute gibt es drei Übungswellen, Gold lege ich dir drauf.',b:'Jawohl, Feldwebel!'},
+ {id:'king',t:'Der König',x:'Der Typ da unten mit der Krone ist dein König. Sieht wichtig aus, ist es auch: Fällt er, ist die Partie vorbei. Er haut selbst mit zu, wenn Gegner ihm zu nahe kommen, aber darauf verlassen wir uns nicht.',hl:'king',top:1,b:'Verstanden'},
+ {id:'isl',t:'Dein Bauplatz',x:'Das sind 6 mal 6 Felder, dein Reich. Die Gegner kommen von ganz oben, dein König steht unten. Deine Einheiten kämpfen komplett automatisch. Du bist der Stratege und der Einkäufer, nicht der Hauptdarsteller. Wo du sie hinstellst, entscheidet alles.',hl:'grid',b:'Weiter'},
+ {ch:'Kapitel 2 · Aufstellung',id:'tank',t:()=>'Zuerst: '+FN().tank.name,x:()=>'Ganz vorne muss einer stehen, der Schläge einsteckt: der Tank. Viel Leben, wenig Schaden. Sein Beruf ist Prügelknabe, und er liebt ihn. Tipp unten links auf den ersten Knopf.',hl:'#c0',w:()=>sel==='tank'||tutN('tank')>0},
+ {id:'tank2',t:'Und ab auf das Feld',x:'Tipp auf das leuchtende Feld: ganz oben, mittig. Vorne bist du der Erste, den die Gegner sehen. Perfekt, wenn man Schläge sammelt.',hl:'cell:2,0',w:()=>tutN('tank')>0},
+ {id:'tank3',t:'Sitzt, wackelt und hat Luft',x:()=>{const u=tutU('tank');return (u&&u.cx===2&&u.cy===0?'Volltreffer, genau mein Feld! ':'Nicht ganz mein Feld, aber ich bin ja kein Unmensch. ')+'Merke: Tank vorne, der Rest dahinter. Der Tank gewinnt keinen Kampf, er sorgt nur dafür, dass die anderen ihn gewinnen dürfen.';},b:'Weiter'},
+ {id:'arch',t:()=>'Dann: '+FN().archer.name,x:'Der Fernkämpfer macht den Schaden. Er schießt weit, hält aber nix aus: Wenn ihn jemand schief anschaut, ist er hinüber. Darum steht er hinten. Dritter Knopf.',hl:'#c2',w:()=>sel==='archer'||tutN('archer')>0},
+ {id:'arch2',t:'Drei Zeilen hinter dem Tank',x:'Das leuchtende Feld: gleiche Spalte, drei Reihen weiter unten. Von dort reicht seine Reichweite genau bis zu den Gegnern, die sich am Tank die Zähne ausbeißen.',hl:'cell:2,3',w:()=>tutN('archer')>0},
+ {id:'heal',t:()=>'Zuletzt: '+FN().healer.name,x:'Der Heiler flickt alle in seiner Nähe wieder zusammen. Ohne Heiler ist der Tank nur ein Sandsack mit Meinung. Vierter Knopf.',hl:'#c3',w:()=>sel==='healer'||tutN('healer')>0},
+ {id:'heal2',t:'Mittendrin, aber nicht vorn',x:'Das Feld ist nah genug am Tank, um ihn zu heilen, und weit weg vom Gemetzel. Heiler sind kostbar, die lässt man nicht in die erste Reihe.',hl:'cell:1,2',w:()=>tutN('healer')>0},
+ {id:'form',t:'Die Pizza-Regel',x:'Tank vorne ist der Boden, Schaden dahinter ist der Belag, Heiler mittendrin ist der Käse. Wer es andersrum macht, bekommt Teig im Gesicht. Das gilt für fast jedes Volk.',b:'Verstanden'},
+ {ch:'Kapitel 3 · Wirtschaft',id:'gold',t:'Gold, Gold, Gold',x:'Hier oben ist dein Gold. Nach jeder Runde bekommst du Einkommen (am Anfang 28). Und jetzt der Trick: Auf Gold, das du NICHT ausgibst, gibt es Zinsen, 5 %, höchstens 12 pro Runde. Beim Holz sind es 10 %, höchstens 4. Dein Sparschwein arbeitet also mit.',hl:'#rg',b:'Weiter'},
+ {id:'haupt',t:'Das Hauptgebäude',x:'Mehr Einkommen kommt von Arbeitern. Die werden im Hauptgebäude angeheuert. Tipp auf „Haupt“.',hl:'#c6',w:()=>page==='haupt'},
+ {id:'gw',t:'Goldarbeiter',x:'Erster Knopf: Goldarbeiter, 25 Gold. Er läuft zur Mine und schleppt Gold heim, auch mitten im Kampf. Der arbeitet mehr als dein Schwager. Jeder weitere kostet ein bisschen mehr, bis zu 5.',hl:'#c0',w:()=>g.lanes[0].mines.gold>=1},
+ {id:'ww',t:'Holzfäller',x:'Zweiter Knopf: Holzfäller, 20 Gold. Holz braucht man für Söldner (dazu kommen wir gleich). Kein Holz, keine Söldner, keine Party.',hl:'#c1',w:()=>g.lanes[0].mines.myth>=1},
+ {id:'ws',t:'Und das „»“?',x:'Der dritte Knopf macht alle Arbeiter schneller. Teuer, aber lohnt sich, wenn die Partie länger dauert. Heute sparen wir uns das.',hl:'#c2',b:'Weiter'},
+ {id:'back',t:'Zurück an die Front',x:'Unten rechts auf „Zurück“.',hl:'#c11',w:()=>page==='build'},
+ {ch:'Kapitel 4 · Welle 1',id:'fight1',fs:1,t:'Der erste Kampf',x:'Welle 1: Läufer. Schnell, hektisch, harmlos. Zum Warmwerden perfekt. Unten rechts auf „Kampf“, dann Popcorn raus. Pro besiegtem Gegner gibt es Gold, das nennt sich Kopfgeld.',hl:'#c11',w:()=>g.phase==='fight'},
+ {id:'run1',run:1,t:'Zuschauen und lernen',x:'Siehst du die kleinen +Gold-Zahlen bei den toten Gegnern? Das ist dein Kopfgeld. Lässt du keinen zum König durch, gibt es sogar noch eine Serie mit Bonus. Dein Tank hält, der Schütze schießt, der Heiler flickt. Ach, ist das schön.',w:()=>g.phase!=='fight'},
+ {ch:'Kapitel 5 · Gegner lesen',id:'a1',after:1,bonus:60,t:'Geschafft! Hier ein Trinkgeld',x:'60 Gold Übungsprämie von mir. Und jetzt das Wichtigste im ganzen Spiel: Schau oben auf die Wellenvorschau. Sie verrät dir, wer als Nächstes kommt, damit du dich vorbereiten kannst.',hl:'#roundbtn',b:'Weiter'},
+ {id:'steal',t:'Gold-Diebe!',x:'Welle 2 sind Plünderer. Das sind Ganoven: Jeder vierte Schlag von denen klaut dir 1 Gold. Das siehst du später als großes gelbes „−1g“. Falls du dich mal gefragt hast, warum dein Gold einfach so verschwindet: Das waren die. Dagegen hilft nur eins: schnell erledigen.',b:'Aha!'},
+ {id:'types',t:'Stein, Schere, Papier',x:'Jeder Angriff ist Stich, Wucht oder Magie, jede Rüstung Leicht, Schwer oder Arkan. Stich schlägt Leicht, Wucht schlägt Schwer, Magie schlägt Arkan (+25 %). Plünderer sind Schwer. Dein Tank macht Wucht, trifft sie also richtig gut. Mehr dazu im Lexikon, unter Stärken.',b:'Weiter'},
+ {ch:'Kapitel 6 · Ausbauen',id:'up',t:'Stufe rauf!',x:'Besser als ewig neue Einheiten kaufen: die vorhandenen ausbauen. Tipp auf deinen Tank, dann unten links auf den Pfeil ⬆: Das zeigt dir die Vorschau. Noch einmal ⬆, dann ist gekauft. Auf Stufe 3 darfst du einen Zweig wählen, links oder rechts.',hl:'cell:2,0',w:()=>tutAny().some(u=>u.lvl>=2)},
+ {id:'upback',t:'Und wieder zurück',x:'Super, der Tank ist jetzt stärker. Unten rechts auf „Zurück“, dann machen wir mit den Söldnern weiter.',hl:'#c11',w:()=>page==='build'},
+ {ch:'Kapitel 7 · Söldner',id:'kas',t:'Die Kaserne',x:'Jetzt wird es gemein. In der Kaserne mietest du Söldner, die zum Gegner laufen und ihn nerven. Tipp auf den Knopf „Kaserne“.',hl:'#c7',w:()=>page==='kaserne'},
+ {id:'send',t:'Schick einen Streuner',x:'Streuner: 20 Holz, billig und zäh. Er bringt dir +2 Einkommen pro Runde, für immer. Je mehr du schickst, desto mehr Einkommen, und desto mehr Ärger macht der Gegner. Schick einen: zweiter Knopf.',hl:'#c1',w:()=>(g.lanes[0].sent&&g.lanes[0].sent.streuner>0)},
+ {id:'auto',t:'Der Faulenzer-Trick',x:'Jetzt doppeltippen, schnell hintereinander, auf den Streuner. Dann schickt das Spiel jede Runde automatisch einen, solange das Holz reicht. Merke: Faulheit ist eine Tugend, wenn sie Einkommen bringt.',hl:'#c1',w:()=>autoMerc==='streuner'},
+ {id:'merc',t:'Wie Söldner genau funktionieren',x:'Schafft es dein Söldner zum König, bekommst du +1 Gold pro Treffer und der Gegner verliert 1. Erschlägt die KI deinen Söldner, bekommt sie so viel Gold, wie er dir an Einkommen brachte. Söldner sind eine Investition, kein Geschenk. Und die KI macht dasselbe mit dir.',b:'Weiter'},
+ {id:'back2',t:'Zurück zur Bauansicht',x:'Wieder unten rechts auf „Zurück“.',hl:'#c11',w:()=>page==='build'},
+ {ch:'Kapitel 8 · Welle 2',id:'fight2',fs:1,t:'Die Plünderer kommen',x:'Starte den Kampf und achte auf gelbe „−1g“-Zahlen: Das sind die Diebe bei der Arbeit. Dein Tank macht ihnen mit Wucht ordentlich Feuer.',hl:'#c11',w:()=>g.phase==='fight'&&g.wave===2},
+ {id:'run2',run:2,t:'Zuschauen, Teil 2',x:'Dein Söldner läuft jetzt zur KI und ihrem König. Mal sehen, ob er ankommt. Die KI bekommt zur gleichen Zeit ihre Wellen und macht dasselbe mit dir.',w:()=>g.phase!=='fight'},
+ {id:'a2',after:2,bonus:60,t:'Wieder Trinkgeld',x:'60 Gold, weil ich so ein netter Mensch bin. Und jetzt achte auf die Vorschau: Welle 3 sind Moorgeister. Die haben Arkan-Rüstung, und gegen Arkan ist Magie gut. Der Tank ist da nur der Zuschauer mit Dornen.',hl:'#roundbtn',b:'Weiter'},
+ {id:'react',t:'Reagiere!',x:()=>'Genau dafür ist die Vorschau da. Bau einen '+FN().mage.name+' (Magie, fünfter Knopf) auf das leuchtende Feld. Flächenzauber mit viel Reichweite, aber so zerbrechlich wie ein Keks.',hl:'#c4',w:()=>sel==='mage'||tutN('mage')>0},
+ {id:'react2',t:'Und rein damit',x:'Das leuchtende Feld ist neben dem Schützen, geschützt hinter dem Tank. Magier sind Glaskanonen, die brauchen Personenschutz.',hl:'cell:3,3',w:()=>tutN('mage')>0},
+ {ch:'Kapitel 9 · Welle 3',id:'fight3',fs:1,t:'Der Test',x:'Welle 3: Moorgeister. Kampf starten, zuschauen, das Ergebnis genießen.',hl:'#c11',w:()=>g.phase==='fight'&&g.wave===3},
+ {id:'run3',run:3,t:'Moorgeister, Moorgeister',x:'Siehst du, wie die Magie reinhaut? Wer die Wellenvorschau liest, baut vor. Wer nicht liest, ruft später „Das war unfair!“.',w:()=>g.phase!=='fight'},
+ {ch:'Abschluss',id:'end',after:3,t:'Entlassen, Rekrut!',x:'Das war es, die Grundausbildung ist vorbei. Du bekommst 120 XP und 100 Erz. Erz brauchst du im Hauptmenü unter „Arsenal“ für Waffen, Rüstungen und Skins. Der Händler von eben kommt nach Welle 3, 7 und 11, nach jedem Boss (Welle 5, 10, 15) darfst du dir eine Karte aussuchen, und zu Welle 7 und 15 kommt die Karawane mit besonderen Söldnern. Spiel einfach weiter, die Partie läuft ganz normal. Und denk dran: Lies die Vorschau!',b:'Ich bin bereit!'}
 ];
+const TUT_RUN={},TUT_AFTER={};TUTS.forEach((s,i)=>{if(s.run)TUT_RUN[s.run]=i;if(s.after)TUT_AFTER[s.after]=i;});
 function tutStr(v){return typeof v==='function'?v():v;}
-function tutRect(h){if(!h)return null;if(h==='grid'){const r=cv.getBoundingClientRect();return{l:r.left,t:r.top+CFG.GRID_Y*r.height/H,w:CFG.LANE_W*r.width/W,h:CFG.GRID_H*CELL*r.height/H};}const e=document.querySelector(h);if(!e||e.hidden)return null;const r=e.getBoundingClientRect();return{l:r.left,t:r.top,w:r.width,h:r.height};}
-function tutEnd(done){const sv=loadSave();if(done&&!sv.tut){sv.tut=1;sv.xp=(sv.xp||0)+60;storeSave(sv);const a=arsGet();a.fg+=50;arsPut(a);}else if(!sv.tut){sv.tut=2;storeSave(sv);}TUT=null;document.body.classList.remove('tutOn');tutShow();}
+function tutRect(h){if(!h)return null;const r=cv.getBoundingClientRect(),sx=r.width/W,sy=r.height/H;
+  if(h==='grid')return{l:r.left,t:r.top+CFG.GRID_Y*sy,w:CFG.LANE_W*sx,h:CFG.GRID_H*CELL*sy};
+  if(h==='king')return{l:r.left+(CFG.KING_X-24)*sx,t:r.top+(CFG.KING_Y-26)*sy,w:48*sx,h:44*sy};
+  if(h.indexOf('cell:')===0){const p=h.slice(5).split(',').map(Number);return{l:r.left+p[0]*CELL*sx,t:r.top+(CFG.GRID_Y+p[1]*CELL)*sy,w:CELL*sx,h:CELL*sy};}
+  const e=document.querySelector(h);if(!e||e.hidden)return null;const q=e.getBoundingClientRect();return{l:q.left,t:q.top,w:q.width,h:q.height};}
+function tutEnd(done){const sv=loadSave();if(done&&!sv.tut){sv.tut=1;sv.xp=(sv.xp||0)+120;storeSave(sv);const a=arsGet();a.fg+=100;arsPut(a);}else if(!sv.tut){sv.tut=2;storeSave(sv);}TUT=null;document.body.classList.remove('tutOn');tutShow();}
+function tutGo(i){TUT.i=i;const s=TUTS[i];TUT.bn=TUT.bn||{};if(s&&s.bonus&&!TUT.bn[i]){TUT.bn[i]=1;g.lanes[0].gold+=s.bonus;}}
 function tutShow(){
-  let c=$('tut'),hl=$('tutHl');
-  if(!TUT){if(c)c.hidden=true;if(hl)hl.hidden=true;return;}
+  let c=$('tut');
+  if(!TUT){if(c)c.hidden=true;tutHlPos();return;}
+  if($('cards')&&!$('cards').hidden){if(c)c.hidden=true;const h=$('tutHl');if(h)h.hidden=true;return;}
   const s=TUTS[TUT.i];if(!s){tutEnd(true);return;}
   if(!c){c=document.createElement('div');c.id='tut';$('field').appendChild(c);
     c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='skip')tutEnd(false);else if(b.dataset.a==='next')tutNext();});
     window.addEventListener('resize',tutHlPos);}
   c.hidden=false;document.body.classList.add('tutOn');
+  c.style.top=s.top?'46px':'';c.style.bottom=s.top?'auto':'';
   const key=TUT.i+':'+tutStr(s.t)+tutStr(s.x);if(c._k!==key){c._k=key;
-   c.innerHTML='<b>'+tutStr(s.t)+'</b><p>'+tutStr(s.x)+'</p><div class="tr">'+(s.b?'<button class="tn" data-a="next">'+s.b+'</button>':'')+'<button class="ts" data-a="skip">Überspringen</button><span class="tp">'+(TUT.i+1)+' / '+TUTS.length+'</span></div>';}
+   let ch='';for(let j=TUT.i;j>=0;j--){if(TUTS[j].ch){ch=TUTS[j].ch;break;}}
+   c.innerHTML='<div class="av">'+TUT_AV+'</div><div class="tc"><div class="ch">'+ch+'</div><b>'+tutStr(s.t)+'</b><p>'+tutStr(s.x)+'</p><div class="tr">'+(s.b?'<button class="tn" data-a="next">'+s.b+'</button>':'')+'<button class="ts" data-a="skip">Überspringen</button><span class="tp">'+(TUT.i+1)+' / '+TUTS.length+'</span></div></div>';}
   tutHlPos();
 }
 function tutHlPos(){let hl=$('tutHl');const s=TUT&&TUTS[TUT.i],r=s&&tutRect(s.hl);
   if(!hl){hl=document.createElement('div');hl.id='tutHl';document.body.appendChild(hl);}
   if(!r||!$('play')||$('play').hidden){hl.hidden=true;return;}
   hl.hidden=false;hl.style.left=(r.l-3)+'px';hl.style.top=(r.t-3)+'px';hl.style.width=(r.w+6)+'px';hl.style.height=(r.h+6)+'px';}
-function tutNext(){if(!TUT)return;TUT.i++;const s=TUTS[TUT.i];if(s&&s.bonus&&TUT.bn!==TUT.i){TUT.bn=TUT.i;g.lanes[0].gold+=s.bonus;}tutShow();}
+function tutNext(){if(!TUT)return;const i=TUT.i+1;if(i>=TUTS.length){tutEnd(true);return;}tutGo(i);tutShow();}
+function tutAllowFight(){const s=TUT&&TUTS[TUT.i];return !TUT||!!(s&&(s.fs||s.id==='end'));}
 function tutTick(){
   if(!TUT)return;
   if($('play').hidden||!g||!g._tut||g.phase==='over'||mpGame){TUT=null;document.body.classList.remove('tutOn');tutShow();return;}
-  const iF=TUTS.findIndex(s=>s.id==='fight'),iU=TUTS.findIndex(s=>s.id==='up');
-  if(g.phase==='fight'&&TUT.i<iF)TUT.i=iF;
-  if(g.phase==='build'&&g.wave>=1&&TUT.i<iU&&TUT.i>=iF){TUT.i=iU;const s=TUTS[iU];if(TUT.bn!==iU){TUT.bn=iU;g.lanes[0].gold+=s.bonus;}}
-  for(let n=0;n<4;n++){const s=TUTS[TUT.i];if(s&&s.w&&s.w()){TUT.i++;const s2=TUTS[TUT.i];if(s2&&s2.bonus&&TUT.bn!==TUT.i){TUT.bn=TUT.i;g.lanes[0].gold+=s2.bonus;}}else break;}
+  if(g.phase==='fight'){const r=TUT_RUN[g.wave];if(r!=null&&TUT.i<r)tutGo(r);}
+  else if(g.wave>=1){const a=TUT_AFTER[g.wave];if(a!=null&&TUT.i<a)tutGo(a);}
+  for(let n=0;n<4;n++){const s=TUTS[TUT.i];if(s&&s.w&&s.w())tutGo(TUT.i+1);else break;}
   const s=TUTS[TUT.i];if(!s){tutEnd(true);return;}
-  if(g.phase==='build'&&s.fz!==0)g.buildT=CFG.BUILD_TIME;
+  if(g.phase==='build'&&!s.run&&s.id!=='end')g.buildT=CFG.BUILD_TIME;
   tutShow();
 }
 setInterval(tutTick,250);
 function startTutorial(){DAILY=null;mode4=false;mpClose();mpGame=null;pf='natur';af='bestien';diff='easy';gmode='w15';CFG.ENDLESS=false;
  $('home').hidden=true;$('pick').hidden=true;$('play').hidden=false;document.body.classList.add('playing');reset();fit();
- g._tut=1;g.lanes[0].gold+=40;TUT={i:0};tutShow();}
+ CUR_ORDER[0]='fast';CUR_ORDER[1]='normal';CUR_ORDER[2]='geist';if(CUR_ORDER.mix){CUR_ORDER.mix[0]=[];CUR_ORDER.mix[1]=[];CUR_ORDER.mix[2]=[];}
+ g._tut=1;g.lanes[0].gold+=110;TUT={i:0,bn:{}};tutShow();}
 requestAnimationFrame(loop);
 })();
 </script>
