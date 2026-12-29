@@ -339,7 +339,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.107</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.108</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -2390,7 +2390,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-60)));}catch(_){}
 }
 
-const VERSION='2.107',VNAME='Tutorial 2';
+const VERSION='2.108',VNAME='Stimme';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2550,6 +2550,7 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.108 · Stimme',['Feldwebel Schnauz liest das Tutorial jetzt laut vor – mit der Sprachausgabe deines Geräts, möglichst tief und knurrig eingestellt','Unter seinem Bild gibt es zwei Knöpfe: 🔊 schaltet das Vorlesen an oder aus (und liest den aktuellen Schritt nochmal vor), 🗣 wechselt zur nächsten deutschen Stimme, falls dein Gerät mehrere hat','Die Wahl wird gespeichert; beim Überspringen, Beenden oder Verlassen des Spiels verstummt er sofort','Hinweis: Die Stimme kommt vom Gerät. Auf dem Handy klingt sie meist am besten, wenn in den Einstellungen die Google-Sprachausgabe mit deutscher Stimme installiert ist']],
  ['2.107 · Tutorial 2',['Das Tutorial ist komplett neu: Feldwebel Schnauz nimmt dich in 9 Kapiteln und 37 Schritten an die Hand – mit Humor und mit konkreten Anweisungen','Er zeigt dir genau, wohin du bauen sollst: Tank vorne in die Mitte, Fernkämpfer drei Zeilen dahinter, Heiler und Magier in der zweiten Reihe – das passende Feld leuchtet gelb','Du lernst Gold, Zinsen und Holz, wie du Goldarbeiter und Holzfäller anheuerst und warum sich das lohnt','Die Kaserne wird erklärt: Streuner schicken, Einkommen steigern, Doppeltippen für Auto-Senden – und was passiert, wenn Söldner sterben','Du erfährst, warum du Gold verlierst (Plünderer klauen bei jedem 4. Schlag), wie Stich, Wucht und Magie zusammenspielen, wie das Ausbauen mit ⬆ funktioniert und wie du anhand der Wellenvorschau reagierst (Moorgeister → Magier)','Drei echte Wellen werden gespielt, du bekommst unterwegs Bonus-Gold und am Ende 120 XP und 100 Erz (einmalig); „Anleitung noch einmal spielen“ geht jederzeit, auch ohne Belohnung','Während des Tutorials bleibt die Aufbauzeit stehen, damit nichts davonläuft; Tooltips und Mitteilungen verdecken die Anleitung nicht mehr']],
  ['2.106 · Aufräumen',['Wichtige Sounds (Boss, Welle, Sieg, Niederlage, Levelaufstieg, Karten, Fehler) werden bei vielen gleichzeitigen Kampfgeräuschen nicht mehr verschluckt','Das Feedback-Fenster nennt jetzt die Spielversion statt „Prototyp“','Endlos: Die Obergrenze für Gegner prüft jetzt alle Bahnen, nicht nur die erste','Stresstest in 2 gegen 2 mit vier Spielern (Söldner, Verkaufen, Ausbauen, Verschmelzen, Verschieben, Karten, Karawane): keine Fehler']],
  ['2.105 · Tutorial',['Neu im Hauptmenü: „Anleitung spielen“, eine geführte erste Partie (Volk Natur gegen eine leichte KI). Du baust Tank und Fernkämpfer, heuerst einen Goldarbeiter an, startest die erste Welle, baust eine Einheit aus und lernst Söldner und die Wellenvorschau kennen','Gelbe Markierungen zeigen, wo du tippen sollst, und die Bauphase wartet auf dich, bis du bereit bist','Belohnung für das Abschließen: 60 XP und 50 Erz. Überspringen geht jederzeit, später kannst du die Anleitung noch einmal spielen']],
@@ -3293,7 +3294,7 @@ window.addEventListener('resize',fit);
 if(window.ResizeObserver)new ResizeObserver(fit).observe($('field'));
 /* ---------- Tutorial: geführte erste Partie mit Feldwebel Schnauz ---------- */
 let TUT=null;
-const TUTCSS=document.createElement('style');TUTCSS.textContent='#tut{position:absolute;left:6px;right:6px;bottom:5px;z-index:8;background:rgba(10,20,32,.97);border:2px solid var(--gold);border-radius:12px;padding:7px 9px;box-shadow:0 6px 24px rgba(0,0,0,.6);display:flex;gap:8px;align-items:flex-start}#tut .av{flex:0 0 46px;height:46px;border-radius:50%;background:#2a3b50;border:2px solid var(--gold);overflow:hidden}#tut .tc{flex:1;min-width:0}#tut .ch{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}#tut b{display:block;color:var(--gold);font-size:15px;margin:0 0 2px}#tut p{margin:0 0 6px;font-size:13.5px;line-height:1.3}#tut .tr{display:flex;gap:6px;align-items:center}#tut .tp{margin-left:auto;font-size:11px;color:var(--muted)}#tut button{border:0;border-radius:8px;min-height:34px;padding:0 14px;font-weight:700;font-size:14px}#tut .tn{background:var(--gold);color:var(--ink)}#tut .ts{background:transparent;color:var(--muted);border:1px solid var(--line);font-size:12px;padding:0 10px}#tutHl{position:fixed;z-index:60;pointer-events:none;border:3px solid #ffd34a;border-radius:10px;box-shadow:0 0 0 2px rgba(0,0,0,.5),0 0 16px rgba(255,211,74,.8);animation:tutp 1s ease-in-out infinite}@keyframes tutp{50%{transform:scale(1.04);opacity:.7}}body.tutOn .toast{bottom:auto;top:52px}body.tutOn #big,body.tutOn #tip{display:none}';document.head.appendChild(TUTCSS);
+const TUTCSS=document.createElement('style');TUTCSS.textContent='#tut{position:absolute;left:6px;right:6px;bottom:5px;z-index:8;background:rgba(10,20,32,.97);border:2px solid var(--gold);border-radius:12px;padding:7px 9px;box-shadow:0 6px 24px rgba(0,0,0,.6);display:flex;gap:8px;align-items:flex-start}#tut .tl{flex:0 0 46px}#tut .tb{display:flex;gap:2px;margin-top:5px}#tut .tq{flex:1;min-height:0;height:28px;padding:0;font-size:14px;line-height:1;background:#1b2a3d;border:1px solid var(--line);border-radius:7px;color:var(--ink)}#tut .av{flex:0 0 46px;height:46px;border-radius:50%;background:#2a3b50;border:2px solid var(--gold);overflow:hidden}#tut .tc{flex:1;min-width:0}#tut .ch{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}#tut b{display:block;color:var(--gold);font-size:15px;margin:0 0 2px}#tut p{margin:0 0 6px;font-size:13.5px;line-height:1.3}#tut .tr{display:flex;gap:6px;align-items:center}#tut .tp{margin-left:auto;font-size:11px;color:var(--muted)}#tut button{border:0;border-radius:8px;min-height:34px;padding:0 14px;font-weight:700;font-size:14px}#tut .tn{background:var(--gold);color:var(--ink)}#tut .ts{background:transparent;color:var(--muted);border:1px solid var(--line);font-size:12px;padding:0 10px}#tutHl{position:fixed;z-index:60;pointer-events:none;border:3px solid #ffd34a;border-radius:10px;box-shadow:0 0 0 2px rgba(0,0,0,.5),0 0 16px rgba(255,211,74,.8);animation:tutp 1s ease-in-out infinite}@keyframes tutp{50%{transform:scale(1.04);opacity:.7}}body.tutOn .toast{bottom:auto;top:52px}body.tutOn #big,body.tutOn #tip{display:none}';document.head.appendChild(TUTCSS);
 const TUT_AV='<svg viewBox="0 0 46 46" width="46" height="46"><rect width="46" height="46" fill="#2a3b50"/><path d="M8 46c0-9 6-13 15-13s15 4 15 13z" fill="#4d6a3a"/><circle cx="23" cy="22" r="11" fill="#f0c9a0"/><path d="M10 20c0-9 5-14 13-14s13 5 13 14z" fill="#8a96a3"/><rect x="9" y="19" width="28" height="3.5" rx="1.5" fill="#6b7783"/><circle cx="18.5" cy="25" r="1.7" fill="#222"/><circle cx="27.5" cy="25" r="1.7" fill="#222"/><path d="M10 31c4-5 9-3 13-1 4-2 9-4 13 1-3 5-8 3-13 1-5 2-10 4-13-1z" fill="#6a4a2a"/><path d="M19 36q4 2.5 8 0" stroke="#7a3b2e" stroke-width="1.6" fill="none"/></svg>';
 function tutN(role){return g.lanes[0].units.filter(u=>!u.bs&&u.type===role).length;}
 function tutU(role){return g.lanes[0].units.find(u=>!u.bs&&u.type===role);}
@@ -3315,7 +3316,7 @@ const TUTS=[
  {id:'haupt',t:'Das Hauptgebäude',x:'Mehr Einkommen kommt von Arbeitern. Die werden im Hauptgebäude angeheuert. Tipp auf „Haupt“.',hl:'#c6',w:()=>page==='haupt'},
  {id:'gw',t:'Goldarbeiter',x:'Erster Knopf: Goldarbeiter, 25 Gold. Er läuft zur Mine und schleppt Gold heim, auch mitten im Kampf. Der arbeitet mehr als dein Schwager. Jeder weitere kostet ein bisschen mehr, bis zu 5.',hl:'#c0',w:()=>g.lanes[0].mines.gold>=1},
  {id:'ww',t:'Holzfäller',x:'Zweiter Knopf: Holzfäller, 20 Gold. Holz braucht man für Söldner (dazu kommen wir gleich). Kein Holz, keine Söldner, keine Party.',hl:'#c1',w:()=>g.lanes[0].mines.myth>=1},
- {id:'ws',t:'Und das „»“?',x:'Der dritte Knopf macht alle Arbeiter schneller. Teuer, aber lohnt sich, wenn die Partie länger dauert. Heute sparen wir uns das.',hl:'#c2',b:'Weiter'},
+ {id:'ws',t:'Und der Doppelpfeil „»“?',x:'Der dritte Knopf macht alle Arbeiter schneller. Teuer, aber lohnt sich, wenn die Partie länger dauert. Heute sparen wir uns das.',hl:'#c2',b:'Weiter'},
  {id:'back',t:'Zurück an die Front',x:'Unten rechts auf „Zurück“.',hl:'#c11',w:()=>page==='build'},
  {ch:'Kapitel 4 · Welle 1',id:'fight1',fs:1,t:'Der erste Kampf',x:'Welle 1: Läufer. Schnell, hektisch, harmlos. Zum Warmwerden perfekt. Unten rechts auf „Kampf“, dann Popcorn raus. Pro besiegtem Gegner gibt es Gold, das nennt sich Kopfgeld.',hl:'#c11',w:()=>g.phase==='fight'},
  {id:'run1',run:1,t:'Zuschauen und lernen',x:'Siehst du die kleinen +Gold-Zahlen bei den toten Gegnern? Das ist dein Kopfgeld. Lässt du keinen zum König durch, gibt es sogar noch eine Serie mit Bonus. Dein Tank hält, der Schütze schießt, der Heiler flickt. Ach, ist das schön.',w:()=>g.phase!=='fight'},
@@ -3345,21 +3346,42 @@ function tutRect(h){if(!h)return null;const r=cv.getBoundingClientRect(),sx=r.wi
   if(h==='king')return{l:r.left+(CFG.KING_X-24)*sx,t:r.top+(CFG.KING_Y-26)*sy,w:48*sx,h:44*sy};
   if(h.indexOf('cell:')===0){const p=h.slice(5).split(',').map(Number);return{l:r.left+p[0]*CELL*sx,t:r.top+(CFG.GRID_Y+p[1]*CELL)*sy,w:CELL*sx,h:CELL*sy};}
   const e=document.querySelector(h);if(!e||e.hidden)return null;const q=e.getBoundingClientRect();return{l:q.left,t:q.top,w:q.width,h:q.height};}
+/* ---------- Stimme: Feldwebel Schnauz liest vor (Sprachausgabe des Geräts) ---------- */
+const TTS_OK=typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined';
+let TTS_TOK=0;
+if(TTS_OK){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{};document.addEventListener('visibilitychange',()=>{if(document.hidden)ttsStop();});}catch(e){}}
+function ttsOn(){return loadSave().tts!==0;}
+function ttsVoices(){try{return speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang||'')||/german|deutsch/i.test(v.name||''));}catch(e){return[];}}
+function ttsPick(){const vs=ttsVoices();if(!vs.length)return null;const n=loadSave().ttsv;const f=n&&vs.find(x=>x.name===n);if(f)return f;
+  const bad=/female|weiblich|frau|anna|petra|vicki|marlene|hedda|katja|amala|seraphina|helena|lena/i,good=/male|männlich|markus|stefan|hans|klaus|jürgen|conrad|florian|killian|reed|bernd|dieter|jonas|martin|yannick/i;
+  return vs.find(x=>good.test(x.name)&&!bad.test(x.name))||vs.find(x=>!bad.test(x.name))||vs[0];}
+function ttsStop(){TTS_TOK++;if(TTS_OK){try{speechSynthesis.cancel();}catch(e){}}}
+function ttsClean(t){return String(t).replace(/<[^>]*>/g,' ').replace(/Pfeil ⬆/g,'Pfeil nach oben').replace(/⬆/g,'Pfeil nach oben').replace(/[−–]\s?(\d+)\s?g\b/g,'minus $1 Gold').replace(/\+(?=\d)/g,'plus ').replace(/\+(?=\S)/g,'').replace(/(\d)\s?%/g,'$1 Prozent').replace(/[„“”»«"]/g,'').replace(/\bKI\b/g,'K I').replace(/\bXP\b/g,'Erfahrungspunkte').replace(/\s*·\s*/g,', ').replace(/\s+/g,' ').replace(/\s+([?.!,:])/g,'$1').replace(/([!?])\./g,'$1').trim();}
+function ttsSay(text){if(!TTS_OK)return;ttsStop();const tok=TTS_TOK;
+  const parts=(ttsClean(text).match(/[^.!?:]+[.!?:]*/g)||[]).map(x=>x.trim()).filter(Boolean);
+  setTimeout(()=>{if(tok!==TTS_TOK)return;const v=ttsPick();
+    parts.forEach(p=>{try{const u=new SpeechSynthesisUtterance(p);u.lang=(v&&v.lang)||'de-DE';if(v){try{u.voice=v;}catch(e){}}u.pitch=.55;u.rate=1.04;u.volume=1;speechSynthesis.speak(u);}catch(e){}});},70);}
+function tutSpeak(){const s=TUT&&TUTS[TUT.i];if(!s)return;const t=tutStr(s.t);ttsSay(t+(/[.!?]$/.test(t)?' ':'. ')+tutStr(s.x));}
+function tutVoiceBtn(){const sv=loadSave(),vs=ttsVoices();
+  if(!vs.length){msg('Keine deutsche Stimme gefunden. In den Geräteeinstellungen unter Sprachausgabe eine installieren.',false,4500);return;}
+  if(vs.length<2){msg('Dein Gerät hat nur eine deutsche Stimme.',false,3500);return;}
+  const n=vs[(vs.indexOf(ttsPick())+1)%vs.length];sv.ttsv=n.name;storeSave(sv);msg('Stimme: '+n.name,false,3000);tutSpeak();}
 function tutEnd(done){const sv=loadSave();if(done&&!sv.tut){sv.tut=1;sv.xp=(sv.xp||0)+120;storeSave(sv);const a=arsGet();a.fg+=100;arsPut(a);}else if(!sv.tut){sv.tut=2;storeSave(sv);}TUT=null;document.body.classList.remove('tutOn');tutShow();}
 function tutGo(i){TUT.i=i;const s=TUTS[i];TUT.bn=TUT.bn||{};if(s&&s.bonus&&!TUT.bn[i]){TUT.bn[i]=1;g.lanes[0].gold+=s.bonus;}}
 function tutShow(){
   let c=$('tut');
-  if(!TUT){if(c)c.hidden=true;tutHlPos();return;}
+  if(!TUT){if(c)c.hidden=true;ttsStop();tutHlPos();return;}
   if($('cards')&&!$('cards').hidden){if(c)c.hidden=true;const h=$('tutHl');if(h)h.hidden=true;return;}
   const s=TUTS[TUT.i];if(!s){tutEnd(true);return;}
   if(!c){c=document.createElement('div');c.id='tut';$('field').appendChild(c);
-    c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='skip')tutEnd(false);else if(b.dataset.a==='next')tutNext();});
+    c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='skip')tutEnd(false);else if(b.dataset.a==='next')tutNext();else if(b.dataset.a==='tts'){const sv=loadSave();sv.tts=sv.tts===0?1:0;storeSave(sv);if(sv.tts===0)ttsStop();else tutSpeak();c._k=null;tutShow();}else if(b.dataset.a==='voice')tutVoiceBtn();});
     window.addEventListener('resize',tutHlPos);}
   c.hidden=false;document.body.classList.add('tutOn');
   c.style.top=s.top?'46px':'';c.style.bottom=s.top?'auto':'';
   const key=TUT.i+':'+tutStr(s.t)+tutStr(s.x);if(c._k!==key){c._k=key;
    let ch='';for(let j=TUT.i;j>=0;j--){if(TUTS[j].ch){ch=TUTS[j].ch;break;}}
-   c.innerHTML='<div class="av">'+TUT_AV+'</div><div class="tc"><div class="ch">'+ch+'</div><b>'+tutStr(s.t)+'</b><p>'+tutStr(s.x)+'</p><div class="tr">'+(s.b?'<button class="tn" data-a="next">'+s.b+'</button>':'')+'<button class="ts" data-a="skip">Überspringen</button><span class="tp">'+(TUT.i+1)+' / '+TUTS.length+'</span></div></div>';}
+   c.innerHTML='<div class="tl"><div class="av">'+TUT_AV+'</div>'+(TTS_OK?'<div class="tb"><button class="tq" data-a="tts" title="Vorlesen an/aus">'+(ttsOn()?'🔊':'🔇')+'</button><button class="tq" data-a="voice" title="Andere Stimme">🗣</button></div>':'')+'</div><div class="tc"><div class="ch">'+ch+'</div><b>'+tutStr(s.t)+'</b><p>'+tutStr(s.x)+'</p><div class="tr">'+(s.b?'<button class="tn" data-a="next">'+s.b+'</button>':'')+'<button class="ts" data-a="skip">Überspringen</button><span class="tp">'+(TUT.i+1)+' / '+TUTS.length+'</span></div></div>';
+   if(TUT._sp!==TUT.i){TUT._sp=TUT.i;if(ttsOn())tutSpeak();}}
   tutHlPos();
 }
 function tutHlPos(){let hl=$('tutHl');const s=TUT&&TUTS[TUT.i],r=s&&tutRect(s.hl);
