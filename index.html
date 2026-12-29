@@ -339,7 +339,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.108</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.109</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -2390,7 +2390,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-60)));}catch(_){}
 }
 
-const VERSION='2.108',VNAME='Stimme';
+const VERSION='2.109',VNAME='Anleitung robuster';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2550,6 +2550,7 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.109 · Anleitung robuster',['Fix: Im Tutorial bleibt die Einheit jetzt automatisch ausgewählt, solange ein leuchtendes Feld markiert ist. Vorher passierte beim Tippen auf das Feld nichts, wenn die Auswahl einmal abgewählt war (z. B. durch doppeltes Tippen auf den Knopf)','Fix: Nach dem Tank kommt keine „Weiter“-Karte mehr dazwischen. Die nächste Karte zeigt sofort den nächsten Schritt (Fernkämpfer-Knopf leuchtet), die Bemerkung zum Tank steht gleich mit drin','Nach dem Bauen wird die Auswahl wieder aufgehoben, damit du nicht aus Versehen mehrere Einheiten setzt','Falls die Anleitung doch mal unerwartet endet (z. B. durch eine neue Partie), erscheint jetzt ein Hinweis statt dass sie einfach verschwindet']],
  ['2.108 · Stimme',['Feldwebel Schnauz liest das Tutorial jetzt laut vor – mit der Sprachausgabe deines Geräts, möglichst tief und knurrig eingestellt','Unter seinem Bild gibt es zwei Knöpfe: 🔊 schaltet das Vorlesen an oder aus (und liest den aktuellen Schritt nochmal vor), 🗣 wechselt zur nächsten deutschen Stimme, falls dein Gerät mehrere hat','Die Wahl wird gespeichert; beim Überspringen, Beenden oder Verlassen des Spiels verstummt er sofort','Hinweis: Die Stimme kommt vom Gerät. Auf dem Handy klingt sie meist am besten, wenn in den Einstellungen die Google-Sprachausgabe mit deutscher Stimme installiert ist']],
  ['2.107 · Tutorial 2',['Das Tutorial ist komplett neu: Feldwebel Schnauz nimmt dich in 9 Kapiteln und 37 Schritten an die Hand – mit Humor und mit konkreten Anweisungen','Er zeigt dir genau, wohin du bauen sollst: Tank vorne in die Mitte, Fernkämpfer drei Zeilen dahinter, Heiler und Magier in der zweiten Reihe – das passende Feld leuchtet gelb','Du lernst Gold, Zinsen und Holz, wie du Goldarbeiter und Holzfäller anheuerst und warum sich das lohnt','Die Kaserne wird erklärt: Streuner schicken, Einkommen steigern, Doppeltippen für Auto-Senden – und was passiert, wenn Söldner sterben','Du erfährst, warum du Gold verlierst (Plünderer klauen bei jedem 4. Schlag), wie Stich, Wucht und Magie zusammenspielen, wie das Ausbauen mit ⬆ funktioniert und wie du anhand der Wellenvorschau reagierst (Moorgeister → Magier)','Drei echte Wellen werden gespielt, du bekommst unterwegs Bonus-Gold und am Ende 120 XP und 100 Erz (einmalig); „Anleitung noch einmal spielen“ geht jederzeit, auch ohne Belohnung','Während des Tutorials bleibt die Aufbauzeit stehen, damit nichts davonläuft; Tooltips und Mitteilungen verdecken die Anleitung nicht mehr']],
  ['2.106 · Aufräumen',['Wichtige Sounds (Boss, Welle, Sieg, Niederlage, Levelaufstieg, Karten, Fehler) werden bei vielen gleichzeitigen Kampfgeräuschen nicht mehr verschluckt','Das Feedback-Fenster nennt jetzt die Spielversion statt „Prototyp“','Endlos: Die Obergrenze für Gegner prüft jetzt alle Bahnen, nicht nur die erste','Stresstest in 2 gegen 2 mit vier Spielern (Söldner, Verkaufen, Ausbauen, Verschmelzen, Verschieben, Karten, Karawane): keine Fehler']],
@@ -3305,12 +3306,11 @@ const TUTS=[
  {id:'king',t:'Der König',x:'Der Typ da unten mit der Krone ist dein König. Sieht wichtig aus, ist es auch: Fällt er, ist die Partie vorbei. Er haut selbst mit zu, wenn Gegner ihm zu nahe kommen, aber darauf verlassen wir uns nicht.',hl:'king',top:1,b:'Verstanden'},
  {id:'isl',t:'Dein Bauplatz',x:'Das sind 6 mal 6 Felder, dein Reich. Die Gegner kommen von ganz oben, dein König steht unten. Deine Einheiten kämpfen komplett automatisch. Du bist der Stratege und der Einkäufer, nicht der Hauptdarsteller. Wo du sie hinstellst, entscheidet alles.',hl:'grid',b:'Weiter'},
  {ch:'Kapitel 2 · Aufstellung',id:'tank',t:()=>'Zuerst: '+FN().tank.name,x:()=>'Ganz vorne muss einer stehen, der Schläge einsteckt: der Tank. Viel Leben, wenig Schaden. Sein Beruf ist Prügelknabe, und er liebt ihn. Tipp unten links auf den ersten Knopf.',hl:'#c0',w:()=>sel==='tank'||tutN('tank')>0},
- {id:'tank2',t:'Und ab auf das Feld',x:'Tipp auf das leuchtende Feld: ganz oben, mittig. Vorne bist du der Erste, den die Gegner sehen. Perfekt, wenn man Schläge sammelt.',hl:'cell:2,0',w:()=>tutN('tank')>0},
- {id:'tank3',t:'Sitzt, wackelt und hat Luft',x:()=>{const u=tutU('tank');return (u&&u.cx===2&&u.cy===0?'Volltreffer, genau mein Feld! ':'Nicht ganz mein Feld, aber ich bin ja kein Unmensch. ')+'Merke: Tank vorne, der Rest dahinter. Der Tank gewinnt keinen Kampf, er sorgt nur dafür, dass die anderen ihn gewinnen dürfen.';},b:'Weiter'},
- {id:'arch',t:()=>'Dann: '+FN().archer.name,x:'Der Fernkämpfer macht den Schaden. Er schießt weit, hält aber nix aus: Wenn ihn jemand schief anschaut, ist er hinüber. Darum steht er hinten. Dritter Knopf.',hl:'#c2',w:()=>sel==='archer'||tutN('archer')>0},
- {id:'arch2',t:'Drei Zeilen hinter dem Tank',x:'Das leuchtende Feld: gleiche Spalte, drei Reihen weiter unten. Von dort reicht seine Reichweite genau bis zu den Gegnern, die sich am Tank die Zähne ausbeißen.',hl:'cell:2,3',w:()=>tutN('archer')>0},
- {id:'heal',t:()=>'Zuletzt: '+FN().healer.name,x:'Der Heiler flickt alle in seiner Nähe wieder zusammen. Ohne Heiler ist der Tank nur ein Sandsack mit Meinung. Vierter Knopf.',hl:'#c3',w:()=>sel==='healer'||tutN('healer')>0},
- {id:'heal2',t:'Mittendrin, aber nicht vorn',x:'Das Feld ist nah genug am Tank, um ihn zu heilen, und weit weg vom Gemetzel. Heiler sind kostbar, die lässt man nicht in die erste Reihe.',hl:'cell:1,2',w:()=>tutN('healer')>0},
+ {id:'tank2',role:'tank',t:'Und ab auf das Feld',x:'Tipp auf das leuchtende Feld: ganz oben, mittig. Vorne bist du der Erste, den die Gegner sehen. Perfekt, wenn man Schläge sammelt.',hl:'cell:2,0',w:()=>tutN('tank')>0},
+ {id:'arch',desel:1,t:()=>'Dann: '+FN().archer.name,x:()=>{const u=tutU('tank');return (u&&u.cx===2&&u.cy===0?'Volltreffer, genau mein Feld! ':'Nicht ganz mein Feld, aber ich bin ja kein Unmensch. ')+'Merke: Tank vorne, der Rest dahinter. Jetzt der Schaden: Der Fernkämpfer schießt weit, hält aber nix aus. Wenn ihn jemand schief anschaut, ist er hinüber. Darum steht er hinten. Tipp auf den dritten Knopf.';},hl:'#c2',w:()=>sel==='archer'||tutN('archer')>0},
+ {id:'arch2',role:'archer',t:'Drei Zeilen hinter dem Tank',x:'Das leuchtende Feld: gleiche Spalte, drei Reihen weiter unten. Von dort reicht seine Reichweite genau bis zu den Gegnern, die sich am Tank die Zähne ausbeißen.',hl:'cell:2,3',w:()=>tutN('archer')>0},
+ {id:'heal',desel:1,t:()=>'Zuletzt: '+FN().healer.name,x:'Der Heiler flickt alle in seiner Nähe wieder zusammen. Ohne Heiler ist der Tank nur ein Sandsack mit Meinung. Vierter Knopf.',hl:'#c3',w:()=>sel==='healer'||tutN('healer')>0},
+ {id:'heal2',role:'healer',t:'Mittendrin, aber nicht vorn',x:'Das Feld ist nah genug am Tank, um ihn zu heilen, und weit weg vom Gemetzel. Heiler sind kostbar, die lässt man nicht in die erste Reihe.',hl:'cell:1,2',w:()=>tutN('healer')>0},
  {id:'form',t:'Die Pizza-Regel',x:'Tank vorne ist der Boden, Schaden dahinter ist der Belag, Heiler mittendrin ist der Käse. Wer es andersrum macht, bekommt Teig im Gesicht. Das gilt für fast jedes Volk.',b:'Verstanden'},
  {ch:'Kapitel 3 · Wirtschaft',id:'gold',t:'Gold, Gold, Gold',x:'Hier oben ist dein Gold. Nach jeder Runde bekommst du Einkommen (am Anfang 28). Und jetzt der Trick: Auf Gold, das du NICHT ausgibst, gibt es Zinsen, 5 %, höchstens 12 pro Runde. Beim Holz sind es 10 %, höchstens 4. Dein Sparschwein arbeitet also mit.',hl:'#rg',b:'Weiter'},
  {id:'haupt',t:'Das Hauptgebäude',x:'Mehr Einkommen kommt von Arbeitern. Die werden im Hauptgebäude angeheuert. Tipp auf „Haupt“.',hl:'#c6',w:()=>page==='haupt'},
@@ -3333,8 +3333,8 @@ const TUTS=[
  {ch:'Kapitel 8 · Welle 2',id:'fight2',fs:1,t:'Die Plünderer kommen',x:'Starte den Kampf und achte auf gelbe „−1g“-Zahlen: Das sind die Diebe bei der Arbeit. Dein Tank macht ihnen mit Wucht ordentlich Feuer.',hl:'#c11',w:()=>g.phase==='fight'&&g.wave===2},
  {id:'run2',run:2,t:'Zuschauen, Teil 2',x:'Dein Söldner läuft jetzt zur KI und ihrem König. Mal sehen, ob er ankommt. Die KI bekommt zur gleichen Zeit ihre Wellen und macht dasselbe mit dir.',w:()=>g.phase!=='fight'},
  {id:'a2',after:2,bonus:60,t:'Wieder Trinkgeld',x:'60 Gold, weil ich so ein netter Mensch bin. Und jetzt achte auf die Vorschau: Welle 3 sind Moorgeister. Die haben Arkan-Rüstung, und gegen Arkan ist Magie gut. Der Tank ist da nur der Zuschauer mit Dornen.',hl:'#roundbtn',b:'Weiter'},
- {id:'react',t:'Reagiere!',x:()=>'Genau dafür ist die Vorschau da. Bau einen '+FN().mage.name+' (Magie, fünfter Knopf) auf das leuchtende Feld. Flächenzauber mit viel Reichweite, aber so zerbrechlich wie ein Keks.',hl:'#c4',w:()=>sel==='mage'||tutN('mage')>0},
- {id:'react2',t:'Und rein damit',x:'Das leuchtende Feld ist neben dem Schützen, geschützt hinter dem Tank. Magier sind Glaskanonen, die brauchen Personenschutz.',hl:'cell:3,3',w:()=>tutN('mage')>0},
+ {id:'react',desel:1,t:'Reagiere!',x:()=>'Genau dafür ist die Vorschau da. Bau einen '+FN().mage.name+' (Magie, fünfter Knopf) auf das leuchtende Feld. Flächenzauber mit viel Reichweite, aber so zerbrechlich wie ein Keks.',hl:'#c4',w:()=>sel==='mage'||tutN('mage')>0},
+ {id:'react2',role:'mage',t:'Und rein damit',x:'Das leuchtende Feld ist neben dem Schützen, geschützt hinter dem Tank. Magier sind Glaskanonen, die brauchen Personenschutz.',hl:'cell:3,3',w:()=>tutN('mage')>0},
  {ch:'Kapitel 9 · Welle 3',id:'fight3',fs:1,t:'Der Test',x:'Welle 3: Moorgeister. Kampf starten, zuschauen, das Ergebnis genießen.',hl:'#c11',w:()=>g.phase==='fight'&&g.wave===3},
  {id:'run3',run:3,t:'Moorgeister, Moorgeister',x:'Siehst du, wie die Magie reinhaut? Wer die Wellenvorschau liest, baut vor. Wer nicht liest, ruft später „Das war unfair!“.',w:()=>g.phase!=='fight'},
  {ch:'Abschluss',id:'end',after:3,t:'Entlassen, Rekrut!',x:'Das war es, die Grundausbildung ist vorbei. Du bekommst 120 XP und 100 Erz. Erz brauchst du im Hauptmenü unter „Arsenal“ für Waffen, Rüstungen und Skins. Der Händler von eben kommt nach Welle 3, 7 und 11, nach jedem Boss (Welle 5, 10, 15) darfst du dir eine Karte aussuchen, und zu Welle 7 und 15 kommt die Karawane mit besonderen Söldnern. Spiel einfach weiter, die Partie läuft ganz normal. Und denk dran: Lies die Vorschau!',b:'Ich bin bereit!'}
@@ -3392,12 +3392,14 @@ function tutNext(){if(!TUT)return;const i=TUT.i+1;if(i>=TUTS.length){tutEnd(true
 function tutAllowFight(){const s=TUT&&TUTS[TUT.i];return !TUT||!!(s&&(s.fs||s.id==='end'));}
 function tutTick(){
   if(!TUT)return;
-  if($('play').hidden||!g||!g._tut||g.phase==='over'||mpGame){TUT=null;document.body.classList.remove('tutOn');tutShow();return;}
+  if($('play').hidden||!g||!g._tut||g.phase==='over'||mpGame){const lost=!$('play').hidden&&g&&g.phase!=='over';TUT=null;document.body.classList.remove('tutOn');tutShow();if(lost)msg('Die Anleitung wurde beendet. Du kannst sie im Hauptmenü neu starten.',false,4000);return;}
   if(g.phase==='fight'){const r=TUT_RUN[g.wave];if(r!=null&&TUT.i<r)tutGo(r);}
   else if(g.wave>=1){const a=TUT_AFTER[g.wave];if(a!=null&&TUT.i<a)tutGo(a);}
   for(let n=0;n<4;n++){const s=TUTS[TUT.i];if(s&&s.w&&s.w())tutGo(TUT.i+1);else break;}
   const s=TUTS[TUT.i];if(!s){tutEnd(true);return;}
   if(g.phase==='build'&&!s.run&&s.id!=='end')g.buildT=CFG.BUILD_TIME;
+  if(s.role&&tutN(s.role)===0&&(sel!==s.role||page!=='build')){sel=s.role;page='build';openPanel=null;inspect=null;ui();}
+  if(s.desel&&TUT._ds!==TUT.i){TUT._ds=TUT.i;if(sel){sel=null;ui();}}
   tutShow();
 }
 setInterval(tutTick,250);
