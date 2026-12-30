@@ -257,6 +257,13 @@ tr.w td:first-child{color:var(--west);font-weight:700} tr.e td:first-child{color
 #pick p{margin:0;color:var(--muted);font-size:15px}
 #pick .pkh{display:flex;flex-direction:column;gap:2px}#pick .pkc{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}#pick .pkl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 #pick .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#pick .seg.s2{grid-template-columns:1fr 1fr}#pick .seg button{min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg,#0d1520);color:var(--fg);font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;min-width:0}#pick #dpick button span{font-size:12px;letter-spacing:-.2px}#pick .seg button i{width:18px;height:4px;border-radius:2px;background:var(--dc,var(--line))}#pick .seg button small{font-size:11px;font-weight:500;color:var(--muted)}#pick .seg button[aria-pressed="true"]{border-color:var(--dc,var(--gold));background:var(--panel-2);box-shadow:0 0 0 1px var(--dc,var(--gold)) inset}#pick .seg.s2 button[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+#pick .seg.s3{grid-template-columns:repeat(3,1fr)}#pick .seg.s3 button[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+#mixbox{display:flex;flex-direction:column;gap:10px}#mixbox .mxh{font-size:14px;line-height:1.4;color:var(--fg);background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+#mixbox .mxr{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+#mixbox .mxr .mxi{width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.25);border-radius:10px;border:1.5px solid var(--fc,var(--line))}
+#mixbox .mxr b{display:block;font-size:15px;line-height:1.2}#mixbox .mxr small{display:block;font-size:12px;color:var(--muted);line-height:1.3}#mixbox .mxr .mxf{color:var(--fc,var(--muted))}
+#mixbox .mxp{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px}#mixbox .mxc{width:40px;height:40px;padding:0;border:1.5px solid var(--line);border-radius:9px;background:var(--bg,#0d1520);display:flex;align-items:center;justify-content:center}#mixbox .mxc[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;background:var(--panel-2)}
+#mixbox .mxb{display:flex;gap:8px;flex-wrap:wrap}#mixbox .mxb button{flex:1 1 140px;min-height:48px;height:auto;padding:8px 12px;line-height:1.15}
 #pick .pkd{font-size:13px;margin-top:6px;min-height:18px}#pick .pkv{margin-top:10px}#pick .facg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 #fcard{--fc:#e9b949;display:flex;flex-direction:column;gap:10px;border:2px solid var(--fc);border-radius:16px;padding:12px;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--fc) 22%,transparent),transparent 65%),var(--panel);box-shadow:0 0 18px color-mix(in srgb,var(--fc) 25%,transparent)}
 #fcard .fch{text-align:center}#fcard h3{margin:0;font-family:var(--font-display);font-size:28px;color:var(--fc)}#fcard .s{color:var(--fg);font-size:14px}
@@ -339,7 +346,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.112</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.113</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -525,7 +532,7 @@ const BSP={
  bs_mage:{name:'Hexe',names:['Hexe','Hexe','Hexe'],tag:'Gespawnte Dorfhexe',hp:42,dmg:22.3,rate:1.8,range:82,aoe:18,at:'magie',ar:'arkan',fz:1,bs:1},
  bs_spec:{name:'Brandstifter',names:['Brandstifter','Brandstifter','Brandstifter'],tag:'Gespawnter Bauer mit Fackel: vergiftet',hp:61,dmg:10.5,rate:1.0,range:26,poison:1,at:'wucht',ar:'leicht',fz:1,bs:1}};
 function spawnBS(g,lane,b){const t='bs_'+b.type;if(!BSP[t])return;let c=0;for(const u of lane.units)if(u.bs)c++;if(c>=40)return;
- const n=b.lvl>=CFG.MAX_LVL?2:1;for(let i=0;i<n;i++){const u={id:_id++,type:t,fac:lane.fac,bs:1,fz:1,own:b.own,cx:b.cx,cy:b.cy,x:Math.max(8,Math.min(CFG.LANE_W-8,b.x+(Math.random()-.5)*22)),y:CFG.GRID_Y-6-Math.random()*8,hp:1,maxhp:1,cd:0.5,lvl:1+Math.floor((b.lvl-1)/2),paid:0,bfs:lane.bf,mr:g.endless?1:0};const st=ustats(u);u.maxhp=st.maxhp;u.hp=st.maxhp;u.fx=0.3;lane.units.push(u);}}
+ const n=b.lvl>=CFG.MAX_LVL?2:1;for(let i=0;i<n;i++){const u={id:_id++,type:t,fac:b.fac||lane.fac,bs:1,fz:1,own:b.own,cx:b.cx,cy:b.cy,x:Math.max(8,Math.min(CFG.LANE_W-8,b.x+(Math.random()-.5)*22)),y:CFG.GRID_Y-6-Math.random()*8,hp:1,maxhp:1,cd:0.5,lvl:1+Math.floor((b.lvl-1)/2),paid:0,bfs:lane.bf,mr:g.endless?1:0};const st=ustats(u);u.maxhp=st.maxhp;u.hp=st.maxhp;u.fx=0.3;lane.units.push(u);}}
 function sBonus(g,lane,o){const k='_sb'+(lane.pl?o:0),st=Math.floor((g.fightT||0)*2)+':'+g.wave+':'+lane.units.length;if(lane[k+'s']===st)return lane[k];const P=lane.pl?lane.pl[o]:lane;let v=P.gold;for(const u of lane.units)if(u.fac==='sold'&&(!lane.pl||(u.own||0)===o))v+=0.46*(u.paid||0);lane[k+'s']=st;return lane[k]=Math.min(0.6,Math.floor(v/6)*0.01);}
 function udef(u){const F=FACTIONS[u.fac];return F.units[u.type]||(F.fuse&&F.fuse[u.type])||CMERC[u.type]||BSP[u.type];}
 CFG.KING_DMG=30;CFG.KING_RATE=1;CFG.KING_RANGE=100;CFG.KING_MAX=5;
@@ -717,8 +724,18 @@ Object.keys(EN_T).forEach(k=>{KINDS[k].at=EN_T[k][0];KINDS[k].ar=EN_T[k][1];});
 Object.keys(MERC_T).forEach(k=>{MERCS[k].at=MERC_T[k][0];MERCS[k].ar=MERC_T[k][1];});
 const WAVE_ORDER=['swarm','normal','fast','tanky','boss','ranged','swarm','fast','tanky','bossplit','normal','ranged','swarm','tanky','boss'];
 let _id=1;
-const PKEYS=['fac','gold','myth','income','mines','workers','wspd','sent','loot','lost','fxI','ecoSpent','wg'];
-function newPlayer(fac){return{fac,gold:CFG.START_GOLD,myth:CFG.START_MYTH,income:0,mines:{gold:0,myth:0},workers:[],wspd:0,sent:{},loot:0,lost:0,fxI:[],ecoSpent:0,wg:0};}
+/* Mischarmee: je Rolle ein Einheit aus einem anderen Volk. Schluessel 'm:a,b,c,d,e,f' (Reihenfolge MIXR). Die Einheit behaelt u.fac = Quellvolk, damit Volkskraefte, Grafik und Zweige unveraendert greifen. */
+const MIXR=['tank','fighter','archer','healer','mage','spec'];
+Object.defineProperty(FACTIONS,'mix',{value:{name:'Mischarmee',style:'Jede Rolle aus einem anderen Volk',passive:'Jede Einheit behält die Kraft ihres Volkes.',units:{}},enumerable:false,configurable:true,writable:true});
+function mixPool(ok){return Object.keys(FACTIONS).filter(k=>k!=='fusion'&&MIXR.every(r=>FACTIONS[k].units[r])&&(!ok||ok(k)));}
+function parseMix(sp){if(typeof sp!=='string'||sp.slice(0,2)!=='m:')return null;const a=sp.slice(2).split(',');if(a.length!==MIXR.length)return null;const m={};for(let i=0;i<a.length;i++){const f=a[i];if(f==='fusion'||!FACTIONS[f]||!FACTIONS[f].units[MIXR[i]])return null;m[MIXR[i]]=f;}return m;}
+function mixSpec(m){return 'm:'+MIXR.map(r=>m[r]).join(',');}
+function randMix(ok,rnd){const P=mixPool(ok),R=rnd||Math.random;if(!P.length)return null;let sp;for(let t=0;t<20;t++){const m={};MIXR.forEach(r=>{m[r]=P[Math.floor(R()*P.length)];});if(new Set(MIXR.map(r=>m[r])).size>=3||t===19){sp=mixSpec(m);break;}}return sp;}
+function mixOf(f){const m=parseMix(f);return m?{fac:'mix',mix:m}:{fac:f,mix:null};}
+function LU(lane,type){const sf=lane.mix&&lane.mix[type];return FACTIONS[sf||lane.fac].units[type];}
+function LSF(lane,type){return(lane.mix&&lane.mix[type])||lane.fac;}
+const PKEYS=['fac','mix','gold','myth','income','mines','workers','wspd','sent','loot','lost','fxI','ecoSpent','wg'];
+function newPlayer(fac){const mo=mixOf(fac);fac=mo.fac;return{fac,mix:mo.mix,gold:CFG.START_GOLD,myth:CFG.START_MYTH,income:0,mines:{gold:0,myth:0},workers:[],wspd:0,sent:{},loot:0,lost:0,fxI:[],ecoSpent:0,wg:0};}
 function newTeamLane(f0,f1){const L={units:[],enemies:[],pendingIn:[],pendS:[],kg:0,kingHp:CFG.KING_HP,leaked:0,kills:0,leaks:0,king:{w:0,a:0,r:0},kcd:0,kfx:0,cur:0,pl:[newPlayer(f0),newPlayer(f1)]};
  PKEYS.forEach(k=>Object.defineProperty(L,k,{get(){return this.pl[this.cur][k];},set(v){this.pl[this.cur][k]=v;},enumerable:false,configurable:true}));return L;}
 function pu(lane){return lane.pl?lane.units.filter(u=>u.own===lane.cur&&!u.bs):lane.units.filter(u=>!u.bs);}
@@ -728,7 +745,7 @@ function applyGeo(m4){if(m4){CFG.LANE_W=360;CFG.GRID_W=12;CFG.KING_X=180;CFG.COR
 function newGame4(f,diff){const ins=diff==='insane';if(ins)diff='hard';const r=newGame4b(f,diff);r.insane=ins;return r;}
 function newGame4b(f,diff){applyGeo(true);const order=makeOrder();CUR_ORDER=order;const ng={order,diff:diff||'normal',m4:1,wave:0,phase:'build',lanes:[newTeamLane(f[0],f[1]),newTeamLane(f[2],f[3])],winner:null,fightT:0,buildT:CFG.BUILD_TIME,history:[]};
  const sg={easy:200,normal:170,hard:140}[ng.diff],ag={easy:170,normal:250,hard:245}[ng.diff];ng.lanes[0].pl.forEach(P=>{P.gold=sg;});ng.lanes[1].pl.forEach(P=>{P.gold=ag;});return ng;}
-function newLane(fac){return{fac,units:[],enemies:[],pendingIn:[],gold:CFG.START_GOLD,myth:CFG.START_MYTH,kg:0,income:0,mines:{gold:0,myth:0},workers:[],wspd:0,fxI:[],kingHp:CFG.KING_HP,leaked:0,kills:0,leaks:0,king:{w:0,a:0,r:0},kcd:0,kfx:0};}
+function newLane(fac){const mo=mixOf(fac);fac=mo.fac;return{fac,mix:mo.mix,units:[],enemies:[],pendingIn:[],gold:CFG.START_GOLD,myth:CFG.START_MYTH,kg:0,income:0,mines:{gold:0,myth:0},workers:[],wspd:0,fxI:[],kingHp:CFG.KING_HP,leaked:0,kills:0,leaks:0,king:{w:0,a:0,r:0},kcd:0,kfx:0};}
 function newGame(f0,f1,diff){const ins=diff==='insane';if(ins)diff='hard';const r=newGame_(f0,f1,diff);r.insane=ins;return r;}
 function newGame_(f0,f1,diff){applyGeo(false);const order=makeOrder();CUR_ORDER=order;const ng={order,diff:diff||'normal',wave:0,phase:'build',lanes:[newLane(f0||'natur'),newLane(f1||'elementar')],winner:null,fightT:0,buildT:CFG.BUILD_TIME,history:[]};const sg={easy:200,normal:170,hard:140}[ng.diff];if(sg)ng.lanes[0].gold=sg;{const ag={easy:170,normal:250,hard:270}[ng.diff];if(ag)ng.lanes[1].gold=ag;}return ng;}
 let CUR_ORDER=WAVE_ORDER;
@@ -750,12 +767,12 @@ function waveInfo(w){const kind=CUR_ORDER[w-1];if(!kind)return null;const k=KIND
  return{kind,name:k.name,n,mix,boss:kind==='boss'||kind==='bossplit'||kind==='urboss'};}
 function unitAt(lane,cx,cy){return lane.units.find(u=>!u.bs&&u.cx===cx&&u.cy===cy);}
 function place(g,l,cx,cy,type){
- const lane=LP(g,l),d=FACTIONS[lane.fac].units[type];
+ const lane=LP(g,l),d=LU(lane,type);
  if(!canBuild(g)||!d||lane.gold<d.cost)return false;
  if(lane.pl&&(cx<lane.cur*CFG.GRID_W/2||cx>=(lane.cur+1)*CFG.GRID_W/2))return false;
  if(cx<0||cy<0||cx>=CFG.GRID_W||cy>=CFG.GRID_H||unitAt(lane,cx,cy))return false;
  lane.gold-=d.cost;
- lane.units.push({id:_id++,type,fac:lane.fac,own:lane.cur,cx,cy,x:cx*CFG.CELL+CFG.CELL/2,y:CFG.GRID_Y+cy*CFG.CELL+CFG.CELL/2,hp:d.hp,maxhp:d.hp,cd:0,lvl:1,paid:d.cost,bfs:lane.bf});
+ lane.units.push({id:_id++,type,fac:LSF(lane,type),own:lane.cur,cx,cy,x:cx*CFG.CELL+CFG.CELL/2,y:CFG.GRID_Y+cy*CFG.CELL+CFG.CELL/2,hp:d.hp,maxhp:d.hp,cd:0,lvl:1,paid:d.cost,bfs:lane.bf});
  {const nu=lane.units[lane.units.length-1];if(g.phase==='fight')nu.mr=1;if(nu.bfs&&nu.bfs.length){const s=ustats(nu);nu.maxhp=s.maxhp;nu.hp=s.maxhp;}}
  return true;
 }
@@ -765,7 +782,7 @@ function sell(g,l,cx,cy){
  lane.gold+=Math.floor(u.paid*CFG.SELL_RATE);{const tv=u.tot||0;lane.stSold=(lane.stSold||0)+tv;if(tv>(lane.sbv||0)){lane.sbv=tv;lane.sbn=uname(u);lane.sbt=u.type;lane.sbf=u.fac;}}
  lane.units.splice(lane.units.indexOf(u),1);return true;
 }
-function moveCost(lane,u){const d=FACTIONS[lane.fac].units[u.type];return Math.ceil((u.paid||(d&&d.cost)||0)*0.25);}
+function moveCost(lane,u){const d=LU(lane,u.type);return Math.ceil((u.paid||(d&&d.cost)||0)*0.25);}
 function moveUnit(g,l,x1,y1,x2,y2){
  const lane=LP(g,l);if(!canBuild(g))return'phase';
  const u=unitAt(lane,x1,y1);if(!u)return'none';if(lane.pl&&u.own!==lane.cur)return'none';
@@ -1205,11 +1222,11 @@ function aiBuy0(g,l,opt){
    }
    if(pu(lane).length>=12)break;
   }
-  let t=AI_PATTERN[pu(lane).length%AI_PATTERN.length];if(!FACTIONS[lane.fac].units[t])t=t==='spec'?'fighter':'archer';
+  let t=AI_PATTERN[pu(lane).length%AI_PATTERN.length];if(!LU(lane,t))t=t==='spec'?'fighter':'archer';
   if(FACTIONS[lane.fac].fuse)t=['tank','archer','fighter','archer','tank','fighter'][pu(lane).length%6];
-  if((t==='fighter'||t==='archer')&&Math.random()<(V&1?1:0.7)){const wi=waveInfo(g.wave+1);if(wi){const ar=KINDS[wi.kind].ar,U=FACTIONS[lane.fac].units,mf=tmult(U.fighter.at,ar),ma=tmult(U.archer.at,ar);if(mf>ma)t='fighter';else if(ma>mf)t='archer';}}
-  {const wi2=waveInfo(g.wave+1);if(wi2&&(KINDS[wi2.kind].air||(wi2.mix||[]).some(m=>KINDS[m.kind].air))&&Math.random()<0.6){t=Math.random()<0.65?'archer':'mage';if(!FACTIONS[lane.fac].units[t])t='archer';}}
-  const c=FACTIONS[lane.fac].units[t].cost;
+  if((t==='fighter'||t==='archer')&&Math.random()<(V&1?1:0.7)){const wi=waveInfo(g.wave+1);if(wi){const ar=KINDS[wi.kind].ar,U={fighter:LU(lane,'fighter'),archer:LU(lane,'archer')},mf=tmult(U.fighter.at,ar),ma=tmult(U.archer.at,ar);if(mf>ma)t='fighter';else if(ma>mf)t='archer';}}
+  {const wi2=waveInfo(g.wave+1);if(wi2&&(KINDS[wi2.kind].air||(wi2.mix||[]).some(m=>KINDS[m.kind].air))&&Math.random()<0.6){t=Math.random()<0.65?'archer':'mage';if(!LU(lane,t))t='archer';}}
+  const c=LU(lane,t).cost;
   if(c>budget||c>lane.gold)break;
   if(!aiPlace(g,l,t))break;budget-=c;
  }
@@ -1252,6 +1269,15 @@ function loadSave(){try{return JSON.parse(localStorage.getItem(SAVEKEY)||'{}')||
 function storeSave(s){try{localStorage.setItem(SAVEKEY,JSON.stringify(s));}catch(e){}}
 function gearTxt(u){const E=u.eq;if(!E)return'';const p=SLOTS.filter(k=>E[k]>=0).map(k=>SLN[k]+' '+TN[E[k]]);return p.length?'Ausrüstung: '+p.join(', '):'';}
 
+/* Mischarmee im UI: pf==='mix' + PMIX (Schluessel) + PMIXM (Rolle->Volk) */
+let PMIX='',PMIXM=null,MIXKIND=null,DRAFT={spec:'',left:2},CUST=null;
+function setPMix(sp){const m=parseMix(sp);if(!m)return false;PMIX=sp;PMIXM=m;const U={};MIXR.forEach(r=>{U[r]=FACTIONS[m[r]].units[r];});FACTIONS.mix.units=U;return true;}
+const pfK=()=>pf==='mix'?PMIX:pf;
+const SF=k=>pf==='mix'&&PMIXM?PMIXM[k]:pf;
+const facOk=k=>!!k&&k!=='mix'&&!!(FACTIONS[k]||parseMix(k));
+const facName=k=>{const m=parseMix(k);return m?'Mischarmee':(FACTIONS[k]?FACTIONS[k].name:'?');};
+function mixList(sp){const m=parseMix(sp);return m?MIXR.map(r=>{const f=FACTIONS[m[r]],u=f.units[r];return{r,f:m[r],fn:f.name,u};}):[];}
+function mixText(sp){return mixList(sp).map(x=>(ROLE_NAME[x.r]||x.r)+': '+x.u.name+' ('+x.fn+')').join(' · ');}
 const SLOTS=['w','a','s','g'],SLN={w:'Waffe',a:'Rüstung',s:'Schuhe',g:'Handschuhe'},SLI={w:'⚔',a:'🛡',s:'👟',g:'🧤'},TN=['Bronze','Silber','Gold','Legende'],TC=['#d9934f','#d5dde6','#f4c93c','#c78bff'];
 const GEFF={w:t=>'+'+Math.round(GEAR.w[t]*100)+'% Schaden/Heilung',a:t=>'+'+Math.round(GEAR.a[t]*100)+'% Leben',s:t=>Math.round(GEAR.s[t]*100)+'% schnellere Angriffe',g:t=>Math.round(GEAR.g[t]*100)+'% Chance auf doppelten Schaden'};
 const ARS_BOX=12,ARS_BUY=60,ARS_MERGE=[40,90,200],ARS_SELL=[10,30,90,270];
@@ -1274,7 +1300,7 @@ function arsReward(g,w){
   return ' · Erz +'+fg+(got.length?' · Beute: '+got.join(', '):'')+(lost?' · Box voll, '+lost+' Teil(e) verkauft':'')+(mg?' · '+mg+'× automatisch verschmolzen':'');}catch(e){return'';}
 }
 function arsLoadout(fac,type){const E=arsGet().eq[fac+':'+type]||{};return E;}
-function arsApply(cx,cy,type){try{if(!g)return;const E=arsLoadout(g.lanes[0].fac,type);SLOTS.forEach(k=>{if(E[k]>=0&&E[k]<=3)equipUnit(g,MEI,cx,cy,k,E[k]);});if(E.k>0&&E.k<=6&&arsGet().sk.includes(E.k))equipUnit(g,MEI,cx,cy,'k',E.k);}catch(e){}}
+function arsApply(cx,cy,type){try{if(!g)return;const L0=g.lanes[0],E=arsLoadout((L0.mix&&L0.mix[type])||L0.fac,type);SLOTS.forEach(k=>{if(E[k]>=0&&E[k]<=3)equipUnit(g,MEI,cx,cy,k,E[k]);});if(E.k>0&&E.k<=6&&arsGet().sk.includes(E.k))equipUnit(g,MEI,cx,cy,'k',E.k);}catch(e){}}
 function arsKeys(){return Object.keys(FACTIONS);}
 function arsHtml(){
   const a=arsGet();if(!arsFac||!FACTIONS[arsFac])arsFac=pf&&FACTIONS[pf]?pf:arsKeys()[0];
@@ -1361,12 +1387,51 @@ function dailyDone(g,w){if(!g.daily)return'';const dd=loadDaily(),sc=Math.round(
  if(dd.date!==g.daily){dd.streak=dd.last===yKey()?(dd.streak||0)+1:1;dd.date=g.daily;dd.last=g.daily;dd.best=rec;dd.done=1;bonus=60;}
  else{const b=dd.best||{win:0,wave:0,hp:0};if(rec.win>b.win||(rec.win===b.win&&(rec.wave>b.wave||(rec.wave===b.wave&&rec.hp>b.hp))))dd.best=rec;if(!dd.done){dd.done=1;bonus=60;}}
  storeDaily(dd);return {bonus,txt:' · Tagesherausforderung'+(bonus?' (+'+bonus+' Bonus-XP)':'')+' · Serie: '+dd.streak+' Tag'+(dd.streak===1?'':'e')};}
+function chooseMix(spec,kind){
+  if(!setPMix(spec))return;DAILY=null;pf='mix';MIXKIND=kind;
+  af=randMix();p2f=randMix();e1f=randMix();e2f=randMix();
+  if(kind==='draft')DRAFT.left=2;
+  $('pick').hidden=true;$('play').hidden=false;document.body.classList.add('playing');reset();fit();
+}
+function mixUnlocked(){const P=mixPool(facUnlocked);return P.length?P:['natur','elementar','mechanisch','schatten','bestien'];}
+function draftRoll(){const P=mixUnlocked();return randMix(k=>P.includes(k));}
+function custLoad(){const P=mixUnlocked(),sv=loadSave();let m=parseMix(sv.cust);if(!m||MIXR.some(r=>!P.includes(m[r]))){m={};MIXR.forEach(r=>{m[r]=P[Math.floor(Math.random()*P.length)];});}return m;}
+function buildMixUI(){
+  const seg=$('pmode'),box=$('mixbox'),fw=$('fwrap');let mode='fac';
+  const MODES=[['fac','Ein Volk','klassisch'],['draft','Zufalls-Draft','gewürfelt'],['own','Eigene Armee','selbst wählen']];
+  const unitRow=(x,ctl)=>{const c=FACC[x.f]||'#8affc8';return '<div class="mxr" style="--fc:'+c+'"><span class="mxi">'+unitImg(x.f,x.r,34)+'</span><div><b>'+x.u.name+'</b><small>'+(ROLE_NAME[x.r]||x.r)+' · '+x.u.cost+'g · <span class="mxf">'+x.fn+'</span></small><small>'+x.u.tag+'</small></div>'+(ctl||'')+'</div>';};
+  const paint=()=>{
+    seg.innerHTML=MODES.map(m=>'<button id="pm-'+m[0]+'" data-pm="'+m[0]+'" aria-pressed="'+(mode===m[0])+'"><span>'+m[1]+'</span><small>'+m[2]+'</small></button>').join('');
+    fw.hidden=mode!=='fac';box.hidden=mode==='fac';
+    if(mode==='draft'){
+      if(!parseMix(DRAFT.spec))DRAFT.spec=draftRoll();
+      box.innerHTML='<div class="mxh"><b>Zufalls-Draft.</b> Für jede Rolle wird ein Volk gewürfelt. Jede Einheit behält die Kraft ihres Volkes. Die KI bekommt ebenfalls eine gewürfelte Armee. Du darfst noch <b>'+DRAFT.left+'</b>× neu würfeln.</div>'
+        +mixList(DRAFT.spec).map(x=>unitRow(x)).join('')
+        +'<div class="mxb"><button class="chip" id="mx-roll"'+(DRAFT.left?'':' disabled style="opacity:.45"')+'>🎲 Neu würfeln ('+DRAFT.left+')</button><button class="go" id="mx-go">Mit dieser Armee spielen</button></div>';
+      $('mx-roll').addEventListener('click',()=>{if(!DRAFT.left)return;DRAFT.left--;DRAFT.spec=draftRoll();paint();});
+      $('mx-go').addEventListener('click',()=>chooseMix(DRAFT.spec,'draft'));
+    }else if(mode==='own'){
+      if(!CUST)CUST=custLoad();const P=mixUnlocked();
+      box.innerHTML='<div class="mxh"><b>Eigene Armee.</b> Wähle für jede Rolle die Einheit eines beliebigen Volkes. Jede Einheit behält die Kraft ihres Volkes. Gespeichert wird deine letzte Armee. Gesperrte Völker tauchen hier erst nach dem Freischalten auf.</div>'
+        +MIXR.map(r=>{const x=mixList(mixSpec(CUST)).find(y=>y.r===r);
+          return unitRow(x,'<div class="mxp">'+P.map(f=>'<button class="mxc" data-mr="'+r+'" data-mf="'+f+'" aria-label="'+FACTIONS[f].units[r].name+' ('+FACTIONS[f].name+')" aria-pressed="'+(CUST[r]===f)+'">'+unitImg(f,r,28)+'</button>').join('')+'</div>');}).join('')
+        +'<div class="mxb"><button class="chip" id="mx-rnd">🎲 Zufällig füllen</button><button class="go" id="mx-go">Mit dieser Armee spielen</button></div>';
+      box.querySelectorAll('.mxc').forEach(b=>b.addEventListener('click',()=>{CUST[b.dataset.mr]=b.dataset.mf;const sv=loadSave();sv.cust=mixSpec(CUST);storeSave(sv);paint();}));
+      $('mx-rnd').addEventListener('click',()=>{CUST=null;const sv=loadSave();delete sv.cust;storeSave(sv);CUST=custLoad();paint();});
+      $('mx-go').addEventListener('click',()=>{const sv=loadSave();sv.cust=mixSpec(CUST);storeSave(sv);chooseMix(mixSpec(CUST),'own');});
+    }
+  };
+  seg.addEventListener('click',e=>{const b=e.target.closest('[data-pm]');if(!b)return;mode=b.dataset.pm;paint();});
+  window.__pickMode=m=>{mode=m;paint();};
+  paint();
+}
 function buildPick(){
   const p=$('pick');
   p.innerHTML='<div class="pkh"><h2>Neue Partie</h2><p id="savetxt"></p></div>'
    +'<div class="pkc"><div class="pkl">Schwierigkeit</div><div class="seg" id="dpick"></div><div class="pkd" id="dpdesc"></div>'
    +'<div class="pkl" style="margin-top:10px">Spielende</div><div class="seg s2" id="mpick"></div></div>'
-   +'<h2 class="pkv">Wähle dein Volk</h2><div class="facg" id="fgrid"></div><div id="fcard"></div>';
+   +'<h2 class="pkv">Wähle deine Armee</h2><div class="seg s3" id="pmode"></div><div id="fwrap"><div class="facg" id="fgrid"></div><div id="fcard"></div></div><div id="mixbox" hidden></div>';
+  buildMixUI();
   const DD={easy:['#7bd88f','Entspannt: Gegner schwächer, die KI baut wenig aus.'],normal:['#e9b949','Faire Herausforderung für die meisten Spieler.'],hard:['#ff9a3c','Stärkere KI mit Wirtschaftsbonus.'],insane:['#ff5a4a','Die KI lässt nichts durch und spart nicht.']};
   const dsc=()=>{$('dpdesc').textContent=DD[diff][1];$('dpdesc').style.color=DD[diff][0];};
   [['easy','Leicht'],['normal','Normal'],['hard','Schwer'],['insane','Unbesiegbar']].forEach(([k,l])=>{const b=document.createElement('button');b.id='dp-'+k;b.style.setProperty('--dc',DD[k][0]);b.innerHTML='<i></i><span>'+l+'</span>';b.setAttribute('aria-pressed',String(k===diff));
@@ -1431,7 +1496,7 @@ function showPick(){{const gp=$('gpill');if(gp)gp.hidden=true;}
   if(st){const b=sv.best?Math.max(0,...Object.values(sv.best)):0;st.textContent=sv.games?('Partien: '+sv.games+' · Siege: '+(sv.wins||0)+' · beste Welle: '+b):'Noch keine Partie gespielt.';}$('home').hidden=true;closeModals();if(!$('pickback')){const bb=document.createElement('button');bb.className='chip';bb.id='pickback';bb.textContent='← Hauptmenü';bb.style.alignSelf='flex-start';bb.addEventListener('click',()=>{homeView='menu';showHome();});$('pick').insertBefore(bb,$('pick').firstChild);}
   $('pick').hidden=false;$('play').hidden=true;$('over').hidden=true;document.body.classList.remove('playing');closeModals();}
 function choose(k){
-  if(!facUnlocked(k))return;DAILY=null;pf=k;const o=Object.keys(FACTIONS).filter(x=>x!==k);af=o[Math.floor(Math.random()*o.length)];{const sh=o.slice().sort(()=>Math.random()-.5);p2f=sh[0];e1f=sh[1];e2f=sh[2];}
+  if(!facUnlocked(k))return;DAILY=null;pf=k;MIXKIND=null;const o=Object.keys(FACTIONS).filter(x=>x!==k);af=o[Math.floor(Math.random()*o.length)];{const sh=o.slice().sort(()=>Math.random()-.5);p2f=sh[0];e1f=sh[1];e2f=sh[2];}
   $('pick').hidden=true;$('play').hidden=false;document.body.classList.add('playing');reset();fit();
 }
 /* ---------- Eigene Sounds und Musik (WebAudio, nichts geladen) ---------- */
@@ -1768,7 +1833,7 @@ u_bers_spec(c){B(c,30,50,12,12,'#5a4a3a');B(c,30,41,15,7,'#8a8a90');L(c,16,40,20
 };
 Object.assign(ART,D);
 })();
-const FACC={myko:'#b88adf',swarm:'#9bd23a',scrap:'#d98a4a',pirat:'#e0b24a',frost:'#8fd8ff',bers:'#d9433f',bau:'#c9a46a',sturm:'#5ec8f0',bone:'#cfc6a8',sold:'#d9b24a',metal:'#e8423a',natur:'#9be26a',elementar:'#ff9a3c',mechanisch:'#ffd34a',schatten:'#c78bff',bestien:'#ffb86b'};
+const FACC={mix:'#ffd36a',myko:'#b88adf',swarm:'#9bd23a',scrap:'#d98a4a',pirat:'#e0b24a',frost:'#8fd8ff',bers:'#d9433f',bau:'#c9a46a',sturm:'#5ec8f0',bone:'#cfc6a8',sold:'#d9b24a',metal:'#e8423a',natur:'#9be26a',elementar:'#ff9a3c',mechanisch:'#ffd34a',schatten:'#c78bff',bestien:'#ffb86b'};
 function drawEmb(c,sg,f,k){const col=k==='b'?'#8fe3ff':FACC[f]||'#fff';c.save();c.translate(50,14);c.scale(1.3,1.3);c.translate(-50,-14);blob(c,50,14,10.5,10.5,'rgba(10,12,20,.95)');A2(c,50,14,10.5,0,6.3,1.8,col);const fn=EMBF[sg];if(fn)fn(c,50,14,col);c.restore();}
 Object.keys(BRF).forEach(f=>Object.keys(BRF[f]).forEach(t=>['a','b'].forEach(k=>{const key='b_'+f+'_'+t+'_'+k;ART[key]=c=>{const u=ART['u_'+f+'_'+t];if(u)u(c);drawEmb(c,BRF[f][t][k].sg,f,k);};})));
 Object.assign(ART,{
@@ -1806,7 +1871,7 @@ function drawWorker(px,py,res,team,st,ph,fx){
  else{ctx.fillStyle='#cfd3dc';ctx.beginPath();ctx.moveTo(0,-6.2);ctx.lineTo(3.2,-7);ctx.lineTo(3.2,-3.8);ctx.lineTo(0,-4.6);ctx.closePath();ctx.fill();}
  ctx.restore();ctx.restore();
  return st==='work'&&s>.85;}
-const FCOL={natur:'#8be26a',elementar:'#ff8a3a',mechanisch:'#7fd6ff',schatten:'#b07aff',bestien:'#ffcf6a',bau:'#ffd27a',myko:'#d99bff',swarm:'#c8e04a',scrap:'#e0a060',pirat:'#7fe0ff',frost:'#bfeaff',bers:'#ff6a5a',sturm:'#cfe8ff',bone:'#e8e4cf',sold:'#ffd84a',metal:'#ff5ad0',fusion:'#8affc8'};
+const FCOL={mix:'#ffd36a',natur:'#8be26a',elementar:'#ff8a3a',mechanisch:'#7fd6ff',schatten:'#b07aff',bestien:'#ffcf6a',bau:'#ffd27a',myko:'#d99bff',swarm:'#c8e04a',scrap:'#e0a060',pirat:'#7fe0ff',frost:'#bfeaff',bers:'#ff6a5a',sturm:'#cfe8ff',bone:'#e8e4cf',sold:'#ffd84a',metal:'#ff5ad0',fusion:'#8affc8'};
 function atkFx(o,x,y,tx,ty,kind,en){if(tx===undefined||JF.length>190)return;const X=LOX(CURL),d=Math.hypot(tx-x,ty-y);if(d<2)return;const col=en?'#ff7a6a':(FCOL[o.fac]||'#b48cff'),ty0=o.type||'';
  if(kind==='r')JF.push({k:'pj',s:'ar',x0:X+x,y0:y-3,x1:X+tx,y1:ty,t:0,life:Math.max(.07,Math.min(.32,d/330)),col:en?'#ffb0a0':'#f2e6c0'});
  else if(kind==='c')JF.push({k:'pj',s:'or',x0:X+x,y0:y-4,x1:X+tx,y1:ty,t:0,life:Math.max(.1,Math.min(.4,d/240)),col});
@@ -2140,7 +2205,7 @@ const TABS=[['game','Spiel'],['waves','Wellen'],['stats','Einheiten'],['dex','Le
 function halfName(l,h){const k=mpGame?mpKind:'';if(l===0)return h===MEI?pname().toUpperCase():(k==='coop'?FRN().toUpperCase():'PARTNER (KI)');if(k==='vs4')return h===0?FRN().toUpperCase():'KI';return h===0?'KI A':'KI B';}
 function LOX(l){return g&&g.m4?(l-VIEW)*CFG.LANE_W:l*(CFG.LANE_W+RV);}
 function aiAll(g){aiSlots(g).forEach(l=>aiBuy(g,l));}
-function reset(){if(mpGame){msg('Im Duell gibt es keinen Neustart.',true);return;}MEI=0;BUILD[0].x=24;autoMerc=null;CFG.ENDLESS=gmode==='endless';if(mode4){g=newGame4([pf,p2f,e1f,e2f],diff);VIEW=0;}else g=newGame(pf,af,diff);g.cardsOn=true;BUILD[1].x=CFG.KING_X;BUILD[2].x=mode4?104:154;if(DAILY&&!mode4)applyDaily(g,DAILY);aiAll(g);sel=null;page='build';openPanel=null;inspect=null;acc=0;$('over').hidden=true;msg('');closeModals();ui();}
+function reset(){if(mpGame){msg('Im Duell gibt es keinen Neustart.',true);return;}MEI=0;BUILD[0].x=24;autoMerc=null;CFG.ENDLESS=gmode==='endless';if(mode4){g=newGame4([pfK(),p2f,e1f,e2f],diff);VIEW=0;}else g=newGame(pfK(),af,diff);g.mixKind=pf==='mix'?MIXKIND:null;g.cardsOn=true;BUILD[1].x=CFG.KING_X;BUILD[2].x=mode4?104:154;if(DAILY&&!mode4)applyDaily(g,DAILY);aiAll(g);sel=null;page='build';openPanel=null;inspect=null;acc=0;$('over').hidden=true;msg('');closeModals();ui();}
 function msg(t,err,ms){if(err){errAt=performance.now();Snd.sfx('err');}const m=$('msg');m.textContent=t||'';m.hidden=!t;m.className='toast'+(err?' err':'');clearTimeout(msgTimer);if(t)msgTimer=setTimeout(()=>{m.hidden=true;},ms||2500);}
 function countText(list){const c={};list.forEach(t=>c[t]=(c[t]||0)+1);return Object.keys(c).map(t=>c[t]+'× '+MERCS[t].name).join(', ');}
 function income(l){return CFG.BASE_INCOME+l.income;}
@@ -2166,7 +2231,7 @@ function cmds(){
   const back={g:'↩',l:'Zurück',tip:{t:'Zurück',d:['Zurück zur Bau-Karte (Esc)']},on:()=>{page='build';openPanel=null;inspect=null;}};
   if(page==='build'){
     rolesOf(pf).forEach(k=>{const d=FACTIONS[pf].units[k],i=SLOT[k];
-      A[i]={g:unitImg(pf,k,26)||GLYPH[k],l:d.cost,cc:'g',need:1,act:sel===k,poor:me.gold<d.cost,tip:{t:d.name+' · '+ROLE_NAME[k],c:d.cost+' Gold',d:unitLines(d)},on:()=>{if(sel===k){sel=null;msg('Auswahl aufgehoben. Tippen auf dein Feld baut nichts.');}else{sel=k;msg(d.name+' gewählt. Tippe ein Feld auf deiner Insel.');}}};});
+      A[i]={g:unitImg(SF(k),k,26)||GLYPH[k],l:d.cost,cc:'g',need:1,act:sel===k,poor:me.gold<d.cost,tip:{t:d.name+' · '+ROLE_NAME[k],c:d.cost+' Gold',d:unitLines(d)},on:()=>{if(sel===k){sel=null;msg('Auswahl aufgehoben. Tippen auf dein Feld baut nichts.');}else{sel=k;msg(d.name+' gewählt. Tippe ein Feld auf deiner Insel.');}}};});
     A[6]={g:'⌂',l:'Haupt',gs:1,cls:'bld',tip:{t:'Hauptgebäude',d:['Arbeiter anheuern, Gold oder Holz zuweisen und schneller machen. Oder das Gebäude links unten antippen.']},on:()=>{page='haupt';openPanel='haupt';inspect=null;}};
     A[7]={g:'⚔',l:'Kaserne',gs:1,cls:'bld',tip:{t:'Kaserne',d:['Hier schickst du Söldner zur KI. Alternativ das Gebäude auf der Karte antippen.']},on:()=>{page='kaserne';openPanel='kaserne';inspect=null;}};
     A[8]={g:'♛',l:'König',gs:1,cls:'bld',tip:{t:'König ausbauen',d:['Waffe, Rüstung und Regeneration deines Königs.']},on:()=>{page='koenig';openPanel='koenig';inspect=null;}};
@@ -2352,7 +2417,7 @@ function ui(){
   setT('khw',String(hw));setT('khe',String(he));
   $('kw').querySelector('i').style.width=hw/CFG.KING_HP*100+'%';
   $('ke').querySelector('i').style.width=he/CFG.KING_HP*100+'%';
-  renderSb();if(g.m4){const K=mpGame?mpKind:'';setT('nw',K==='coop'?'West · '+pname()+' + '+FRN():'West · '+pname()+' + '+(K?'KI':'Partner'));setT('ne',K==='vs4'?'Ost · '+FRN()+' + KI':'Ost · 2 KIs');}else{setT('nw','West · '+pname()+' ('+FACTIONS[me.fac].name+')');setT('ne','Ost · '+OPP()+' ('+FACTIONS[ai.fac].name+')');}
+  renderSb();if(g.m4){const K=mpGame?mpKind:'';setT('nw',K==='coop'?'West · '+pname()+' + '+FRN():'West · '+pname()+' + '+(K?'KI':'Partner'));setT('ne',K==='vs4'?'Ost · '+FRN()+' + KI':'Ost · 2 KIs');}else{setT('nw','West · '+pname()+' ('+(me.fac==='mix'?'Mix':FACTIONS[me.fac].name)+')');setT('ne','Ost · '+OPP()+' ('+(ai.fac==='mix'?'Mix':FACTIONS[ai.fac].name)+')');}
   const nxt=waveInfo(g.wave+1)||waveInfo(1),cur=waveInfo(g.wave),ft=Math.floor(g.fightT);
   if(g.endless&&g.phase==='fight')setH('wave','<b>'+(g.final?'FINALE':'ENDLOS')+'</b> · '+Math.floor(g.endT/60)+':'+String(Math.floor(g.endT%60)).padStart(2,'0')+' · alle '+(g.final?4:3)+' Sekunden neue Gegner, immer härter');
   else if(g.relax&&g.phase==='build')setH('wave','Welle <b>16</b> · Letzte Bauphase · danach Finale');
@@ -2397,13 +2462,14 @@ function logMatch(){
     const P=me.pl?me.pl[mpSwap?0:MEI]:me,Q=ai.pl?ai.pl[0]:ai;
     let st=null;try{st=matchStats();}catch(_){}
     const e={t:Date.now(),win:g.winner===my?1:g.winner===1-my?0:0.5,wave:g.wave,fac:(P&&P.fac)||me.fac,opp:(Q&&Q.fac)||ai.fac,diff:g.insane?'insane':g.diff,v:VERSION,value:Math.round(armyValue(me)),eco:Math.round(me.ecoSpent||0),m:mode,k:Math.round(me.kingHp)};
+    if(g.mixKind)e.mx=g.mixKind;
     if(g._t0)e.d=Math.min(10800,Math.round((Date.now()-g._t0)/1000));
     if(st){e.dm=st.tot;if(st.best&&st.best.v>0&&st.best.f&&st.best.t)e.bu=[st.best.f,st.best.t];}
     L.push(e);
     localStorage.setItem(k,JSON.stringify(L.slice(-150)));}catch(_){}
 }
 
-const VERSION='2.112',VNAME='Erfolge';
+const VERSION='2.113',VNAME='Mischarmee';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2563,6 +2629,7 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.113 · Mischarmee',['Neu bei „Gegen die KI“ und „2 gegen 2“: Zufalls-Draft. Für jede Rolle wird ein Volk gewürfelt, zweimal darfst du neu würfeln.','Neu: Eigene Armee. Wähle je Rolle die Einheit eines beliebigen freigeschalteten Volkes. Deine letzte Armee wird gespeichert.','Jede Einheit behält die Kraft ihres Volkes. Die KI bekommt ebenfalls eine gewürfelte Armee.','Auch im Freunde-Duell (1 gegen 1, 2 gegen 2): Knopf „Mischarmee“ bei „Dein Volk“.','Zwei neue Erfolge: Bunte Mischung und Maßgeschneidert. Balancing: Mischarmeen liegen im Schnitt gleichauf mit den Völkern.']],
  ['2.112 · Erfolge',['31 Erfolge mit Erz-Belohnung (10 bis 150 Erz): vom ersten Sieg über Siegesserien, Endlos-Wellen, alle Völker spielen und gewinnen bis zu „Makellos“ (König ohne Schaden), „Auf Messers Schneide“ und „Unbesiegbar“ (Unmöglich gewonnen)','Neu im Hauptmenü: „Erfolge“ mit Fortschrittsbalken bei den zählbaren Zielen. Freigeschaltete stehen oben mit goldenem Rahmen','Neue Erfolge erscheinen am Ende der Partie im Ergebnistext; schon erreichte Ziele werden beim Öffnen der Liste nachträglich gutgeschrieben','Auch die Anleitung gibt jetzt den Erfolg „Rekrut“']],
  ['2.111 · Statistik',['Die Statistik ist komplett neu: Siegquote, beste Serie, Spielzeit und eine Form-Leiste mit deinen letzten 20 Ergebnissen (grün = Sieg, rot = Niederlage)','Balken zeigen deine Siegquote pro Volk, gegen welche Gegner-Völker du gewinnst oder verlierst (mit Hinweis auf deinen härtesten Gegner) und wie du in den Spielarten abschneidest (1v1, 2v2, Tages-Challenge, Endlos, Freunde)','„Deine Stars“: Einheiten, die am häufigsten den meisten Schaden gemacht haben','Der Verlauf merkt sich jetzt bis zu 150 Partien mit Gegner, Spielart und Dauer; die Anleitung zählt nicht mit. Bei Duellen als Gast wird das Ergebnis jetzt richtig herum gezählt','Fix: Mehrere Menüseiten waren auf dem Handy ein paar Pixel zu breit und rechts abgeschnitten']],
  ['2.110 · Einstellungen',['Neu im Hauptmenü: „Einstellungen & Spielstand“','Spielstand sichern: Mit einem Klick entsteht ein Code (oder eine Datei) mit deinem kompletten Fortschritt (Level, Arsenal, Skins, Statistik, Tagesserie). Den Code kannst du in Notizen speichern oder an dich selbst schicken','Spielstand laden: Code einfügen oder Datei wählen, das Spiel prüft ihn (Prüfsumme) und zeigt dir vorher Level und Partien an, bevor etwas ersetzt wird. So nimmst du deinen Fortschritt auch auf ein anderes Gerät oder in eine andere Version des Spiels mit','Im Hauptmenü steht, wann du zuletzt gesichert hast; nach ein paar Partien ohne Sicherung erinnert dich die Kachel in Orange','Musik, Effekte und das Vorlesen der Anleitung lassen sich hier an- und ausschalten','Alles zurücksetzen (mit doppelter Sicherheitsabfrage)']],
@@ -2751,11 +2818,11 @@ function mpHostCmd(m){
 }
 function mpBegin(role,myFac,oppFac,order,dif,md,kind,fs,gs){CFG.ENDLESS=md==='endless';
   mpKind=kind||'duel';const M=mpKind!=='duel';
-  mpGame=role;pf=myFac;af=oppFac;speed=1;
+  mpGame=role;if(parseMix(myFac)){setPMix(myFac);pf='mix';MIXKIND='mp';}else{pf=myFac;MIXKIND=null;}af=oppFac;speed=1;
   $('home').hidden=true;$('pick').hidden=true;$('play').hidden=false;$('over').hidden=true;
   document.body.classList.add('playing');autoMerc=null;
   if(M){mode4=true;VIEW=0;g=newGame4(fs,dif||'hard');}else{mode4=false;g=newGame(myFac,oppFac,dif||'hard');}
-  g.cardsOn=true;mpMsgN=0;
+  g.mixKind=pf==='mix'?'mp':null;g.cardsOn=true;mpMsgN=0;
   mpSwap=role==='guest'&&mpKind!=='coop';MEI=(role==='guest'&&mpKind==='coop')?1:0;
   BUILD[1].x=CFG.KING_X;BUILD[0].x=MEI?336:24;BUILD[2].x=M?(MEI?256:104):154;
   if(role==='guest'&&order){CUR_ORDER=order;g.order=order;}
@@ -2768,17 +2835,17 @@ function mpExit(){document.body.classList.remove('playing');mpClose();mpGame=nul
 function renderMpGame(show,host){
   const bx=$('mpgame');if(!bx)return;bx.hidden=!show;if(!show)return;
   const o=mpRoom&&mpRoom.peers().find(p=>!p.isMe&&p.kind==='viewer'),of=o&&o.presence&&o.presence.fac;
-  bx.innerHTML='<div class="dxh">Spielart</div><div class="chips">'+[['duel','1 gegen 1'],['coop','2 gegen 2: mit Freund'],['vs4','2 gegen 2: gegen Freund']].map(a=>'<button class="chip" data-mpkind="'+a[0]+'" aria-pressed="'+(mpKind===a[0])+'"'+(host?'':' disabled')+'>'+a[1]+'</button>').join('')+'</div><div class="dxh">Dein Volk</div><div class="chips">'+Object.keys(FACTIONS).map(k=>'<button class="chip" data-mpfac="'+k+'" aria-pressed="'+(mpFac===k)+'">'+FACTIONS[k].name+'</button>').join('')+'</div><div class="dxh">Schwierigkeit der Wellen</div><div class="chips">'+[['easy','Leicht'],['normal','Normal'],['hard','Schwer']].map(a=>'<button class="chip" data-mpdiff="'+a[0]+'" aria-pressed="'+(mpDiff===a[0])+'"'+(host?'':' disabled')+'>'+a[1]+'</button>').join('')+'</div><div class="dxh">Spielende</div><div class="chips">'+[['w15','Bis Welle 15'],['endless','Endlos']].map(a=>'<button class="chip" data-mpmode="'+a[0]+'" aria-pressed="'+(mpMode===a[0])+'"'+(host?'':' disabled')+'>'+a[1]+'</button>').join('')+'</div>'
-    +'<p class="hint">'+(of&&FACTIONS[of]?FRN()+' spielt: '+FACTIONS[of].name+'. ':'')+(host?'Wenn ihr beide bereit seid, starte das Spiel.':'Der Gastgeber startet gleich das Spiel.')+'</p>'
+  bx.innerHTML='<div class="dxh">Spielart</div><div class="chips">'+[['duel','1 gegen 1'],['coop','2 gegen 2: mit Freund'],['vs4','2 gegen 2: gegen Freund']].map(a=>'<button class="chip" data-mpkind="'+a[0]+'" aria-pressed="'+(mpKind===a[0])+'"'+(host?'':' disabled')+'>'+a[1]+'</button>').join('')+'</div><div class="dxh">Dein Volk</div><div class="chips">'+Object.keys(FACTIONS).map(k=>'<button class="chip" data-mpfac="'+k+'" aria-pressed="'+(mpFac===k)+'">'+FACTIONS[k].name+'</button>').join('')+'<button class="chip" data-mpfac="mix" aria-pressed="'+(!!parseMix(mpFac))+'">🎲 Mischarmee</button></div>'+(parseMix(mpFac)?'<p class="hint">Deine Armee: '+mixText(mpFac)+'. Nochmal auf Mischarmee tippen würfelt neu.</p>':'')+'<div class="dxh">Schwierigkeit der Wellen</div><div class="chips">'+[['easy','Leicht'],['normal','Normal'],['hard','Schwer']].map(a=>'<button class="chip" data-mpdiff="'+a[0]+'" aria-pressed="'+(mpDiff===a[0])+'"'+(host?'':' disabled')+'>'+a[1]+'</button>').join('')+'</div><div class="dxh">Spielende</div><div class="chips">'+[['w15','Bis Welle 15'],['endless','Endlos']].map(a=>'<button class="chip" data-mpmode="'+a[0]+'" aria-pressed="'+(mpMode===a[0])+'"'+(host?'':' disabled')+'>'+a[1]+'</button>').join('')+'</div>'
+    +'<p class="hint">'+(of&&facOk(of)?FRN()+' spielt: '+facName(of)+(parseMix(of)?' ('+mixText(of)+')':'')+'. ':'')+(host?'Wenn ihr beide bereit seid, starte das Spiel.':'Der Gastgeber startet gleich das Spiel.')+'</p>'
     +(host?'<button class="hbtn main" id="mp-start"><b>Spiel starten</b><small>'+(mpKind==='duel'?'1 gegen 1':mpKind==='coop'?'2 gegen 2: ihr gegen zwei KIs':'2 gegen 2: du + KI gegen Freund + KI')+', Bauphase beginnt sofort</small></button>':'');
-  const sb=$('mp-start');if(sb)sb.addEventListener('click',()=>{if(!FACTIONS[mpFac])mpFac=pf;
-    const o2=mpRoom.peers().find(p=>!p.isMe&&p.kind==='viewer'),f2=o2&&o2.presence&&o2.presence.fac,gf=(f2&&FACTIONS[f2])?f2:'natur';const ks=Object.keys(FACTIONS).sort(()=>Math.random()-.5),A1=ks[0],A2=ks[1],fs=mpKind==='coop'?[mpFac,gf,A1,A2]:mpKind==='vs4'?[mpFac,A1,gf,A2]:null,gs=mpKind==='coop'?1:mpKind==='vs4'?2:1;
+  const sb=$('mp-start');if(sb)sb.addEventListener('click',()=>{if(!facOk(mpFac))mpFac=facOk(pfK())?pfK():'natur';
+    const o2=mpRoom.peers().find(p=>!p.isMe&&p.kind==='viewer'),f2=o2&&o2.presence&&o2.presence.fac,gf=(f2&&facOk(f2))?f2:'natur';const ks=Object.keys(FACTIONS).sort(()=>Math.random()-.5),mx=!!(parseMix(mpFac)||parseMix(gf)),A1=mx?randMix():ks[0],A2=mx?randMix():ks[1],fs=mpKind==='coop'?[mpFac,gf,A1,A2]:mpKind==='vs4'?[mpFac,A1,gf,A2]:null,gs=mpKind==='coop'?1:mpKind==='vs4'?2:1;
     mpBegin('host',mpFac,gf,undefined,mpDiff,mpMode,mpKind,fs,gs);
     mpRoom.emit('start',{df:mpDiff,md:mpMode,hf:mpFac,gf,o:Array.from(g.order),m:g.order.mix,k:mpKind,fs,gs}).catch(()=>{});});
 }
-document.addEventListener('click',ev=>{const bk=ev.target.closest&&ev.target.closest('[data-mpkind]');if(bk&&mpRoom&&mpRole==='host'){mpKind=bk.dataset.mpkind;renderMpGame(true,true);return;}const bm=ev.target.closest&&ev.target.closest('[data-mpmode]');if(bm&&mpRoom&&mpRole==='host'){mpMode=bm.dataset.mpmode;renderMpGame(true,true);return;}const bd=ev.target.closest&&ev.target.closest('[data-mpdiff]');if(bd&&mpRoom&&mpRole==='host'){mpDiff=bd.dataset.mpdiff;renderMpGame(true,true);return;}const b=ev.target.closest&&ev.target.closest('[data-mpfac]');if(!b||!mpRoom)return;mpFac=b.dataset.mpfac;mpRoom.presence({fac:mpFac,nm:pname()}).catch(()=>{});renderMpGame(true,mpRole==='host');});
+document.addEventListener('click',ev=>{const bk=ev.target.closest&&ev.target.closest('[data-mpkind]');if(bk&&mpRoom&&mpRole==='host'){mpKind=bk.dataset.mpkind;renderMpGame(true,true);return;}const bm=ev.target.closest&&ev.target.closest('[data-mpmode]');if(bm&&mpRoom&&mpRole==='host'){mpMode=bm.dataset.mpmode;renderMpGame(true,true);return;}const bd=ev.target.closest&&ev.target.closest('[data-mpdiff]');if(bd&&mpRoom&&mpRole==='host'){mpDiff=bd.dataset.mpdiff;renderMpGame(true,true);return;}const b=ev.target.closest&&ev.target.closest('[data-mpfac]');if(!b||!mpRoom)return;mpFac=b.dataset.mpfac==='mix'?draftRoll():b.dataset.mpfac;mpRoom.presence({fac:mpFac,nm:pname()}).catch(()=>{});renderMpGame(true,mpRole==='host');});
 async function mpEnter(code,role){
-  mpClose();mpRole=role;mpCode=code;if(!mpFac)mpFac=pf;
+  mpClose();mpRole=role;mpCode=code;if(!mpFac)mpFac=pfK();
   let lib=null;try{lib=window.claude&&await window.claude.use('room');}catch(_){}
   if(!lib){mpSay('Die Netzwerk-Funktion steht hier nicht zur Verfügung. Öffne das Spiel in der Claude-App, eingeloggt, und beide müssen Zugriff auf die Seite haben (Teilen).','bad');return false;}
   mpSay('Trete Raum '+code+' bei …');
@@ -2793,7 +2860,7 @@ async function mpEnter(code,role){
   mpOff.push(r.on('ping',m=>{if(!m.isMe)r.emit('pong',{ts:m.data&&m.data.ts}).catch(()=>{});}));
   mpOff.push(r.on('pong',m=>{if(!m.isMe&&m.data&&m.data.ts){mpPing=Date.now()-m.data.ts;if(!mpGame)show();}}));
   mpOff.push(r.on('cmd',mpHostCmd));
-  mpOff.push(r.on('start',m=>{if(m.isMe||role!=='guest'||!m.data)return;const d=m.data,ord=(d.o||[]).slice();ord.mix=d.m||[];mpBegin('guest',FACTIONS[d.gf]?d.gf:mpFac,FACTIONS[d.hf]?d.hf:'natur',ord,d.df,d.md,d.k,d.fs,d.gs);}));
+  mpOff.push(r.on('start',m=>{if(m.isMe||role!=='guest'||!m.data)return;const d=m.data,ord=(d.o||[]).slice();ord.mix=d.m||[];mpBegin('guest',facOk(d.gf)?d.gf:(facOk(mpFac)?mpFac:'natur'),facOk(d.hf)?d.hf:'natur',ord,d.df,d.md,d.k,d.fs,d.gs);}));
   mpOff.push(r.on('snap',m=>{if(m.isMe||mpGame!=='guest'||!m.data)return;const d=m.data;let b=mpBuf[d.s];if(!b){mpBuf={};b=mpBuf[d.s]={n:d.n,p:[],c:0};}
     if(b.p[d.i]===undefined){b.p[d.i]=d.d;b.c++;}
     if(b.c===b.n&&d.s>mpApplied){mpApplied=d.s;try{mpApply(JSON.parse(b.p.join('')));}catch(e){}}}));
@@ -2875,7 +2942,7 @@ function showHome(){
     h='<div class="hero"><div class="logo">'+logo+'</div><h1>Squad TD</h1><div class="ver">Version '+VERSION+' · '+VNAME+'</div><p class="sub">Baue deine Armee, schicke Söldner, verteidige deinen König.</p><div class="hchips"><span>🏆 '+(sv.wins||0)+' Siege</span><span>⚔ beste Welle '+(sv.best?Math.max(0,...Object.values(sv.best)):0)+'</span><span>⚒ '+AR.fg+' Erz</span></div><div class="lvl"><b>'+pname()+' · Level '+LI.L+' · '+LI.title+'</b><div class="lvbar"><i style="width:'+(LI.need?Math.round(100*LI.rem/LI.need):100)+'%"></i></div><small>'+(LI.need?LI.rem+' / '+LI.need+' XP bis Level '+(LI.L+1):'Höchstes Level')+(nextFac()?' · Nächstes Volk: '+FACTIONS[nextFac()].name+' (Level '+FAC_LEVEL[nextFac()]+')':'')+'</small></div></div>'+nb+
       '<div class="sec">Spielen</div>'+
       (sv.tut?'':'<button class="hbtn daily" id="h-tut"><span class="dt"><b>Anleitung spielen · NEU</b><small>Geführte erste Partie in zwei Minuten, mit Belohnung</small></span></button>')+
-      '<button class="hbtn main play1" id="h-ai"><span class="pi"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span><span class="pt"><b>Gegen die KI</b><small>1 gegen 1 · Volk wählen · 15 Wellen oder Endlos</small></span></button>'+
+      '<button class="hbtn main play1" id="h-ai"><span class="pi"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span><span class="pt"><b>Gegen die KI</b><small>1 gegen 1 · Volk, Zufalls-Draft oder eigene Armee · 15 Wellen oder Endlos</small></span></button>'+
       '<button class="hbtn daily" id="h-daily"><span class="dt"><b>Tagesherausforderung'+(dok?' ✓':'')+'</b><small>'+FACTIONS[DD.pf].name+' gegen '+FACTIONS[DD.af].name+' · '+DD.mod.n+'</small><small>'+DD.mod.d+'</small><small class="dm">'+(dok?'Bestwert heute: '+db+' · ':'Heute noch offen · ')+'Serie: '+dailyStreak()+' Tage'+(dok?'':' · +60 Bonus-XP')+'</small></span></button>'+
       (sv.tut?'<button class="hbtn" id="h-tut" style="min-height:0;padding:8px 12px"><span class="dt"><b style="font-size:15px">Anleitung noch einmal spielen</b></span></button>':'')+'<div class="row2"><button class="hbtn tile" id="h-4">'+ic('<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6M10 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/>')+'<b>2 gegen 2</b><small>Mit KI-Partner</small></button>'+
       '<button class="hbtn tile" id="h-mp">'+ic('<path d="M5 5l9 9M19 5l-9 9M4 16l4 4M20 16l-4 4M14 14l2 2M10 14l-2 2"/>')+'<b>Mit Freund</b><small>1v1 oder 2v2 per Raumcode</small></button></div>'+
@@ -3013,6 +3080,8 @@ const ACH=[
  {id:'in',n:'Unbesiegbar',d:'Gewinne auf Unmöglich.',ic:'🐉',r:100,ok:A=>!!(A.c&&A.c.win&&A.c.diff==='insane')},
  {id:'du',n:'Duellant',d:'Gewinne ein Duell gegen einen Freund.',ic:'🤝',r:40,ok:A=>!!(A.c&&A.c.win&&(A.c.mode==='f1'||A.c.mode==='f2'))},
  {id:'t2',n:'Teamgeist',d:'Gewinne eine 2-gegen-2-Partie.',ic:'👥',r:40,ok:A=>!!(A.c&&A.c.win&&(A.c.mode==='m2'||A.c.mode==='f2'))},
+ {id:'mx1',n:'Bunte Mischung',d:'Gewinne mit einer Armee aus dem Zufalls-Draft.',ic:'🎲',r:40,ok:A=>!!(A.c&&A.c.win&&A.c.mx==='draft')||A.L.some(x=>x.win===1&&x.mx==='draft')},
+ {id:'mx2',n:'Maßgeschneidert',d:'Gewinne mit einer selbst zusammengestellten Armee.',ic:'🧩',r:40,ok:A=>!!(A.c&&A.c.win&&A.c.mx==='own')||A.L.some(x=>x.win===1&&x.mx==='own')},
  {id:'lv10',n:'Aufsteiger',d:'Erreiche Level 10.',ic:'📈',r:50,pr:A=>[A.lv,10]},
  {id:'lv25',n:'Meister',d:'Erreiche Level 25.',ic:'🏅',r:150,pr:A=>[A.lv,25]},
  {id:'tu',n:'Rekrut',d:'Schließe die Anleitung bei Feldwebel Schnauz ab.',ic:'🪖',r:15,ok:A=>A.sv.tut===1},
@@ -3022,16 +3091,16 @@ const ACH=[
 function achCtx(){
   const my=mpSwap?1:0,me=g.lanes[my],mode=matchMode();if(mode==='tut')return null;let st=null;try{st=matchStats();}catch(e){}
   const P=me.pl?me.pl[mpSwap?0:MEI]:me;
-  return{mode,win:g.winner===my,st,kf:me.kingHp/CFG.KING_HP,mines:me.mines||{gold:0,myth:0},sent:Object.values(me.sent||{}).reduce((a,b)=>a+(b|0),0),diff:g.insane?'insane':(g.diff||'normal'),hr:new Date().getHours(),wave:g.wave,dur:g._t0?(Date.now()-g._t0)/1000:0,fac:(P&&P.fac)||me.fac};
+  return{mode,win:g.winner===my,st,kf:me.kingHp/CFG.KING_HP,mines:me.mines||{gold:0,myth:0},sent:Object.values(me.sent||{}).reduce((a,b)=>a+(b|0),0),diff:g.insane?'insane':(g.diff||'normal'),hr:new Date().getHours(),wave:g.wave,dur:g._t0?(Date.now()-g._t0)/1000:0,fac:(P&&P.fac)||me.fac,mx:g.mixKind||null};
 }
 function achEnv(c){
   const sv=loadSave(),L=loadMatches();let run=0,br=0;L.forEach(x=>{if(x.win===1){run++;br=Math.max(br,run);}else run=0;});
   const best=sv.best||{},fw=sv.fw||{};
-  return{sv,L,c,run:br,bw:Math.max(0,...Object.values(best),0),ew:L.reduce((a,x)=>x.m==='endless'?Math.max(a,x.wave):a,0),streak:dailyStreak(),nF:Object.keys(best).filter(k=>best[k]>0&&FACTIONS[k]).length,nFW:Object.keys(fw).filter(k=>fw[k]>0&&FACTIONS[k]).length,lv:lvInfo(sv.xp).L};
+  return{sv,L,c,run:br,bw:Math.max(0,...Object.values(best),0),ew:L.reduce((a,x)=>x.m==='endless'?Math.max(a,x.wave):a,0),streak:dailyStreak(),nF:Object.keys(best).filter(k=>best[k]>0&&FACTIONS[k]&&k!=='mix').length,nFW:Object.keys(fw).filter(k=>fw[k]>0&&FACTIONS[k]&&k!=='mix').length,lv:lvInfo(sv.xp).L};
 }
 function achDone(a,A){const u=A.sv.ach&&A.sv.ach[a.id];if(u)return true;if(a.ok)return !!a.ok(A);if(a.pr){const p=a.pr(A);return p[0]>=p[1];}return false;}
 function achCheck(c){
-  if(c&&c.win&&c.mode!=='tut'){const sv0=loadSave();sv0.fw=sv0.fw||{};if(c.fac){sv0.fw[c.fac]=(sv0.fw[c.fac]||0)+1;storeSave(sv0);}}
+  if(c&&c.win&&c.mode!=='tut'){const sv0=loadSave();sv0.fw=sv0.fw||{};if(c.fac&&c.fac!=='mix'){sv0.fw[c.fac]=(sv0.fw[c.fac]||0)+1;storeSave(sv0);}}
   const A=achEnv(c),sv=A.sv;sv.ach=sv.ach||{};const got=[];
   ACH.forEach(a=>{if(!sv.ach[a.id]&&achDone(a,A)){sv.ach[a.id]=Date.now();got.push(a);}});
   if(got.length){const ar=arsGet();ar.fg+=got.reduce((x,a)=>x+a.r,0);sv.ars=ar;storeSave(sv);}
