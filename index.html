@@ -119,6 +119,10 @@ h1{margin:0;font-family:var(--font-display);font-size:22px;letter-spacing:.04em;
 @keyframes bigp{from{transform:scale(1)}to{transform:scale(1.14)}}
 .toast{position:absolute;left:8px;right:8px;bottom:6px;background:rgba(14,25,35,.92);border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:14px;line-height:1.2;text-align:center;pointer-events:none}
 .toast.err{border-color:var(--bad);color:#ffb3ad}
+#emb{position:absolute;right:6px;top:6px;z-index:6;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:rgba(14,25,35,.85);font-size:18px;line-height:1;padding:0}#emb:disabled{opacity:.45}
+#emp{position:absolute;right:6px;top:50px;z-index:7;display:grid;grid-template-columns:repeat(2,1fr);gap:6px;width:min(300px,calc(100% - 12px));background:rgba(14,25,35,.97);border:1.5px solid var(--gold);border-radius:12px;padding:8px}
+#emp button{min-height:44px;border:1.5px solid var(--line);border-radius:9px;background:var(--panel-2,#16263a);color:var(--fg);font-size:14px;font-weight:700;padding:4px 6px;line-height:1.15}#emp button.off{grid-column:1/-1;min-height:36px;font-weight:500;font-size:13px;color:var(--muted)}
+#emt{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:8;max-width:calc(100% - 100px);background:rgba(8,14,22,.94);border:1.5px solid var(--gold);border-radius:14px;padding:6px 12px;font-size:15px;font-weight:700;text-align:center;pointer-events:none;animation:emin .25s ease-out}@keyframes emin{from{opacity:0;transform:translateX(-50%) translateY(-8px)}to{opacity:1;transform:translateX(-50%)}}
 .over{position:absolute;inset:0;background:rgba(14,25,35,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px}
 .ost{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(320px,92%)}
 .ost div{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:8px;padding:5px 8px;text-align:left;animation:ostIn .45s both;min-width:0}
@@ -324,6 +328,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
       <div id="cards" hidden></div>
       <div id="kskills" hidden><button id="ksb" type="button">⚡ Blitz</button><button id="ksp" type="button">✚ Trank</button></div>
       <div class="toast" id="msg" hidden></div>
+      <button id="emb" type="button" hidden aria-label="Schnell-Nachricht an den Freund">💬</button><div id="emp" hidden></div><div id="emt" hidden></div>
       <div class="over" id="over" hidden>
         <canvas id="opose" width="256" height="256" style="width:128px;height:128px" hidden></canvas><h2 id="ot"></h2><p id="os"></p><div class="ost" id="ostats" hidden></div>
         <button class="go" id="again" style="min-width:200px">Neue Partie</button>
@@ -346,7 +351,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.114</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.115</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -2432,6 +2437,7 @@ function buildModals(){
 
 function ui(){
   const me=g.lanes[0],ai=g.lanes[1],build=g.phase==='build';
+  {const eb=$('emb');if(eb){const on=!!(mpGame&&g.phase!=='over');if(eb.hidden===on)eb.hidden=!on;if(!on){const ep=$('emp');if(ep&&!ep.hidden)ep.hidden=true;}}}
   {const vb=$('viewbtn');if(vb){vb.hidden=!g.m4;vb.textContent=VIEW===0?'Gegner-Team ansehen':'Mein Team ansehen';}}
   {const cd=$('cards');if(cd){const C=g.cards,on=!!(C&&C.pick==null&&g.phase==='build');cd.hidden=!on;if(on){const key=C.opts.join();if(cd.dataset.k!==key){cd.dataset.k=key;cd.innerHTML=(C.m===2?'<h3>HÄNDLER-KARAWANE</h3><p>Einzigartige Söldner, nur hier zu haben · noch ':C.m?'<h3>HÄNDLER</h3><p>Kaufe ein Angebot oder zieh weiter · noch ':'<h3>BOSS BESIEGT!</h3><p>Wähle eine Belohnung · noch ')+'<b id="cdt"></b></p>'+C.opts.map((id,i)=>{const c=CARD_BY[id];return '<button class="cd" data-i="'+i+'"><b>'+c.n+'</b><span>'+c.d(g)+'</span><em>'+(c.cost?c.cost(g)+' Gold':c.tag)+'</em></button>';}).join('')+(C.m?'<button class="cd" data-i="-1"><b>Weiterziehen</b><span>Nichts kaufen</span><em>kostenlos</em></button>':'');cd.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const ci=+b.dataset.i,cc=ci>=0?CARD_BY[C.opts[ci]]:null,LP1=g.lanes[0],PP=LP1.pl?LP1.pl[0]:LP1;if(cc&&cc.cost&&PP.gold<cc.cost(g)){msg('Nicht genug Gold.',true);return;}if(cc&&cc.merc&&!mercSpot(g,0,0,cc.merc)){msg('Kein freier Platz auf deinem Feld. Verkaufe erst eine Einheit.',true);return;}pickCard(g,0,ci);ui();};});}const te=$('cdt');if(te)te.textContent=Math.ceil(C.t)+' s';}else cd.dataset.k='';}}
   if(g.cardMsg){msg(g.cardMsg,false,4500);g.cardMsg=null;}
@@ -2497,7 +2503,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-150)));}catch(_){}
 }
 
-const VERSION='2.114',VNAME='Wochen-Challenge';
+const VERSION='2.115',VNAME='Emotes';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2657,6 +2663,7 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.115 · Emotes',['Neu im Freunde-Duell (1 gegen 1, 2 gegen 2 mit und gegen Freund): Schnell-Nachrichten. Tippe oben rechts auf 💬 und wähle zum Beispiel „Gut gespielt!“, „Wow!“ oder „Brauche Hilfe!“.','Dein Freund sieht die Nachricht mit deinem Namen kurz oben im Spielfeld. Zwischen zwei Nachrichten liegen 2,5 Sekunden Pause.','Im Emote-Fenster kannst du Nachrichten vom Freund ausblenden. Die Einstellung bleibt gespeichert.']],
  ['2.114 · Wochen-Challenge',['Neu im Hauptmenü: Wochen-Challenge. Jede Kalenderwoche gilt für alle Spieler dieselbe Mischarmee gegen dieselbe Gegner-Armee, mit einer festen Sonderregel auf Schwer.','Spiele so oft du willst, dein bester Versuch zählt (Welle mal 10, Sieg +60, dazu König-Leben). Die Woche wechselt am Montag.','Erster Abschluss pro Woche: +100 Bonus-XP und +50 Erz. Dazu eine Wochen-Serie und der Erfolg Wochen-Champion.','Die Wochen-Challenge ist im Spielstand-Code enthalten und erscheint in der Statistik als eigene Spielart.']],
  ['2.113 · Mischarmee',['Neu bei „Gegen die KI“ und „2 gegen 2“: Zufalls-Draft. Für jede Rolle wird ein Volk gewürfelt, zweimal darfst du neu würfeln.','Neu: Eigene Armee. Wähle je Rolle die Einheit eines beliebigen freigeschalteten Volkes. Deine letzte Armee wird gespeichert.','Jede Einheit behält die Kraft ihres Volkes. Die KI bekommt ebenfalls eine gewürfelte Armee.','Auch im Freunde-Duell (1 gegen 1, 2 gegen 2): Knopf „Mischarmee“ bei „Dein Volk“.','Zwei neue Erfolge: Bunte Mischung und Maßgeschneidert. Balancing: Mischarmeen liegen im Schnitt gleichauf mit den Völkern.']],
  ['2.112 · Erfolge',['31 Erfolge mit Erz-Belohnung (10 bis 150 Erz): vom ersten Sieg über Siegesserien, Endlos-Wellen, alle Völker spielen und gewinnen bis zu „Makellos“ (König ohne Schaden), „Auf Messers Schneide“ und „Unbesiegbar“ (Unmöglich gewonnen)','Neu im Hauptmenü: „Erfolge“ mit Fortschrittsbalken bei den zählbaren Zielen. Freigeschaltete stehen oben mit goldenem Rahmen','Neue Erfolge erscheinen am Ende der Partie im Ergebnistext; schon erreichte Ziele werden beim Öffnen der Liste nachträglich gutgeschrieben','Auch die Anleitung gibt jetzt den Erfolg „Rekrut“']],
@@ -2851,7 +2858,7 @@ function mpBegin(role,myFac,oppFac,order,dif,md,kind,fs,gs){CFG.ENDLESS=md==='en
   $('home').hidden=true;$('pick').hidden=true;$('play').hidden=false;$('over').hidden=true;
   document.body.classList.add('playing');autoMerc=null;
   if(M){mode4=true;VIEW=0;g=newGame4(fs,dif||'hard');}else{mode4=false;g=newGame(myFac,oppFac,dif||'hard');}
-  g.mixKind=pf==='mix'?'mp':null;g.cardsOn=true;mpMsgN=0;
+  g.mixKind=pf==='mix'?'mp':null;emLast=0;emRecv=0;g.cardsOn=true;mpMsgN=0;
   mpSwap=role==='guest'&&mpKind!=='coop';MEI=(role==='guest'&&mpKind==='coop')?1:0;
   BUILD[1].x=CFG.KING_X;BUILD[0].x=MEI?336:24;BUILD[2].x=M?(MEI?256:104):154;
   if(role==='guest'&&order){CUR_ORDER=order;g.order=order;}
@@ -2860,6 +2867,15 @@ function mpBegin(role,myFac,oppFac,order,dif,md,kind,fs,gs){CFG.ENDLESS=md==='en
   closeModals();msg(mpKind==='coop'?'Team-Spiel gestartet. Du und dein Freund gegen zwei KIs.':mpKind==='vs4'?'2 gegen 2 gestartet. Du + KI gegen deinen Freund + KI.':(role==='host'?'Duell gestartet. Du bist West.':'Duell gestartet. Du spielst gegen deinen Freund.'));
   fit();ui();
 }
+const EMOTES=['👍 Gut gespielt!','😄 Danke!','😮 Wow!','😅 Oha …','🔥 Los geht’s!','🤝 Nochmal?','⏳ Gleich bereit','🛡 Brauche Hilfe!'];
+let emLast=0,emRecv=0,emTimer=0;
+function emShow(txt){const t=$('emt');if(!t)return;t.textContent=txt;t.hidden=false;t.style.animation='none';void t.offsetWidth;t.style.animation='';clearTimeout(emTimer);emTimer=setTimeout(()=>{t.hidden=true;},3200);}
+function emSend(i){if(!mpGame||!mpRoom||!(i>=0&&i<EMOTES.length))return false;const now=Date.now();if(now-emLast<2500)return false;emLast=now;mpRoom.emit('emote',{i}).catch(()=>{});emShow('Du: '+EMOTES[i]);emPanel(false);const b=$('emb');if(b){b.disabled=true;setTimeout(()=>{b.disabled=false;},2500);}return true;}
+function emRecvMsg(d){if(!mpGame)return;const i=d&&d.i|0;if(!(i>=0&&i<EMOTES.length))return;const now=Date.now();if(now-emRecv<1200)return;emRecv=now;if(loadSave().emOff)return;emShow(FRN()+': '+EMOTES[i]);}
+function emPanel(on){const p=$('emp');if(!p)return;if(on===undefined)on=p.hidden;if(!on){p.hidden=true;return;}const off=!!loadSave().emOff;
+  p.innerHTML=EMOTES.map((t,i)=>'<button type="button" data-em="'+i+'">'+t+'</button>').join('')+'<button type="button" class="off" data-em="off">'+(off?'🔊 Nachrichten vom Freund anzeigen':'🔇 Nachrichten vom Freund ausblenden')+'</button>';p.hidden=false;}
+{const eb=$('emb'),ep=$('emp');if(eb)eb.addEventListener('click',()=>{emPanel();});
+ if(ep)ep.addEventListener('click',e=>{const b=e.target.closest('[data-em]');if(!b)return;const v=b.dataset.em;if(v==='off'){const sv=loadSave();if(sv.emOff)delete sv.emOff;else sv.emOff=1;storeSave(sv);emPanel(false);msg(sv.emOff?'Nachrichten vom Freund sind aus.':'Nachrichten vom Freund sind an.');}else if(!emSend(+v))msg('Kurz warten, dann geht die nächste Nachricht.',false,1200);});}
 function mpExit(){document.body.classList.remove('playing');mpClose();mpGame=null;mpReady=[false,false];homeView='menu';showHome();}
 function renderMpGame(show,host){
   const bx=$('mpgame');if(!bx)return;bx.hidden=!show;if(!show)return;
@@ -2889,6 +2905,7 @@ async function mpEnter(code,role){
   mpOff.push(r.on('ping',m=>{if(!m.isMe)r.emit('pong',{ts:m.data&&m.data.ts}).catch(()=>{});}));
   mpOff.push(r.on('pong',m=>{if(!m.isMe&&m.data&&m.data.ts){mpPing=Date.now()-m.data.ts;if(!mpGame)show();}}));
   mpOff.push(r.on('cmd',mpHostCmd));
+  mpOff.push(r.on('emote',m=>{if(!m.isMe)emRecvMsg(m.data);}));
   mpOff.push(r.on('start',m=>{if(m.isMe||role!=='guest'||!m.data)return;const d=m.data,ord=(d.o||[]).slice();ord.mix=d.m||[];mpBegin('guest',facOk(d.gf)?d.gf:(facOk(mpFac)?mpFac:'natur'),facOk(d.hf)?d.hf:'natur',ord,d.df,d.md,d.k,d.fs,d.gs);}));
   mpOff.push(r.on('snap',m=>{if(m.isMe||mpGame!=='guest'||!m.data)return;const d=m.data;let b=mpBuf[d.s];if(!b){mpBuf={};b=mpBuf[d.s]={n:d.n,p:[],c:0};}
     if(b.p[d.i]===undefined){b.p[d.i]=d.d;b.c++;}
