@@ -351,7 +351,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.115</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.116</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -766,10 +766,25 @@ function makeOrder(){const fixed={5:'boss',10:'bossplit',15:'urboss'},early=['sw
    if(w>=7&&Math.random()<(w>15?0.5:0.4)){const p3=P.filter(x=>x!==k&&x!==a2&&x!=='tanky');m.push(p3[Math.floor(Math.random()*p3.length)]);}}
   mix.push(m);}
  o.mix=mix;return o;}
+/* Wellen-Eigenschaften: pro Welle (ab 3, nie Boss, nie zwei hintereinander) feste Zusatzregel fuer beide Seiten, aus der Wellenfolge abgeleitet (Host und Gast sehen dasselbe) */
+const WMODS={
+ eilig:{n:'Eilig',s:'Gegner +30% Tempo',sp:1.3},
+ zaeh:{n:'Zäh',s:'Gegner +25% Leben, +20% Kopfgeld',hp:1.25,bo:1.2},
+ wuetend:{n:'Wütend',s:'Gegner +25% Schaden, −10% Leben',dm:1.25,hp:.9},
+ schwarm:{n:'Überzahl',s:'+40% Gegner, jeder −25% Leben',nm:1.4,hp:.75},
+ regen:{n:'Regenerierend',s:'Gegner heilen 1,2% Leben pro Sekunde',rg:.012},
+ beute:{n:'Beutezug',s:'+50% Kopfgeld, Gegner +15% Leben',bo:1.5,hp:1.15},
+ matt:{n:'Erschöpft',s:'Gegner −25% Leben, −15% Tempo',hp:.75,sp:.85},
+ elite:{n:'Elite',s:'30% weniger Gegner, dafür +45% Leben und +20% Schaden',nm:.7,hp:1.45,dm:1.2}
+};
+const WMOD_IDS=Object.keys(WMODS);let WM_ON=true;
+function wmHash(w){const key=CUR_ORDER.join(',');let h=2166136261;for(let i=0;i<key.length;i++){h^=key.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}h=(h^Math.imul(w+1,2654435761))>>>0;h=Math.imul(h^(h>>>15),2246822519)>>>0;h=Math.imul(h^(h>>>13),3266489917)>>>0;return(h^(h>>>16))>>>0;}
+function waveModRaw(w){if(w<3||w>15)return null;const kind=CUR_ORDER[w-1];if(!kind||kind==='boss'||kind==='bossplit'||kind==='urboss')return null;const h=wmHash(w);if(h%100>=38)return null;return WMOD_IDS[(h>>>8)%WMOD_IDS.length];}
+function waveMod(w){if(!WM_ON)return null;const m=waveModRaw(w);if(!m)return null;if(w>3&&waveModRaw(w-1))return null;return m;}
 function waveInfo(w){const kind=CUR_ORDER[w-1];if(!kind)return null;const k=KINDS[kind];let n=(k.n===1||k.fixed)?k.n:(w>15?Math.round(k.n*0.9+4+(w-15)/4):k.n+Math.floor(w/3));if(w>15&&(kind==='boss'||kind==='urboss'))n=1+Math.floor((w-10)/12);const mk=(CUR_ORDER.mix&&CUR_ORDER.mix[w-1])||[];
  if(mk.length&&k.n!==1)n=Math.max(2,Math.round(n*(mk.length>1?0.55:0.7)));
  const mix=mk.map((m,i)=>({kind:m,n:Math.max(2,Math.round(KINDS[m].n*0.4+(w>15?(w-15)/6+3:w/6)))}));
- return{kind,name:k.name,n,mix,boss:kind==='boss'||kind==='bossplit'||kind==='urboss'};}
+ return{kind,name:k.name,n,mix,mod:waveMod(w),boss:kind==='boss'||kind==='bossplit'||kind==='urboss'};}
 function unitAt(lane,cx,cy){return lane.units.find(u=>!u.bs&&u.cx===cx&&u.cy===cy);}
 function place(g,l,cx,cy,type){
  const lane=LP(g,l),d=LU(lane,type);
@@ -927,9 +942,11 @@ function startFight(g){g.lanes.forEach(l=>{l.scr=0;});g.lanes.forEach(l=>l.units
  g.lanes.forEach(lane=>{
   lane.enemies=[];const HH=lane.pl?2:1;let i=0;
   const LVv=lane.units.reduce((q,u)=>q+(u.paid||0)*(1+0.8*(gbonus(u,'w')+gbonus(u,'a')+gbonus(u,'s')+gbonus(u,'g'))),0)/(lane.pl?2:1),ad=g.diff==='easy'?1:Math.min(2.2,Math.max(1,LVv/(150+42*g.wave))),hpL=hpM*ad,dmL=dmM*(1+0.4*(ad-1));lane.adapt=ad;const BF=info.boss?BOSS_F*(info.kind==='urboss'?0.85:1):1;
+  const wm=info.mod&&WMODS[info.mod]||null,NN=wm&&wm.nm?Math.max(1,Math.round(info.n*wm.nm)):info.n;
   for(let h=0;h<HH;h++){const st=lane.enemies.length;i=0;
-   for(let j=0;j<info.n;j++){if(info.kind==='bossplit'){const e=mkSplit(0,hpL*BF,dmL*(BF+0.1),30+j*60,-10-j*30);lane.enemies.push(e);}else lane.enemies.push(mkEnemy(k,hpL*BF,dmL*(BF<1?BF+0.1:1),i++,false,info.kind));}
-   for(const m of info.mix||[])for(let j=0;j<m.n;j++)lane.enemies.push(mkEnemy(KINDS[m.kind],hpL,dmL,i++,false,m.kind));
+   for(let j=0;j<NN;j++){if(info.kind==='bossplit'){const e=mkSplit(0,hpL*BF,dmL*(BF+0.1),30+j*60,-10-j*30);lane.enemies.push(e);}else lane.enemies.push(mkEnemy(k,hpL*BF,dmL*(BF<1?BF+0.1:1),i++,false,info.kind));}
+   for(const m of info.mix||[])for(let j=0;j<(wm&&wm.nm?Math.max(1,Math.round(m.n*wm.nm)):m.n);j++)lane.enemies.push(mkEnemy(KINDS[m.kind],hpL,dmL,i++,false,m.kind));
+   if(wm)for(let q=st;q<lane.enemies.length;q++){const e=lane.enemies[q];if(wm.hp){e.hp*=wm.hp;e.maxhp*=wm.hp;}if(wm.dm)e.dmg*=wm.dm;if(wm.sp)e.spd*=wm.sp;if(wm.bo)e.bounty*=wm.bo;if(wm.rg)e.regen=Math.max(e.regen||0,wm.rg);}
    if(lane.pl)for(let q=st;q<lane.enemies.length;q++){const e=lane.enemies[q];e.own=h;e.x=h*180+14+Math.max(0,Math.min(1,(e.x-14)/(CFG.LANE_W-28)))*152;}
   }
   if(lane.pl){lane.pendingIn.forEach((t,qi)=>{const e=mkEnemy(MERCS[t],1,1,qi,true,t);e.snd=lane.pendS[qi]||0;e.own=Math.random()<.5?0:1;e.x=e.own*180+14+Math.random()*152;lane.enemies.push(e);});lane.pendS=[];}
@@ -1696,7 +1713,7 @@ function typeTable(){
   h+='<div class="dxh">Deine Einheiten ('+FACTIONS[pf].name+')</div><div class="tw"><table><thead><tr><th>Einheit</th><th>Angriff</th><th>Rüstung</th></tr></thead><tbody>'+rolesOf(pf).map(r=>{const d=FACTIONS[pf].units[r];return '<tr><td>'+d.name+'</td><td>'+AT_N[d.at]+'</td><td>'+AR_N[d.ar]+'</td></tr>';}).join('')+'</tbody></table></div>';
   return h;
 }
-function waveText(x){return x.name+' ×'+x.n+(x.mix||[]).map(m=>' + '+KINDS[m.kind].name+' ×'+m.n).join('');}
+function waveText(x){const nn=x.mod&&WMODS[x.mod]&&WMODS[x.mod].nm?Math.max(1,Math.round(x.n*WMODS[x.mod].nm)):x.n;return x.name+' ×'+nn+(x.mix||[]).map(m=>' + '+KINDS[m.kind].name+' ×'+(x.mod&&WMODS[x.mod]&&WMODS[x.mod].nm?Math.max(1,Math.round(m.n*WMODS[x.mod].nm)):m.n)).join('')+(x.mod&&WMODS[x.mod]?' · '+WMODS[x.mod].n:'');}
 function arText(x){const a=[x.kind].concat((x.mix||[]).map(m=>m.kind)).map(k=>AR_N[KINDS[k].ar]);return a.filter((v,i)=>a.indexOf(v)===i).join('/');}
 function waveList(kind){const a=CUR_ORDER.slice(0,15).map((k,i)=>k===kind?i+1:0).filter(Boolean);if(CUR_ORDER.slice(15).includes(kind))a.push('16+');return a.join(', ')||'–';}
 function dxStats(d,extra){
@@ -2237,7 +2254,7 @@ const TABS=[['game','Spiel'],['waves','Wellen'],['stats','Einheiten'],['dex','Le
 function halfName(l,h){const k=mpGame?mpKind:'';if(l===0)return h===MEI?pname().toUpperCase():(k==='coop'?FRN().toUpperCase():'PARTNER (KI)');if(k==='vs4')return h===0?FRN().toUpperCase():'KI';return h===0?'KI A':'KI B';}
 function LOX(l){return g&&g.m4?(l-VIEW)*CFG.LANE_W:l*(CFG.LANE_W+RV);}
 function aiAll(g){aiSlots(g).forEach(l=>aiBuy(g,l));}
-function reset(){if(mpGame){msg('Im Duell gibt es keinen Neustart.',true);return;}MEI=0;BUILD[0].x=24;autoMerc=null;CFG.ENDLESS=gmode==='endless';if(mode4){g=newGame4([pfK(),p2f,e1f,e2f],diff);VIEW=0;}else g=newGame(pfK(),af,diff);g.mixKind=pf==='mix'?MIXKIND:null;g.cardsOn=true;BUILD[1].x=CFG.KING_X;BUILD[2].x=mode4?104:154;if(DAILY&&!mode4)applyDaily(g,DAILY);aiAll(g);sel=null;page='build';openPanel=null;inspect=null;acc=0;$('over').hidden=true;msg('');closeModals();ui();}
+function reset(){if(mpGame){msg('Im Duell gibt es keinen Neustart.',true);return;}WM_ON=!loadSave().wmOff;MEI=0;BUILD[0].x=24;autoMerc=null;CFG.ENDLESS=gmode==='endless';if(mode4){g=newGame4([pfK(),p2f,e1f,e2f],diff);VIEW=0;}else g=newGame(pfK(),af,diff);g.mixKind=pf==='mix'?MIXKIND:null;g.cardsOn=true;BUILD[1].x=CFG.KING_X;BUILD[2].x=mode4?104:154;if(DAILY&&!mode4)applyDaily(g,DAILY);aiAll(g);sel=null;page='build';openPanel=null;inspect=null;acc=0;$('over').hidden=true;msg('');closeModals();ui();}
 function msg(t,err,ms){if(err){errAt=performance.now();Snd.sfx('err');}const m=$('msg');m.textContent=t||'';m.hidden=!t;m.className='toast'+(err?' err':'');clearTimeout(msgTimer);if(t)msgTimer=setTimeout(()=>{m.hidden=true;},ms||2500);}
 function countText(list){const c={};list.forEach(t=>c[t]=(c[t]||0)+1);return Object.keys(c).map(t=>c[t]+'× '+MERCS[t].name).join(', ');}
 function income(l){return CFG.BASE_INCOME+l.income;}
@@ -2356,7 +2373,7 @@ function goFight(force){
   if(mpGame==='guest'){if(!g.rdMine){g.rdMine=true;if(mpRoom)mpRoom.emit('cmd',{c:'ready',a:[]}).catch(()=>{});}msg('Bereit. Warte auf den Gegner …');ui();return;}
   if(mpGame==='host'){mpReady[0]=true;g.rdMine=true;if(force!==true&&!mpReady[1]){msg('Bereit. Warte auf den Gegner …');ui();return;}mpReady=[false,false];g.rdMine=false;}
   Snd.sfx(waveInfo(g.wave+1)&&waveInfo(g.wave+1).boss?'boss':'wave');
-  aiAll(g);startFight(g);{const wi=waveInfo(g.wave);if(wi&&QUOTES[wi.kind]&&(wi.boss||Math.random()<.5))msg(wi.name+': „'+quoteOf(wi.kind)+'“',false,wi.boss?4500:3000);}acc=0;prevKills=g.lanes[0].kills+g.lanes[1].kills;prevHp=[g.lanes[0].kingHp,g.lanes[1].kingHp];ui();
+  aiAll(g);startFight(g);{const wi=waveInfo(g.wave);if(wi&&QUOTES[wi.kind]&&(wi.boss||Math.random()<.5))msg(wi.name+': „'+quoteOf(wi.kind)+'“',false,wi.boss?4500:3000);if(wi&&wi.mod&&WMODS[wi.mod])msg('Wellen-Eigenschaft '+WMODS[wi.mod].n+': '+WMODS[wi.mod].s,false,3800);}acc=0;prevKills=g.lanes[0].kills+g.lanes[1].kills;prevHp=[g.lanes[0].kingHp,g.lanes[1].kingHp];ui();
 }
 
 function infoHtml(){
@@ -2503,7 +2520,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-150)));}catch(_){}
 }
 
-const VERSION='2.115',VNAME='Emotes';
+const VERSION='2.116',VNAME='Wellen-Eigenschaften';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2663,6 +2680,7 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.116 · Wellen-Eigenschaften',['Neu: Manche Wellen (ab Welle 3, nie Boss, nie zwei hintereinander) haben eine Zusatzregel: Eilig, Zäh, Wütend, Überzahl, Regenerierend, Beutezug, Erschöpft oder Elite.','Die Eigenschaft steht schon in der Bauphase in der Wellenansage (Feld, Kopfzeile und Stand) und wird beim Start der Welle noch einmal eingeblendet.','Sie gilt für beide Seiten gleich, in 1 gegen 1, 2 gegen 2 und im Freunde-Duell. Dort entscheidet der Gastgeber, ob sie an sind.','In den Einstellungen unter „Spiel“ lässt sich das abschalten. Die Anleitung bleibt ohne Eigenschaften. Balance-Test: kein messbarer Unterschied bei Leaks und Siegquote.']],
  ['2.115 · Emotes',['Neu im Freunde-Duell (1 gegen 1, 2 gegen 2 mit und gegen Freund): Schnell-Nachrichten. Tippe oben rechts auf 💬 und wähle zum Beispiel „Gut gespielt!“, „Wow!“ oder „Brauche Hilfe!“.','Dein Freund sieht die Nachricht mit deinem Namen kurz oben im Spielfeld. Zwischen zwei Nachrichten liegen 2,5 Sekunden Pause.','Im Emote-Fenster kannst du Nachrichten vom Freund ausblenden. Die Einstellung bleibt gespeichert.']],
  ['2.114 · Wochen-Challenge',['Neu im Hauptmenü: Wochen-Challenge. Jede Kalenderwoche gilt für alle Spieler dieselbe Mischarmee gegen dieselbe Gegner-Armee, mit einer festen Sonderregel auf Schwer.','Spiele so oft du willst, dein bester Versuch zählt (Welle mal 10, Sieg +60, dazu König-Leben). Die Woche wechselt am Montag.','Erster Abschluss pro Woche: +100 Bonus-XP und +50 Erz. Dazu eine Wochen-Serie und der Erfolg Wochen-Champion.','Die Wochen-Challenge ist im Spielstand-Code enthalten und erscheint in der Statistik als eigene Spielart.']],
  ['2.113 · Mischarmee',['Neu bei „Gegen die KI“ und „2 gegen 2“: Zufalls-Draft. Für jede Rolle wird ein Volk gewürfelt, zweimal darfst du neu würfeln.','Neu: Eigene Armee. Wähle je Rolle die Einheit eines beliebigen freigeschalteten Volkes. Deine letzte Armee wird gespeichert.','Jede Einheit behält die Kraft ihres Volkes. Die KI bekommt ebenfalls eine gewürfelte Armee.','Auch im Freunde-Duell (1 gegen 1, 2 gegen 2): Knopf „Mischarmee“ bei „Dein Volk“.','Zwei neue Erfolge: Bunte Mischung und Maßgeschneidert. Balancing: Mischarmeen liegen im Schnitt gleichauf mit den Völkern.']],
@@ -2824,7 +2842,7 @@ function mpApply(data){
   if(data.cd&&data.cd.cm2&&data.cd.cm2.n!==mpMsgN){mpMsgN=data.cd.cm2.n;g.cardMsg=data.cd.cm2.t;}
   if(pp!==g.phase){
     if(g.phase==='fight'){WXN=(g.wx&&!g.endless)?WEATHER[g.wx]:null;const wi=waveInfo(g.wave);Snd.sfx(wi&&wi.boss?'boss':'wave');page='build';openPanel=null;inspect=null;closeModals();acc=0;prevKills=g.lanes[0].kills+g.lanes[1].kills;prevHp=[g.lanes[0].kingHp,g.lanes[1].kingHp];
-      if(wi&&QUOTES[wi.kind]&&(wi.boss||Math.random()<.5))msg(wi.name+': „'+quoteOf(wi.kind)+'“',false,wi.boss?4500:3000);}
+      if(wi&&QUOTES[wi.kind]&&(wi.boss||Math.random()<.5))msg(wi.name+': „'+quoteOf(wi.kind)+'“',false,wi.boss?4500:3000);if(wi&&wi.mod&&WMODS[wi.mod])msg('Wellen-Eigenschaft '+WMODS[wi.mod].n+': '+WMODS[wi.mod].s,false,3800);}
     else if(g.phase==='build'&&pp==='fight'){incomeToast();msg('Welle '+g.wave+' überstanden. Kopfgeld: +'+g.lanes[0].kg+' Gold.'+(g.lanes[0].loot?' Beute durch Söldner: +'+g.lanes[0].loot+'.':'')+(g.lanes[0].lost?' Gold verloren an Söldner und Plünderer: −'+g.lanes[0].lost+'.':''));Snd.sfx('waveWin');}
     else if(g.phase==='over')showOver();
   }
@@ -2885,8 +2903,8 @@ function renderMpGame(show,host){
     +(host?'<button class="hbtn main" id="mp-start"><b>Spiel starten</b><small>'+(mpKind==='duel'?'1 gegen 1':mpKind==='coop'?'2 gegen 2: ihr gegen zwei KIs':'2 gegen 2: du + KI gegen Freund + KI')+', Bauphase beginnt sofort</small></button>':'');
   const sb=$('mp-start');if(sb)sb.addEventListener('click',()=>{if(!facOk(mpFac))mpFac=facOk(pfK())?pfK():'natur';
     const o2=mpRoom.peers().find(p=>!p.isMe&&p.kind==='viewer'),f2=o2&&o2.presence&&o2.presence.fac,gf=(f2&&facOk(f2))?f2:'natur';const ks=Object.keys(FACTIONS).sort(()=>Math.random()-.5),mx=!!(parseMix(mpFac)||parseMix(gf)),A1=mx?randMix():ks[0],A2=mx?randMix():ks[1],fs=mpKind==='coop'?[mpFac,gf,A1,A2]:mpKind==='vs4'?[mpFac,A1,gf,A2]:null,gs=mpKind==='coop'?1:mpKind==='vs4'?2:1;
-    mpBegin('host',mpFac,gf,undefined,mpDiff,mpMode,mpKind,fs,gs);
-    mpRoom.emit('start',{df:mpDiff,md:mpMode,hf:mpFac,gf,o:Array.from(g.order),m:g.order.mix,k:mpKind,fs,gs}).catch(()=>{});});
+    WM_ON=!loadSave().wmOff;mpBegin('host',mpFac,gf,undefined,mpDiff,mpMode,mpKind,fs,gs);
+    mpRoom.emit('start',{wm:WM_ON?1:0,df:mpDiff,md:mpMode,hf:mpFac,gf,o:Array.from(g.order),m:g.order.mix,k:mpKind,fs,gs}).catch(()=>{});});
 }
 document.addEventListener('click',ev=>{const bk=ev.target.closest&&ev.target.closest('[data-mpkind]');if(bk&&mpRoom&&mpRole==='host'){mpKind=bk.dataset.mpkind;renderMpGame(true,true);return;}const bm=ev.target.closest&&ev.target.closest('[data-mpmode]');if(bm&&mpRoom&&mpRole==='host'){mpMode=bm.dataset.mpmode;renderMpGame(true,true);return;}const bd=ev.target.closest&&ev.target.closest('[data-mpdiff]');if(bd&&mpRoom&&mpRole==='host'){mpDiff=bd.dataset.mpdiff;renderMpGame(true,true);return;}const b=ev.target.closest&&ev.target.closest('[data-mpfac]');if(!b||!mpRoom)return;mpFac=b.dataset.mpfac==='mix'?draftRoll():b.dataset.mpfac;mpRoom.presence({fac:mpFac,nm:pname()}).catch(()=>{});renderMpGame(true,mpRole==='host');});
 async function mpEnter(code,role){
@@ -2906,7 +2924,7 @@ async function mpEnter(code,role){
   mpOff.push(r.on('pong',m=>{if(!m.isMe&&m.data&&m.data.ts){mpPing=Date.now()-m.data.ts;if(!mpGame)show();}}));
   mpOff.push(r.on('cmd',mpHostCmd));
   mpOff.push(r.on('emote',m=>{if(!m.isMe)emRecvMsg(m.data);}));
-  mpOff.push(r.on('start',m=>{if(m.isMe||role!=='guest'||!m.data)return;const d=m.data,ord=(d.o||[]).slice();ord.mix=d.m||[];mpBegin('guest',facOk(d.gf)?d.gf:(facOk(mpFac)?mpFac:'natur'),facOk(d.hf)?d.hf:'natur',ord,d.df,d.md,d.k,d.fs,d.gs);}));
+  mpOff.push(r.on('start',m=>{if(m.isMe||role!=='guest'||!m.data)return;const d=m.data,ord=(d.o||[]).slice();ord.mix=d.m||[];WM_ON=d.wm===undefined?false:!!d.wm;mpBegin('guest',facOk(d.gf)?d.gf:(facOk(mpFac)?mpFac:'natur'),facOk(d.hf)?d.hf:'natur',ord,d.df,d.md,d.k,d.fs,d.gs);}));
   mpOff.push(r.on('snap',m=>{if(m.isMe||mpGame!=='guest'||!m.data)return;const d=m.data;let b=mpBuf[d.s];if(!b){mpBuf={};b=mpBuf[d.s]={n:d.n,p:[],c:0};}
     if(b.p[d.i]===undefined){b.p[d.i]=d.d;b.c++;}
     if(b.c===b.n&&d.s>mpApplied){mpApplied=d.s;try{mpApply(JSON.parse(b.p.join('')));}catch(e){}}}));
@@ -3066,6 +3084,7 @@ function setHtml(){
   const tg=(id,on,txt)=>'<button class="chip" id="'+id+'">'+txt+': '+(on?'an':'aus')+'</button>';
   return '<div class="hv"><h2>Einstellungen</h2><div class="sset" style="display:flex;flex-direction:column;gap:10px">'+
    '<div class="sbox"><h3>Ton</h3><div class="srow">'+tg('set-music',Snd.on.music,'Musik')+tg('set-sfx',Snd.on.sfx,'Effekte')+(TTS_OK?tg('set-tts',ttsOn(),'Vorlesen (Anleitung)'):'')+'</div></div>'+
+   '<div class="sbox"><h3>Spiel</h3><div class="srow">'+tg('set-wm',!sv.wmOff,'Wellen-Eigenschaften')+'</div><p class="hint">Manche Wellen (ab Welle 3, nie Boss) haben eine Zusatzregel wie „Eilig“ oder „Elite“. Sie gilt für beide Seiten und steht in der Wellenansage. Gilt für neue Partien. Im Freunde-Duell entscheidet der Gastgeber.</p></div>'+
    '<div class="sbox"><h3>Spielstand sichern</h3><p class="hint">Dein Fortschritt (Level '+LI.L+', '+(sv.games||0)+' Partien, Arsenal, Skins) liegt nur in diesem Browser. Mit dem Code kannst du ihn sichern oder auf ein anderes Gerät oder eine andere Version des Spiels mitnehmen.</p>'+
    '<div class="srow"><button class="chip" id="set-exp">Code erstellen</button>'+(inFrame()?'':'<button class="chip" id="set-file">Als Datei speichern</button>')+'</div>'+
    '<textarea class="setta" id="set-out" readonly hidden></textarea><div class="srow" id="set-outrow" hidden><button class="chip" id="set-copy">Code kopieren</button></div><p class="hint" id="set-outmsg"></p></div>'+
@@ -3080,6 +3099,7 @@ function bindSet(){
   const refresh=()=>{homeView='set';showHome();};
   const t1=$$('set-music');if(t1)t1.onclick=()=>{Snd.toggle('music');refresh();};
   const t2=$$('set-sfx');if(t2)t2.onclick=()=>{Snd.toggle('sfx');Snd.sfx('coin');refresh();};
+  const t4=$$('set-wm');if(t4)t4.onclick=()=>{const sv=loadSave();if(sv.wmOff)delete sv.wmOff;else sv.wmOff=1;storeSave(sv);refresh();};
   const t3=$$('set-tts');if(t3)t3.onclick=()=>{const sv=loadSave();sv.tts=sv.tts===0?1:0;storeSave(sv);if(sv.tts===0)ttsStop();refresh();};
   let code='';
   const showCode=()=>{code=exportCode();const ta=$$('set-out');ta.value=code;ta.hidden=false;$$('set-outrow').hidden=false;ta.focus();ta.select();$$('set-outmsg').innerHTML='Code erstellt ('+code.length+' Zeichen). Kopiere ihn oder speichere ihn irgendwo sicher (Notizen, Nachricht an dich selbst).';};
@@ -3567,7 +3587,7 @@ function drawSpawnPreview(){
   let lines=[],head='',boss=false;
   if(g.endless){head=g.final?'FINALE':'ENDLOS';lines=[g.final?'Alle 4 Sekunden neue Gegner':'Alle 3 Sekunden neue Gegner'];}
   else if(g.relax){head='Welle 16';lines=['Letzte Bauphase','danach Finale'];}
-  else{const x=waveInfo(g.phase==='fight'?g.wave:g.wave+1);if(!x)return;boss=x.boss;head=(g.phase==='fight'?'Jetzt: Welle ':'Nächste Welle ')+(g.phase==='fight'?g.wave:g.wave+1);lines=[KINDS[x.kind].name+' ×'+x.n+' · '+AR_N[KINDS[x.kind].ar]+(KINDS[x.kind].air?' · Flug':'')].concat((x.mix||[]).map(m=>KINDS[m.kind].name+' ×'+m.n+' · '+AR_N[KINDS[m.kind].ar]+(KINDS[m.kind].air?' · Flug':'')));if(x.boss&&BOSS_AB[x.kind])lines.push(BOSS_AB[x.kind]);if(g.wx&&g.phase!=='fight')lines.push('Wetter: '+WEATHER[g.wx].n,WEATHER[g.wx].s);}
+  else{const x=waveInfo(g.phase==='fight'?g.wave:g.wave+1);if(!x)return;boss=x.boss;head=(g.phase==='fight'?'Jetzt: Welle ':'Nächste Welle ')+(g.phase==='fight'?g.wave:g.wave+1);lines=[KINDS[x.kind].name+' ×'+x.n+' · '+AR_N[KINDS[x.kind].ar]+(KINDS[x.kind].air?' · Flug':'')].concat((x.mix||[]).map(m=>KINDS[m.kind].name+' ×'+m.n+' · '+AR_N[KINDS[m.kind].ar]+(KINDS[m.kind].air?' · Flug':'')));if(x.boss&&BOSS_AB[x.kind])lines.push(BOSS_AB[x.kind]);if(x.mod&&WMODS[x.mod])lines.push('Eigenschaft: '+WMODS[x.mod].n,WMODS[x.mod].s);if(g.wx&&g.phase!=='fight')lines.push('Wetter: '+WEATHER[g.wx].n,WEATHER[g.wx].s);}
   const bh=14+lines.length*11;ctx.save();ctx.fillStyle='rgba(8,12,18,.62)';ctx.fillRect(4,26,CFG.LANE_W-8,bh);
   ctx.strokeStyle=boss?COL.gold:'rgba(255,255,255,.18)';ctx.lineWidth=1;ctx.strokeRect(4.5,26.5,CFG.LANE_W-9,bh-1);
   ctx.textAlign='left';ctx.font='700 9px Rajdhani,sans-serif';ctx.fillStyle=boss?COL.gold:'#fff';ctx.fillText(head+(boss?' · BOSS':''),9,37);
@@ -3701,7 +3721,7 @@ setInterval(tutTick,250);
 function startTutorial(){DAILY=null;mode4=false;mpClose();mpGame=null;pf='natur';af='bestien';diff='easy';gmode='w15';CFG.ENDLESS=false;
  $('home').hidden=true;$('pick').hidden=true;$('play').hidden=false;document.body.classList.add('playing');reset();fit();
  CUR_ORDER[0]='fast';CUR_ORDER[1]='normal';CUR_ORDER[2]='geist';if(CUR_ORDER.mix){CUR_ORDER.mix[0]=[];CUR_ORDER.mix[1]=[];CUR_ORDER.mix[2]=[];}
- g._tut=1;g.lanes[0].gold+=110;TUT={i:0,bn:{}};tutShow();}
+ g._tut=1;WM_ON=false;g.lanes[0].gold+=110;TUT={i:0,bn:{}};tutShow();}
 requestAnimationFrame(loop);
 })();
 </script>
