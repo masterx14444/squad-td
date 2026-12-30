@@ -258,12 +258,12 @@ tr.w td:first-child{color:var(--west);font-weight:700} tr.e td:first-child{color
 #pick .pkh{display:flex;flex-direction:column;gap:2px}#pick .pkc{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}#pick .pkl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 #pick .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#pick .seg.s2{grid-template-columns:1fr 1fr}#pick .seg button{min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg,#0d1520);color:var(--fg);font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;min-width:0}#pick #dpick button span{font-size:12px;letter-spacing:-.2px}#pick .seg button i{width:18px;height:4px;border-radius:2px;background:var(--dc,var(--line))}#pick .seg button small{font-size:11px;font-weight:500;color:var(--muted)}#pick .seg button[aria-pressed="true"]{border-color:var(--dc,var(--gold));background:var(--panel-2);box-shadow:0 0 0 1px var(--dc,var(--gold)) inset}#pick .seg.s2 button[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
 #pick .seg.s3{grid-template-columns:repeat(3,1fr)}#pick .seg.s3 button[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
-#mixbox{display:flex;flex-direction:column;gap:10px}#mixbox .mxh{font-size:14px;line-height:1.4;color:var(--fg);background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
-#mixbox .mxr{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
-#mixbox .mxr .mxi{width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.25);border-radius:10px;border:1.5px solid var(--fc,var(--line))}
-#mixbox .mxr b{display:block;font-size:15px;line-height:1.2}#mixbox .mxr small{display:block;font-size:12px;color:var(--muted);line-height:1.3}#mixbox .mxr .mxf{color:var(--fc,var(--muted))}
-#mixbox .mxp{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px}#mixbox .mxc{width:40px;height:40px;padding:0;border:1.5px solid var(--line);border-radius:9px;background:var(--bg,#0d1520);display:flex;align-items:center;justify-content:center}#mixbox .mxc[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;background:var(--panel-2)}
-#mixbox .mxb{display:flex;gap:8px;flex-wrap:wrap}#mixbox .mxb button{flex:1 1 140px;min-height:48px;height:auto;padding:8px 12px;line-height:1.15}
+#mixbox,.mxbx{display:flex;flex-direction:column;gap:10px}.mxbx .mxh{font-size:14px;line-height:1.4;color:var(--fg);background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.mxbx .mxr{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+.mxbx .mxr .mxi{width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.25);border-radius:10px;border:1.5px solid var(--fc,var(--line))}
+.mxbx .mxr b{display:block;font-size:15px;line-height:1.2}.mxbx .mxr small{display:block;font-size:12px;color:var(--muted);line-height:1.3}.mxbx .mxr .mxf{color:var(--fc,var(--muted))}
+.mxbx .mxp{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px}.mxbx .mxc{width:40px;height:40px;padding:0;border:1.5px solid var(--line);border-radius:9px;background:var(--bg,#0d1520);display:flex;align-items:center;justify-content:center}.mxbx .mxc[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;background:var(--panel-2)}
+.mxbx .mxb{display:flex;gap:8px;flex-wrap:wrap}.mxbx .mxb button{flex:1 1 140px;min-height:48px;height:auto;padding:8px 12px;line-height:1.15}
 #pick .pkd{font-size:13px;margin-top:6px;min-height:18px}#pick .pkv{margin-top:10px}#pick .facg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 #fcard{--fc:#e9b949;display:flex;flex-direction:column;gap:10px;border:2px solid var(--fc);border-radius:16px;padding:12px;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--fc) 22%,transparent),transparent 65%),var(--panel);box-shadow:0 0 18px color-mix(in srgb,var(--fc) 25%,transparent)}
 #fcard .fch{text-align:center}#fcard h3{margin:0;font-family:var(--font-display);font-size:28px;color:var(--fc)}#fcard .s{color:var(--fg);font-size:14px}
@@ -346,7 +346,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.113</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.114</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -1378,7 +1378,7 @@ function dailyStreak(){const d=loadDaily();return d.last===todayKey()||d.last===
 let DAILY=null;
 function loadDaily(){try{return JSON.parse(localStorage.getItem('squadtd-daily')||'{}')||{};}catch(e){return{};}}
 function storeDaily(o){try{localStorage.setItem('squadtd-daily',JSON.stringify(o));}catch(e){}}
-function applyDaily(g,D){const L=g.lanes[0];L.bf=L.bf||[];(D.mod.bf||[]).forEach(b=>L.bf.push({k:b.k,v:b.v,left:999}));if(D.mod.gold)L.gold+=D.mod.gold;if(D.mod.inc)L.income+=D.mod.inc;if(D.mod.dhp)g.dhp=D.mod.dhp;g.daily=D.key;}
+function applyDaily(g,D){const L=g.lanes[0];L.bf=L.bf||[];(D.mod.bf||[]).forEach(b=>L.bf.push({k:b.k,v:b.v,left:999}));if(D.mod.gold)L.gold+=D.mod.gold;if(D.mod.inc)L.income+=D.mod.inc;if(D.mod.dhp)g.dhp=D.mod.dhp;if(D.wk)g.weekly=D.key;else g.daily=D.key;}
 function startDaily(){const D=dailyDef();DAILY=D;mode4=false;mpClose();mpGame=null;pf=D.pf;af=D.af;diff=D.diff;gmode='w15';CFG.ENDLESS=false;
  $('home').hidden=true;$('pick').hidden=true;$('play').hidden=false;document.body.classList.add('playing');reset();fit();
  msg('Tagesherausforderung: '+D.mod.n+' – '+D.mod.d,false,6000);}
@@ -1387,19 +1387,46 @@ function dailyDone(g,w){if(!g.daily)return'';const dd=loadDaily(),sc=Math.round(
  if(dd.date!==g.daily){dd.streak=dd.last===yKey()?(dd.streak||0)+1:1;dd.date=g.daily;dd.last=g.daily;dd.best=rec;dd.done=1;bonus=60;}
  else{const b=dd.best||{win:0,wave:0,hp:0};if(rec.win>b.win||(rec.win===b.win&&(rec.wave>b.wave||(rec.wave===b.wave&&rec.hp>b.hp))))dd.best=rec;if(!dd.done){dd.done=1;bonus=60;}}
  storeDaily(dd);return {bonus,txt:' · Tagesherausforderung'+(bonus?' (+'+bonus+' Bonus-XP)':'')+' · Serie: '+dd.streak+' Tag'+(dd.streak===1?'':'e')};}
+/* ---------- Wochen-Challenge: pro Kalenderwoche dieselbe Mischarmee fuer alle ---------- */
+function weekInfo(d){d=d||new Date();const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=t.getUTCFullYear(),w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);return{key:y+'-W'+String(w).padStart(2,'0'),idx:Math.floor(t.getTime()/6048e5),w,y};}
+function weekDaysLeft(){const d=new Date(),day=d.getDay()||7;return 8-day;}
+function weeklyDef(wi){wi=wi||weekInfo();let h=0;for(const ch of 'wk'+wi.key)h=(h*131+ch.charCodeAt(0))>>>0;const R=()=>{h=(h*1664525+1013904223)>>>0;return h/4294967296;};
+ const spec=randMix(null,R),aispec=randMix(null,R),m=DMODS[Math.floor(R()*DMODS.length)];
+ return{key:wi.key,idx:wi.idx,w:wi.w,spec,pf:'mix',af:aispec,mod:m,diff:'hard',wk:1};}
+function weeklyRec(wi){const dd=loadDaily();return dd.wk&&dd.wk.key===(wi||weekInfo()).key?dd.wk:null;}
+function weeklyStreak(){const dd=loadDaily(),wi=weekInfo();return dd.wkLast===wi.idx||dd.wkLast===wi.idx-1?(dd.wkStreak||0):0;}
+function weekScore(g,w){const hp=Math.round(Math.max(0,g.lanes[0].kingHp));return Math.round(g.wave*10+(w===0?60:0)+hp/CFG.KING_HP*20);}
+function weeklyDone(g,w){if(!g.weekly)return null;const dd=loadDaily(),wi=weekInfo(),hp=Math.round(Math.max(0,g.lanes[0].kingHp)),sc=weekScore(g,w),rec={wave:g.wave,hp,win:w===0?1:0,sc};
+ let cur=dd.wk&&dd.wk.key===g.weekly?dd.wk:{key:g.weekly,tries:0,best:null,done:0},bonus=0,erz=0;cur.tries=(cur.tries||0)+1;const nb=!cur.best||sc>cur.best.sc;if(nb)cur.best=rec;
+ if(!cur.done){cur.done=1;bonus=100;erz=50;dd.wkStreak=dd.wkLast===wi.idx-1?(dd.wkStreak||0)+1:1;dd.wkLast=wi.idx;}
+ dd.wk=cur;storeDaily(dd);if(erz){const a=arsGet();a.fg+=erz;arsPut(a);}
+ return{bonus,txt:' · Wochen-Challenge: '+sc+' Punkte'+(nb&&cur.tries>1?' (neuer Wochen-Bestwert)':cur.tries>1?' (Bestwert '+cur.best.sc+')':'')+(bonus?' (+100 Bonus-XP, +50 Erz)':'')+' · Serie: '+(dd.wkStreak||1)+' Woche'+((dd.wkStreak||1)===1?'':'n')};}
+function startWeekly(){const W=weeklyDef();DAILY=W;mode4=false;mpClose();mpGame=null;setPMix(W.spec);pf='mix';MIXKIND='weekly';af=W.af;p2f=randMix();e1f=randMix();e2f=randMix();diff=W.diff;gmode='w15';CFG.ENDLESS=false;
+ $('home').hidden=true;$('pick').hidden=true;$('play').hidden=false;document.body.classList.add('playing');reset();fit();
+ msg('Wochen-Challenge: '+W.mod.n+' – '+W.mod.d,false,6000);}
+function weekHtml(){const W=weeklyDef(),R=weeklyRec(),st=weeklyStreak(),dl=weekDaysLeft();
+ const mx=mixList(W.spec),fs=[...new Set(mx.map(x=>x.fn))],as=[...new Set(mixList(W.af).map(x=>x.fn))];
+ return '<div class="hv"><h2>Wochen-Challenge · KW '+W.w+'</h2><p class="hint" style="margin-top:0">Für alle Spieler gilt diese Woche dieselbe Armee, derselbe Gegner und dieselbe Sonderregel. Spiele so oft du willst, dein bester Versuch zählt. Neue Woche ab Montag (noch '+dl+' Tag'+(dl===1?'':'e')+').</p>'
+  +'<div class="sg"><div><b>'+(R&&R.best?R.best.sc:'–')+'</b><small>Bestwert</small></div><div><b>'+(R?R.tries:0)+'</b><small>Versuche</small></div><div><b>'+st+'</b><small>Wochen-Serie</small></div></div>'
+  +'<div class="dxh">Sonderregel: '+W.mod.n+'</div><p class="hint" style="margin-top:0">'+W.mod.d+'. Schwierigkeit: Schwer, 15 Wellen.</p>'
+  +'<div class="dxh">Deine Armee ('+fs.length+' Völker)</div><div class="mxbx">'+mx.map(x=>mixRow(x)).join('')+'</div>'
+  +'<div class="dxh">Gegner-Armee</div><p class="hint" style="margin:0 0 10px">'+as.join(' · ')+'</p>'
+  +'<p class="hint">Erster Abschluss pro Woche: +100 Bonus-XP und +50 Erz. Punkte: Welle mal 10, Sieg +60, dazu bis zu 20 für das König-Leben.</p>'
+  +'<button class="go" id="wk-go" style="width:100%;min-height:52px">'+(R?'Noch einmal versuchen':'Challenge starten')+'</button></div>';}
 function chooseMix(spec,kind){
   if(!setPMix(spec))return;DAILY=null;pf='mix';MIXKIND=kind;
   af=randMix();p2f=randMix();e1f=randMix();e2f=randMix();
   if(kind==='draft')DRAFT.left=2;
   $('pick').hidden=true;$('play').hidden=false;document.body.classList.add('playing');reset();fit();
 }
+function mixRow(x,ctl){const c=FACC[x.f]||'#8affc8';return '<div class="mxr" style="--fc:'+c+'"><span class="mxi">'+unitImg(x.f,x.r,34)+'</span><div><b>'+x.u.name+'</b><small>'+(ROLE_NAME[x.r]||x.r)+' · '+x.u.cost+'g · <span class="mxf">'+x.fn+'</span></small><small>'+x.u.tag+'</small></div>'+(ctl||'')+'</div>';}
 function mixUnlocked(){const P=mixPool(facUnlocked);return P.length?P:['natur','elementar','mechanisch','schatten','bestien'];}
 function draftRoll(){const P=mixUnlocked();return randMix(k=>P.includes(k));}
 function custLoad(){const P=mixUnlocked(),sv=loadSave();let m=parseMix(sv.cust);if(!m||MIXR.some(r=>!P.includes(m[r]))){m={};MIXR.forEach(r=>{m[r]=P[Math.floor(Math.random()*P.length)];});}return m;}
 function buildMixUI(){
   const seg=$('pmode'),box=$('mixbox'),fw=$('fwrap');let mode='fac';
   const MODES=[['fac','Ein Volk','klassisch'],['draft','Zufalls-Draft','gewürfelt'],['own','Eigene Armee','selbst wählen']];
-  const unitRow=(x,ctl)=>{const c=FACC[x.f]||'#8affc8';return '<div class="mxr" style="--fc:'+c+'"><span class="mxi">'+unitImg(x.f,x.r,34)+'</span><div><b>'+x.u.name+'</b><small>'+(ROLE_NAME[x.r]||x.r)+' · '+x.u.cost+'g · <span class="mxf">'+x.fn+'</span></small><small>'+x.u.tag+'</small></div>'+(ctl||'')+'</div>';};
+  const unitRow=mixRow;
   const paint=()=>{
     seg.innerHTML=MODES.map(m=>'<button id="pm-'+m[0]+'" data-pm="'+m[0]+'" aria-pressed="'+(mode===m[0])+'"><span>'+m[1]+'</span><small>'+m[2]+'</small></button>').join('');
     fw.hidden=mode!=='fac';box.hidden=mode==='fac';
@@ -1430,7 +1457,7 @@ function buildPick(){
   p.innerHTML='<div class="pkh"><h2>Neue Partie</h2><p id="savetxt"></p></div>'
    +'<div class="pkc"><div class="pkl">Schwierigkeit</div><div class="seg" id="dpick"></div><div class="pkd" id="dpdesc"></div>'
    +'<div class="pkl" style="margin-top:10px">Spielende</div><div class="seg s2" id="mpick"></div></div>'
-   +'<h2 class="pkv">Wähle deine Armee</h2><div class="seg s3" id="pmode"></div><div id="fwrap"><div class="facg" id="fgrid"></div><div id="fcard"></div></div><div id="mixbox" hidden></div>';
+   +'<h2 class="pkv">Wähle deine Armee</h2><div class="seg s3" id="pmode"></div><div id="fwrap"><div class="facg" id="fgrid"></div><div id="fcard"></div></div><div id="mixbox" class="mxbx" hidden></div>';
   buildMixUI();
   const DD={easy:['#7bd88f','Entspannt: Gegner schwächer, die KI baut wenig aus.'],normal:['#e9b949','Faire Herausforderung für die meisten Spieler.'],hard:['#ff9a3c','Stärkere KI mit Wirtschaftsbonus.'],insane:['#ff5a4a','Die KI lässt nichts durch und spart nicht.']};
   const dsc=()=>{$('dpdesc').textContent=DD[diff][1];$('dpdesc').style.color=DD[diff][0];};
@@ -2451,6 +2478,7 @@ function logMatchV(){}
 function matchMode(){
   if(g._tut)return 'tut';
   if(mpGame)return g.m4?'f2':'f1';
+  if(g.weekly)return 'weekly';
   if(DAILY)return 'daily';
   if(g.endless||CFG.ENDLESS)return 'endless';
   return g.m4?'m2':'m1';
@@ -2469,7 +2497,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-150)));}catch(_){}
 }
 
-const VERSION='2.113',VNAME='Mischarmee';
+const VERSION='2.114',VNAME='Wochen-Challenge';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2629,6 +2657,7 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.114 · Wochen-Challenge',['Neu im Hauptmenü: Wochen-Challenge. Jede Kalenderwoche gilt für alle Spieler dieselbe Mischarmee gegen dieselbe Gegner-Armee, mit einer festen Sonderregel auf Schwer.','Spiele so oft du willst, dein bester Versuch zählt (Welle mal 10, Sieg +60, dazu König-Leben). Die Woche wechselt am Montag.','Erster Abschluss pro Woche: +100 Bonus-XP und +50 Erz. Dazu eine Wochen-Serie und der Erfolg Wochen-Champion.','Die Wochen-Challenge ist im Spielstand-Code enthalten und erscheint in der Statistik als eigene Spielart.']],
  ['2.113 · Mischarmee',['Neu bei „Gegen die KI“ und „2 gegen 2“: Zufalls-Draft. Für jede Rolle wird ein Volk gewürfelt, zweimal darfst du neu würfeln.','Neu: Eigene Armee. Wähle je Rolle die Einheit eines beliebigen freigeschalteten Volkes. Deine letzte Armee wird gespeichert.','Jede Einheit behält die Kraft ihres Volkes. Die KI bekommt ebenfalls eine gewürfelte Armee.','Auch im Freunde-Duell (1 gegen 1, 2 gegen 2): Knopf „Mischarmee“ bei „Dein Volk“.','Zwei neue Erfolge: Bunte Mischung und Maßgeschneidert. Balancing: Mischarmeen liegen im Schnitt gleichauf mit den Völkern.']],
  ['2.112 · Erfolge',['31 Erfolge mit Erz-Belohnung (10 bis 150 Erz): vom ersten Sieg über Siegesserien, Endlos-Wellen, alle Völker spielen und gewinnen bis zu „Makellos“ (König ohne Schaden), „Auf Messers Schneide“ und „Unbesiegbar“ (Unmöglich gewonnen)','Neu im Hauptmenü: „Erfolge“ mit Fortschrittsbalken bei den zählbaren Zielen. Freigeschaltete stehen oben mit goldenem Rahmen','Neue Erfolge erscheinen am Ende der Partie im Ergebnistext; schon erreichte Ziele werden beim Öffnen der Liste nachträglich gutgeschrieben','Auch die Anleitung gibt jetzt den Erfolg „Rekrut“']],
  ['2.111 · Statistik',['Die Statistik ist komplett neu: Siegquote, beste Serie, Spielzeit und eine Form-Leiste mit deinen letzten 20 Ergebnissen (grün = Sieg, rot = Niederlage)','Balken zeigen deine Siegquote pro Volk, gegen welche Gegner-Völker du gewinnst oder verlierst (mit Hinweis auf deinen härtesten Gegner) und wie du in den Spielarten abschneidest (1v1, 2v2, Tages-Challenge, Endlos, Freunde)','„Deine Stars“: Einheiten, die am häufigsten den meisten Schaden gemacht haben','Der Verlauf merkt sich jetzt bis zu 150 Partien mit Gegner, Spielart und Dauer; die Anleitung zählt nicht mit. Bei Duellen als Gast wird das Ergebnis jetzt richtig herum gezählt','Fix: Mehrere Menüseiten waren auf dem Handy ein paar Pixel zu breit und rechts abgeschnitten']],
@@ -2891,7 +2920,7 @@ function mpView(){
   '<div class="mpstat" id="mpstat" style="margin-top:10px"></div><div id="mpgame" hidden style="margin-top:10px"></div></div>';
 }
 
-const MODE_N={m1:'1 gegen 1',m2:'2 gegen 2',daily:'Tages-Challenge',endless:'Endlos',f1:'Duell (Freund)',f2:'2v2 (Freunde)'},MODE_S={m1:'1v1',m2:'2v2',daily:'Tag',endless:'Endlos',f1:'Duell',f2:'2v2 F.'};
+const MODE_N={m1:'1 gegen 1',m2:'2 gegen 2',daily:'Tages-Challenge',weekly:'Wochen-Challenge',endless:'Endlos',f1:'Duell (Freund)',f2:'2v2 (Freunde)'},MODE_S={m1:'1v1',m2:'2v2',daily:'Tag',weekly:'Woche',endless:'Endlos',f1:'Duell',f2:'2v2 F.'};
 function barRow(lab,n,w,extra){const pc=n?Math.round(100*w/n):0,col=pc>=60?'#4fbf7a':pc>=40?'#e9b949':'#e0644f';
   return '<div class="sbr"><span>'+lab+'</span><i><b style="width:'+Math.max(3,pc)+'%;background:'+col+'"></b></i><em>'+pc+' % · '+n+(extra||'')+'</em></div>';}
 function fmtDur(sec){sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return h?h+' Std '+m+' Min':m+' Min';}
@@ -2935,7 +2964,7 @@ function showHome(){
   if(homeView==='menu'){
     const sv=loadSave();let seen='';try{seen=localStorage.getItem('squadtd-seen')||'';}catch(_){}
     const nw=NEWS[0],card=seen!==VERSION?'<div class="hbtn" style="border-color:var(--gold);cursor:default"><b>Neu in '+nw[0]+'</b><small style="color:var(--fg)">'+nw[1].map(x=>'• '+x).join('<br>')+'</small><button class="chip" id="h-seen" style="align-self:flex-start;margin-top:6px">Verstanden</button></div>':'';
-    const LI=lvInfo(sv.xp),DD=dailyDef(),DR=loadDaily(),dok=DR.date===DD.key&&DR.done,db=dok&&DR.best?(DR.best.win?'Sieg':'Welle '+DR.best.wave)+' · König '+DR.best.hp:'';
+    const WK=weeklyDef(),WR=weeklyRec(),LI=lvInfo(sv.xp),DD=dailyDef(),DR=loadDaily(),dok=DR.date===DD.key&&DR.done,db=dok&&DR.best?(DR.best.win?'Sieg':'Welle '+DR.best.wave)+' · König '+DR.best.hp:'';
     const ic=(p)=>'<i><svg viewBox="0 0 24 24">'+p+'</svg></i>';const AR=arsGet();
     const logo='<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#16273a" stroke="#e9b949" stroke-width="2.5"/><path d="M15 43 L13 24 L25 33 L32 19 L39 33 L51 24 L49 43 Z" fill="#e9b949"/><rect x="15" y="45" width="34" height="5" rx="2" fill="#c99a2e"/><circle cx="32" cy="16" r="2.6" fill="#fff3b0"/><circle cx="13" cy="22" r="2.2" fill="#fff3b0"/><circle cx="51" cy="22" r="2.2" fill="#fff3b0"/></svg>';
     const nb=seen!==VERSION?'<div class="newsbar"><b>Neu in '+nw[0]+'</b>'+nw[1].slice(0,2).map(x=>'<span>• '+x+'</span>').join('')+'<button class="chip" id="h-seen" style="align-self:flex-start;margin-top:4px">Verstanden</button></div>':'';
@@ -2944,6 +2973,7 @@ function showHome(){
       (sv.tut?'':'<button class="hbtn daily" id="h-tut"><span class="dt"><b>Anleitung spielen · NEU</b><small>Geführte erste Partie in zwei Minuten, mit Belohnung</small></span></button>')+
       '<button class="hbtn main play1" id="h-ai"><span class="pi"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span><span class="pt"><b>Gegen die KI</b><small>1 gegen 1 · Volk, Zufalls-Draft oder eigene Armee · 15 Wellen oder Endlos</small></span></button>'+
       '<button class="hbtn daily" id="h-daily"><span class="dt"><b>Tagesherausforderung'+(dok?' ✓':'')+'</b><small>'+FACTIONS[DD.pf].name+' gegen '+FACTIONS[DD.af].name+' · '+DD.mod.n+'</small><small>'+DD.mod.d+'</small><small class="dm">'+(dok?'Bestwert heute: '+db+' · ':'Heute noch offen · ')+'Serie: '+dailyStreak()+' Tage'+(dok?'':' · +60 Bonus-XP')+'</small></span></button>'+
+      '<button class="hbtn daily" id="h-week" style="--dc:#7bd88f"><span class="dt"><b>Wochen-Challenge'+(WR&&WR.done?' ✓':'')+'</b><small>KW '+WK.w+' · Mischarmee gegen Mischarmee · '+WK.mod.n+'</small><small class="dm">'+(WR&&WR.best?'Bestwert: '+WR.best.sc+' Punkte · ':'Diese Woche noch offen · ')+'Serie: '+weeklyStreak()+' Wochen'+(WR&&WR.done?'':' · +100 Bonus-XP')+'</small></span></button>'+
       (sv.tut?'<button class="hbtn" id="h-tut" style="min-height:0;padding:8px 12px"><span class="dt"><b style="font-size:15px">Anleitung noch einmal spielen</b></span></button>':'')+'<div class="row2"><button class="hbtn tile" id="h-4">'+ic('<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6M10 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/>')+'<b>2 gegen 2</b><small>Mit KI-Partner</small></button>'+
       '<button class="hbtn tile" id="h-mp">'+ic('<path d="M5 5l9 9M19 5l-9 9M4 16l4 4M20 16l-4 4M14 14l2 2M10 14l-2 2"/>')+'<b>Mit Freund</b><small>1v1 oder 2v2 per Raumcode</small></button></div>'+
       '<div class="sec">Entwicklung</div>'+
@@ -2966,6 +2996,7 @@ function showHome(){
   else if(homeView==='dex'){h=back+'<div class="hv"><h2>Lexikon</h2>'+dexHtml()+'</div>';}
   else if(homeView==='set'){h=back+setHtml();}
   else if(homeView==='ach'){h=back+achHtml();}
+  else if(homeView==='week'){h=back+weekHtml();}
   else if(homeView==='mp'){h=back+mpView();}
   else{h=back+'<div class="hv"><h2>Neuigkeiten</h2>'+NEWS.map(([t,l])=>'<h3 style="margin:10px 0 4px;font-size:15px;color:var(--gold)">'+t+'</h3><ul>'+l.map(x=>'<li>'+x+'</li>').join('')+'</ul>').join('')+'</div>';}
   el.innerHTML=h;
@@ -2973,7 +3004,7 @@ function showHome(){
   on('h-seen',()=>{try{localStorage.setItem('squadtd-seen',VERSION);}catch(_){}showHome();});
   {const vt=$('vtxt');if(vt)vt.textContent=VERSION+' · '+VNAME;}
   on('h-ai',()=>{DAILY=null;mode4=false;mpClose();mpGame=null;el.hidden=true;showPick();});on('h-4',()=>{DAILY=null;mode4=true;mpClose();mpGame=null;el.hidden=true;showPick();});
-  on('h-mp',()=>{homeView='mp';showHome();});on('h-daily',startDaily);on('h-tut',startTutorial);
+  on('h-mp',()=>{homeView='mp';showHome();});on('h-daily',startDaily);on('h-week',()=>{homeView='week';showHome();});on('wk-go',startWeekly);on('h-tut',startTutorial);
   on('mp-host',mpHost);on('mp-join',()=>mpJoin($('mpin').value));
   if(homeView==='mp'){const hm=(location.hash||'').match(/join=([A-Za-z0-9]+)/);if(hm&&!mpRoom){$('mpin').value=hm[1].toUpperCase();mpJoin(hm[1]);}}
   on('h-set',()=>{homeView='set';showHome();});on('h-ach',()=>{homeView='ach';showHome();});on('h-st',()=>{homeView='stats';showHome();});on('h-dex',()=>{homeView='dex';showHome();});on('h-cos',()=>{homeView='cos';showHome();});on('h-ars',()=>{homeView='ars';showHome();});on('h-prof',()=>{homeView='prof';showHome();});on('h-top',()=>{homeView='top';showHome();});on('h-psave',()=>{const v=($('pn-in').value||'').replace(/[<>&"'`]/g,'').trim().slice(0,14),sv=loadSave();if(v)sv.name=v;else delete sv.name;storeSave(sv);PNM=null;lbPush();showHome();});on('h-news',()=>{homeView='news';showHome();});
@@ -3066,6 +3097,7 @@ const ACH=[
  {id:'mk',n:'Makellos',d:'Gewinne eine Partie, ohne dass dein König Schaden nimmt.',ic:'🛡️',r:50,ok:A=>!!(A.c&&A.c.win&&A.c.kf>=0.995)},
  {id:'ld',n:'Auf Messers Schneide',d:'Gewinne mit weniger als 10 % König-Leben.',ic:'💀',r:40,ok:A=>!!(A.c&&A.c.win&&A.c.kf<0.1)},
  {id:'dy',n:'Tagesheld',d:'Gewinne die Tagesherausforderung.',ic:'📅',r:30,ok:A=>!!(A.c&&A.c.mode==='daily'&&A.c.win)||A.L.some(x=>x.m==='daily'&&x.win===1)},
+ {id:'wk1',n:'Wochen-Champion',d:'Gewinne die Wochen-Challenge.',ic:'🗓️',r:60,ok:A=>!!(A.c&&A.c.mode==='weekly'&&A.c.win)||A.L.some(x=>x.m==='weekly'&&x.win===1)},
  {id:'ds7',n:'Dranbleiber',d:'Schaffe 7 Tage Serie bei der Tagesherausforderung.',ic:'🗓️',r:60,pr:A=>[A.streak,7]},
  {id:'fa5',n:'Neugierig',d:'Spiele 5 verschiedene Völker.',ic:'🧭',r:30,pr:A=>[A.nF,5]},
  {id:'fa17',n:'Weltenbummler',d:'Spiele alle 17 Völker.',ic:'🌍',r:150,pr:A=>[A.nF,17]},
@@ -3144,7 +3176,7 @@ function renderOverStats(won){
 let ovKey='';
 function showOver(){
   const w=g.winner;
-  if(!g.saved){g.saved=true;g.arsMsg=arsReward(g,w);const sv=loadSave();sv.games=(sv.games||0)+1;if(w===0)sv.wins=(sv.wins||0)+1;sv.best=sv.best||{};sv.best[pf]=Math.max(sv.best[pf]||0,g.wave);if(!mpGame){const l0=lvInfo(sv.xp).L;let gx=xpFor(g,w);const dz=dailyDone(g,w);if(dz){gx+=dz.bonus;}sv.xp=(sv.xp||0)+gx;const l1=lvInfo(sv.xp);const rkk=g.m4?'m4':'m1';sv.rk=sv.rk||{};const rb=sv.rk[rkk]||0,ri0=rankIdx(sv),dk=g.insane?'insane':(g.diff||'normal'),rd=w===0?RK_W[dk]:w===1?RK_L[dk]:0;sv.rk[rkk]=Math.max(0,rb+rd);const rn=rankInfo(sv.rk[rkk]),ri1=rankIdx(sv);sv.top=sv.top||{};const tl=sv.top[rkk]=sv.top[rkk]||[],tm_=g.insane?1.6:({easy:.6,normal:1,hard:1.3}[g.diff]||1),me_={n:pname(),s:Math.round((g.wave*10+(w===0?60:0)+Math.max(0,g.lanes[0].kingHp)/CFG.KING_HP*20)*tm_),wave:g.wave,win:w===0?1:0,fac:pf,d:dk,t:Date.now()};tl.push(me_);tl.sort((a,b)=>b.s-a.s);const tpos=tl.indexOf(me_);if(tl.length>10)tl.length=10;const tptxt=tpos>=0&&tpos<10?' · Bestenliste: Platz '+(tpos+1)+' ('+me_.s+' Punkte)':'';g.xpMsg=' · +'+gx+' XP'+(l1.L>l0?' · LEVEL '+l1.L+' erreicht ('+l1.title+')!'+Object.keys(FAC_LEVEL).filter(k=>FAC_LEVEL[k]>l0&&FAC_LEVEL[k]<=l1.L).map(k=>' · NEUES VOLK: '+FACTIONS[k].name+'!').join(''):'')+cosNew(l0,l1.L,ri0,ri1)+' · Rang '+(g.m4?'2 gegen 2':'1 gegen 1')+': '+rn.name+' ('+(sv.rk[rkk]-rb>=0?'+':'')+(sv.rk[rkk]-rb)+', '+sv.rk[rkk]+' Punkte)'+(rn.i>rankInfo(rb).i?' · AUFSTIEG zu '+rn.name+'!':'')+tptxt+(dz?dz.txt:'');}else if(w!==2){const fn=FRN(),won=mpSwap?w===1:w===0;sv.fr=sv.fr||{};const f=sv.fr[fn]=sv.fr[fn]||{w:0,l:0,cw:0,cl:0};if(mpKind==='coop'){won?f.cw++:f.cl++;}else{won?f.w++:f.l++;}const ks=Object.keys(sv.fr);if(ks.length>30)delete sv.fr[ks[0]];}storeSave(sv);COSC=null;if(!mpGame)lbPush();}
+  if(!g.saved){g.saved=true;g.arsMsg=arsReward(g,w);const wz=weeklyDone(g,w);const sv=loadSave();sv.games=(sv.games||0)+1;if(w===0)sv.wins=(sv.wins||0)+1;sv.best=sv.best||{};sv.best[pf]=Math.max(sv.best[pf]||0,g.wave);if(!mpGame){const l0=lvInfo(sv.xp).L;let gx=xpFor(g,w);const dz=dailyDone(g,w)||wz;if(dz){gx+=dz.bonus;}sv.xp=(sv.xp||0)+gx;const l1=lvInfo(sv.xp);const rkk=g.m4?'m4':'m1';sv.rk=sv.rk||{};const rb=sv.rk[rkk]||0,ri0=rankIdx(sv),dk=g.insane?'insane':(g.diff||'normal'),rd=w===0?RK_W[dk]:w===1?RK_L[dk]:0;sv.rk[rkk]=Math.max(0,rb+rd);const rn=rankInfo(sv.rk[rkk]),ri1=rankIdx(sv);sv.top=sv.top||{};const tl=sv.top[rkk]=sv.top[rkk]||[],tm_=g.insane?1.6:({easy:.6,normal:1,hard:1.3}[g.diff]||1),me_={n:pname(),s:Math.round((g.wave*10+(w===0?60:0)+Math.max(0,g.lanes[0].kingHp)/CFG.KING_HP*20)*tm_),wave:g.wave,win:w===0?1:0,fac:pf,d:dk,t:Date.now()};tl.push(me_);tl.sort((a,b)=>b.s-a.s);const tpos=tl.indexOf(me_);if(tl.length>10)tl.length=10;const tptxt=tpos>=0&&tpos<10?' · Bestenliste: Platz '+(tpos+1)+' ('+me_.s+' Punkte)':'';g.xpMsg=' · +'+gx+' XP'+(l1.L>l0?' · LEVEL '+l1.L+' erreicht ('+l1.title+')!'+Object.keys(FAC_LEVEL).filter(k=>FAC_LEVEL[k]>l0&&FAC_LEVEL[k]<=l1.L).map(k=>' · NEUES VOLK: '+FACTIONS[k].name+'!').join(''):'')+cosNew(l0,l1.L,ri0,ri1)+' · Rang '+(g.m4?'2 gegen 2':'1 gegen 1')+': '+rn.name+' ('+(sv.rk[rkk]-rb>=0?'+':'')+(sv.rk[rkk]-rb)+', '+sv.rk[rkk]+' Punkte)'+(rn.i>rankInfo(rb).i?' · AUFSTIEG zu '+rn.name+'!':'')+tptxt+(dz?dz.txt:'');}else if(w!==2){const fn=FRN(),won=mpSwap?w===1:w===0;sv.fr=sv.fr||{};const f=sv.fr[fn]=sv.fr[fn]||{w:0,l:0,cw:0,cl:0};if(mpKind==='coop'){won?f.cw++:f.cl++;}else{won?f.w++:f.l++;}const ks=Object.keys(sv.fr);if(ks.length>30)delete sv.fr[ks[0]];}storeSave(sv);COSC=null;if(!mpGame)lbPush();}
   logMatch();
   if(!g.achDone){g.achDone=1;try{g.achMsg=achMsgText(achCheck(achCtx()));if(g.achMsg)setTimeout(()=>Snd.sfx('card'),900);}catch(e){g.achMsg='';}}
   $('ot').textContent=g.wave>CFG.WAVES?(w===0?'Du hast länger durchgehalten!':w===1?'Dein Gegner hat länger durchgehalten':'Gleichzeitig gefallen'):(w===0?'Sieg für West':w===1?'Ost gewinnt':'Unentschieden');
@@ -3228,7 +3260,7 @@ cv.addEventListener('contextmenu',e=>e.preventDefault());
 $('go').addEventListener('click',goFight);
 $('speed').addEventListener('click',()=>{speed=speed===1?2:speed===2?4:1;$('speed').textContent='Tempo '+speed+'×';});
 $('restart').addEventListener('click',reset);
-$('again').addEventListener('click',()=>{if(DAILY)startDaily();else showPick();});
+$('again').addEventListener('click',()=>{if(DAILY&&DAILY.wk)startWeekly();else if(DAILY)startDaily();else showPick();});
 $('facbtn').addEventListener('click',()=>{closeModals();showPick();});
 $('homebtn').addEventListener('click',()=>{homeView='menu';showHome();});
 
