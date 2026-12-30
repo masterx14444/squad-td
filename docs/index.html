@@ -203,7 +203,7 @@ tr.w td:first-child{color:var(--west);font-weight:700} tr.e td:first-child{color
 .dxc .st{font-size:13px;color:var(--muted);line-height:1.25}
 .dxc q{font-style:italic;color:var(--fg);font-size:14px;line-height:1.25;quotes:'„' '“'}
 .dxc .tp{font-size:13px;color:var(--gold);line-height:1.25}
-.hint{font-size:14px;color:var(--muted);line-height:1.35;margin:0}
+.hint{font-size:14px;color:var(--muted);line-height:1.35;margin:0}.setta{width:100%;min-height:78px;background:#0e1823;color:var(--fg);border:1.5px solid var(--line);border-radius:8px;padding:8px;font:12px/1.3 ui-monospace,monospace;resize:vertical;word-break:break-all}.srow{display:flex;gap:6px;flex-wrap:wrap}.srow .chip{flex:1 1 42%}.sbox{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:10px}.sbox h3{margin:0;font-size:16px;color:var(--gold)}.sok{color:#7bd88f}.sbad{color:#ff8a7a}
 #home{display:flex;flex-direction:column;gap:10px;max-width:520px;margin:0 auto;padding:8px 0 24px}
 #home .hero{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 2px}
 #home .hero{position:relative;background:radial-gradient(ellipse at 50% 0%,rgba(233,185,73,.16),transparent 70%);border-radius:18px;padding:12px 0 6px}#home .hchips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:6px}#home .hchips span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700;color:var(--fg)}
@@ -339,7 +339,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.109</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.110</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -2390,7 +2390,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-60)));}catch(_){}
 }
 
-const VERSION='2.109',VNAME='Anleitung robuster';
+const VERSION='2.110',VNAME='Einstellungen';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2550,6 +2550,7 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.110 · Einstellungen',['Neu im Hauptmenü: „Einstellungen & Spielstand“','Spielstand sichern: Mit einem Klick entsteht ein Code (oder eine Datei) mit deinem kompletten Fortschritt (Level, Arsenal, Skins, Statistik, Tagesserie). Den Code kannst du in Notizen speichern oder an dich selbst schicken','Spielstand laden: Code einfügen oder Datei wählen, das Spiel prüft ihn (Prüfsumme) und zeigt dir vorher Level und Partien an, bevor etwas ersetzt wird. So nimmst du deinen Fortschritt auch auf ein anderes Gerät oder in eine andere Version des Spiels mit','Im Hauptmenü steht, wann du zuletzt gesichert hast; nach ein paar Partien ohne Sicherung erinnert dich die Kachel in Orange','Musik, Effekte und das Vorlesen der Anleitung lassen sich hier an- und ausschalten','Alles zurücksetzen (mit doppelter Sicherheitsabfrage)']],
  ['2.109 · Anleitung robuster',['Fix: Im Tutorial bleibt die Einheit jetzt automatisch ausgewählt, solange ein leuchtendes Feld markiert ist. Vorher passierte beim Tippen auf das Feld nichts, wenn die Auswahl einmal abgewählt war (z. B. durch doppeltes Tippen auf den Knopf)','Fix: Nach dem Tank kommt keine „Weiter“-Karte mehr dazwischen. Die nächste Karte zeigt sofort den nächsten Schritt (Fernkämpfer-Knopf leuchtet), die Bemerkung zum Tank steht gleich mit drin','Nach dem Bauen wird die Auswahl wieder aufgehoben, damit du nicht aus Versehen mehrere Einheiten setzt','Falls die Anleitung doch mal unerwartet endet (z. B. durch eine neue Partie), erscheint jetzt ein Hinweis statt dass sie einfach verschwindet']],
  ['2.108 · Stimme',['Feldwebel Schnauz liest das Tutorial jetzt laut vor – mit der Sprachausgabe deines Geräts, möglichst tief und knurrig eingestellt','Unter seinem Bild gibt es zwei Knöpfe: 🔊 schaltet das Vorlesen an oder aus (und liest den aktuellen Schritt nochmal vor), 🗣 wechselt zur nächsten deutschen Stimme, falls dein Gerät mehrere hat','Die Wahl wird gespeichert; beim Überspringen, Beenden oder Verlassen des Spiels verstummt er sofort','Hinweis: Die Stimme kommt vom Gerät. Auf dem Handy klingt sie meist am besten, wenn in den Einstellungen die Google-Sprachausgabe mit deutscher Stimme installiert ist']],
  ['2.107 · Tutorial 2',['Das Tutorial ist komplett neu: Feldwebel Schnauz nimmt dich in 9 Kapiteln und 37 Schritten an die Hand – mit Humor und mit konkreten Anweisungen','Er zeigt dir genau, wohin du bauen sollst: Tank vorne in die Mitte, Fernkämpfer drei Zeilen dahinter, Heiler und Magier in der zweiten Reihe – das passende Feld leuchtet gelb','Du lernst Gold, Zinsen und Holz, wie du Goldarbeiter und Holzfäller anheuerst und warum sich das lohnt','Die Kaserne wird erklärt: Streuner schicken, Einkommen steigern, Doppeltippen für Auto-Senden – und was passiert, wenn Söldner sterben','Du erfährst, warum du Gold verlierst (Plünderer klauen bei jedem 4. Schlag), wie Stich, Wucht und Magie zusammenspielen, wie das Ausbauen mit ⬆ funktioniert und wie du anhand der Wellenvorschau reagierst (Moorgeister → Magier)','Drei echte Wellen werden gespielt, du bekommst unterwegs Bonus-Gold und am Ende 120 XP und 100 Erz (einmalig); „Anleitung noch einmal spielen“ geht jederzeit, auch ohne Belohnung','Während des Tutorials bleibt die Aufbauzeit stehen, damit nichts davonläuft; Tooltips und Mitteilungen verdecken die Anleitung nicht mehr']],
@@ -2849,14 +2850,16 @@ function showHome(){
       '<div class="tiles3"><button class="hbtn tile" id="h-dex">'+ic('<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>')+'<b>Lexikon</b><small>Völker, Gegner</small></button>'+
       '<button class="hbtn tile" id="h-st">'+ic('<path d="M5 20V10M12 20V4M19 20v-7"/>')+'<b>Statistik</b><small>'+(sv.games?sv.games+' Partien':'Noch leer')+'</small></button>'+
       '<button class="hbtn tile" id="h-top">'+ic('<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 20h8"/>')+'<b>Bestenliste</b><small>Rekorde</small></button></div>'+
+      '<button class="hbtn" id="h-set" style="min-height:0;padding:9px 12px"><span class="dt"><b style="font-size:15px">Einstellungen &amp; Spielstand</b><small'+(setWarn()?' style="color:#ffb15a"':'')+'>'+setSub()+'</small></span></button>'+
       '<button class="hbtn newsb" id="h-news">'+(seen!==VERSION?'<span class="badge">NEU</span>':'')+'<b>Neuigkeiten</b><small>Alle Versionen ansehen</small></button>'+
-      '<p class="foot">Spielstände und Statistik bleiben nur in deinem Browser.</p>';
+      '<p class="foot">Spielstände und Statistik bleiben nur in deinem Browser. Sichere sie in den Einstellungen mit einem Code.</p>';
   }else if(homeView==='stats'){h=back+'<div class="hv"><h2>Statistik</h2>'+statsHtml()+'</div>';}
   else if(homeView==='cos'){h=back+cosHtml();}
   else if(homeView==='ars'){h=back+arsHtml();}
   else if(homeView==='prof'){h=back+profHtml();}
   else if(homeView==='top'){h=back+topHtml();}
   else if(homeView==='dex'){h=back+'<div class="hv"><h2>Lexikon</h2>'+dexHtml()+'</div>';}
+  else if(homeView==='set'){h=back+setHtml();}
   else if(homeView==='mp'){h=back+mpView();}
   else{h=back+'<div class="hv"><h2>Neuigkeiten</h2>'+NEWS.map(([t,l])=>'<h3 style="margin:10px 0 4px;font-size:15px;color:var(--gold)">'+t+'</h3><ul>'+l.map(x=>'<li>'+x+'</li>').join('')+'</ul>').join('')+'</div>';}
   el.innerHTML=h;
@@ -2867,11 +2870,79 @@ function showHome(){
   on('h-mp',()=>{homeView='mp';showHome();});on('h-daily',startDaily);on('h-tut',startTutorial);
   on('mp-host',mpHost);on('mp-join',()=>mpJoin($('mpin').value));
   if(homeView==='mp'){const hm=(location.hash||'').match(/join=([A-Za-z0-9]+)/);if(hm&&!mpRoom){$('mpin').value=hm[1].toUpperCase();mpJoin(hm[1]);}}
-  on('h-st',()=>{homeView='stats';showHome();});on('h-dex',()=>{homeView='dex';showHome();});on('h-cos',()=>{homeView='cos';showHome();});on('h-ars',()=>{homeView='ars';showHome();});on('h-prof',()=>{homeView='prof';showHome();});on('h-top',()=>{homeView='top';showHome();});on('h-psave',()=>{const v=($('pn-in').value||'').replace(/[<>&"'`]/g,'').trim().slice(0,14),sv=loadSave();if(v)sv.name=v;else delete sv.name;storeSave(sv);PNM=null;lbPush();showHome();});on('h-news',()=>{homeView='news';showHome();});
+  on('h-set',()=>{homeView='set';showHome();});on('h-st',()=>{homeView='stats';showHome();});on('h-dex',()=>{homeView='dex';showHome();});on('h-cos',()=>{homeView='cos';showHome();});on('h-ars',()=>{homeView='ars';showHome();});on('h-prof',()=>{homeView='prof';showHome();});on('h-top',()=>{homeView='top';showHome();});on('h-psave',()=>{const v=($('pn-in').value||'').replace(/[<>&"'`]/g,'').trim().slice(0,14),sv=loadSave();if(v)sv.name=v;else delete sv.name;storeSave(sv);PNM=null;lbPush();showHome();});on('h-news',()=>{homeView='news';showHome();});
   on('hback',()=>{mpClose();homeView='menu';showHome();});
   on('statclr',()=>{try{localStorage.removeItem('squadtd-matches');}catch(_){}showHome();});
-  if(homeView==='dex')drawArts();if(homeView==='cos')drawCosPrevs();if(homeView==='top'&&topTab==='gl')lbOpen();
+  if(homeView==='set')bindSet();if(homeView==='dex')drawArts();if(homeView==='cos')drawCosPrevs();if(homeView==='top'&&topTab==='gl')lbOpen();
   window.scrollTo(0,0);
+}
+
+/* ---------- Einstellungen und Spielstand sichern (Code / Datei) ---------- */
+const EXPORT_KEYS=['squadtd-v1','squadtd-daily','squadtd-matches','squadtd-audio'];
+function hash32(t){let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return ('00000000'+h.toString(16)).slice(-8);}
+function b64enc(str){const b=new TextEncoder().encode(str);let bin='';for(let i=0;i<b.length;i+=0x8000)bin+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function b64dec(t){const s=t.replace(/-/g,'+').replace(/_/g,'/'),bin=atob(s+'='.repeat((4-s.length%4)%4)),b=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);return new TextDecoder().decode(b);}
+function exportCode(){
+  const sv=loadSave();sv.bk=Date.now();storeSave(sv);
+  const d={};EXPORT_KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!=null)d[k]=v;}catch(e){}});
+  const j=JSON.stringify({app:'squadtd',fmt:1,ver:VERSION,t:Date.now(),d});
+  return 'STD1-'+b64enc(j)+'-'+hash32(j);
+}
+function parseCode(txt){
+  const c=String(txt||'').replace(/\s+/g,'');
+  if(!c)return{err:'Füge zuerst deinen Code ein.'};
+  const m=c.match(/^STD1-([A-Za-z0-9_-]+)-([0-9a-f]{8})$/);
+  if(!m)return{err:c.indexOf('STD1-')===0?'Der Code ist unvollständig oder enthält falsche Zeichen. Kopiere ihn noch einmal komplett.':'Das sieht nicht wie ein Squad-TD-Code aus. Er beginnt mit STD1-.'};
+  let j,o;try{j=b64dec(m[1]);}catch(e){return{err:'Der Code ist beschädigt (Zeichenfehler).'};}
+  if(hash32(j)!==m[2])return{err:'Die Prüfsumme stimmt nicht. Der Code ist unvollständig oder verändert.'};
+  try{o=JSON.parse(j);}catch(e){return{err:'Der Code ist beschädigt.'};}
+  if(!o||o.app!=='squadtd'||!o.d||typeof o.d['squadtd-v1']!=='string')return{err:'In dem Code steckt kein Spielstand.'};
+  let sv;try{sv=JSON.parse(o.d['squadtd-v1']);}catch(e){return{err:'Der Spielstand im Code ist beschädigt.'};}
+  if(!sv||typeof sv!=='object'||Array.isArray(sv))return{err:'Der Spielstand im Code ist ungültig.'};
+  return{ok:1,o,sv};
+}
+function applyPack(o){
+  EXPORT_KEYS.forEach(k=>{try{if(typeof o.d[k]==='string')localStorage.setItem(k,o.d[k]);else if(k!=='squadtd-audio')localStorage.removeItem(k);}catch(e){}});
+}
+function setWarn(){const sv=loadSave();return (sv.games||0)>=3&&(!sv.bk||Date.now()-sv.bk>14*864e5);}
+function setSub(){const sv=loadSave();if(!sv.bk)return (sv.games||0)>=3?'Noch nie gesichert · jetzt Code erstellen':'Ton, Vorlesen, Sichern und Laden';const d=Math.floor((Date.now()-sv.bk)/864e5);return 'Zuletzt gesichert: '+(d<1?'heute':d===1?'gestern':'vor '+d+' Tagen');}
+function setHtml(){
+  const sv=loadSave(),LI=lvInfo(sv.xp);
+  const tg=(id,on,txt)=>'<button class="chip" id="'+id+'">'+txt+': '+(on?'an':'aus')+'</button>';
+  return '<div class="hv"><h2>Einstellungen</h2><div class="sset" style="display:flex;flex-direction:column;gap:10px">'+
+   '<div class="sbox"><h3>Ton</h3><div class="srow">'+tg('set-music',Snd.on.music,'Musik')+tg('set-sfx',Snd.on.sfx,'Effekte')+(TTS_OK?tg('set-tts',ttsOn(),'Vorlesen (Anleitung)'):'')+'</div></div>'+
+   '<div class="sbox"><h3>Spielstand sichern</h3><p class="hint">Dein Fortschritt (Level '+LI.L+', '+(sv.games||0)+' Partien, Arsenal, Skins) liegt nur in diesem Browser. Mit dem Code kannst du ihn sichern oder auf ein anderes Gerät oder eine andere Version des Spiels mitnehmen.</p>'+
+   '<div class="srow"><button class="chip" id="set-exp">Code erstellen</button><button class="chip" id="set-file">Als Datei speichern</button></div>'+
+   '<textarea class="setta" id="set-out" readonly hidden></textarea><div class="srow" id="set-outrow" hidden><button class="chip" id="set-copy">Code kopieren</button></div><p class="hint" id="set-outmsg"></p></div>'+
+   '<div class="sbox"><h3>Spielstand laden</h3><p class="hint">Code einfügen oder Datei wählen. Das ersetzt den Spielstand in diesem Browser.</p>'+
+   '<textarea class="setta" id="set-in" placeholder="STD1-…"></textarea><div class="srow"><button class="chip" id="set-chk">Code prüfen</button><button class="chip" id="set-pick">Datei wählen</button></div><input type="file" id="set-fin" accept=".txt,.json,text/plain" hidden>'+
+   '<div id="set-info" class="hint"></div></div>'+
+   '<div class="sbox"><h3>Zurücksetzen</h3><p class="hint">Löscht Fortschritt, Statistik und Arsenal in diesem Browser. Sichere vorher einen Code.</p><button class="chip" id="set-rst">Alles zurücksetzen</button></div>'+
+   '<p class="hint" style="text-align:center">Squad TD · Version '+VERSION+' · '+VNAME+'</p></div></div>';
+}
+function bindSet(){
+  const $$=id=>document.getElementById(id);
+  const refresh=()=>{homeView='set';showHome();};
+  const t1=$$('set-music');if(t1)t1.onclick=()=>{Snd.toggle('music');refresh();};
+  const t2=$$('set-sfx');if(t2)t2.onclick=()=>{Snd.toggle('sfx');Snd.sfx('coin');refresh();};
+  const t3=$$('set-tts');if(t3)t3.onclick=()=>{const sv=loadSave();sv.tts=sv.tts===0?1:0;storeSave(sv);if(sv.tts===0)ttsStop();refresh();};
+  let code='';
+  const showCode=()=>{code=exportCode();const ta=$$('set-out');ta.value=code;ta.hidden=false;$$('set-outrow').hidden=false;ta.focus();ta.select();$$('set-outmsg').innerHTML='Code erstellt ('+code.length+' Zeichen). Kopiere ihn oder speichere ihn irgendwo sicher (Notizen, Nachricht an dich selbst).';};
+  $$('set-exp').onclick=showCode;
+  $$('set-copy').onclick=()=>{const ta=$$('set-out');const done=()=>{$$('set-outmsg').innerHTML='<span class="sok">Kopiert.</span>';};
+    try{navigator.clipboard.writeText(ta.value).then(done,()=>{ta.select();try{document.execCommand('copy');done();}catch(e){$$('set-outmsg').textContent='Kopieren ging nicht. Halte den Code gedrückt und wähle „Kopieren“.';}});}catch(e){ta.select();try{document.execCommand('copy');done();}catch(e2){$$('set-outmsg').textContent='Kopieren ging nicht. Halte den Code gedrückt und wähle „Kopieren“.';}}};
+  $$('set-file').onclick=()=>{if(!code)showCode();try{const d=new Date(),n='squadtd-spielstand-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.txt';
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code],{type:'text/plain'}));a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);$$('set-outmsg').innerHTML='Datei „'+n+'“ wird gespeichert. Falls nichts passiert, kopiere stattdessen den Code.';}catch(e){$$('set-outmsg').textContent='Speichern als Datei geht hier nicht. Kopiere stattdessen den Code.';}};
+  const check=txt=>{const r=parseCode(txt),box=$$('set-info');
+    if(r.err){box.innerHTML='<span class="sbad">'+r.err+'</span>';return;}
+    const L=lvInfo(r.sv.xp).L,cur=loadSave(),cL=lvInfo(cur.xp).L,ar=r.sv.ars||{};
+    box.innerHTML='<span class="sok">Code ist gültig.</span><br>Gesichert: Level '+L+', '+(r.sv.games||0)+' Partien, '+(r.sv.wins||0)+' Siege, '+(ar.fg||0)+' Erz'+(r.o.ver?' (Version '+r.o.ver+')':'')+'.<br>Aktuell hier: Level '+cL+', '+(cur.games||0)+' Partien.<br><button class="chip" id="set-go" style="margin-top:6px">Jetzt ersetzen</button>';
+    $$('set-go').onclick=()=>{applyPack(r.o);box.innerHTML='<span class="sok">Spielstand geladen.</span>';try{msg('Spielstand geladen.');}catch(e){}setTimeout(()=>{homeView='menu';showHome();},600);};};
+  $$('set-chk').onclick=()=>check($$('set-in').value);
+  $$('set-pick').onclick=()=>$$('set-fin').click();
+  $$('set-fin').onchange=ev=>{const f=ev.target.files&&ev.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{$$('set-in').value=String(rd.result||'').trim();check($$('set-in').value);};rd.readAsText(f);};
+  const rb=$$('set-rst');let armed=0;rb.onclick=()=>{if(!armed){armed=1;rb.textContent='Wirklich alles löschen? Nochmal tippen';rb.style.borderColor='#ff8a7a';setTimeout(()=>{armed=0;if(rb.isConnected){rb.textContent='Alles zurücksetzen';rb.style.borderColor='';}},4000);return;}
+    EXPORT_KEYS.forEach(k=>{if(k!=='squadtd-audio'){try{localStorage.removeItem(k);}catch(e){}}});homeView='menu';showHome();};
 }
 function loadMatches(){try{return JSON.parse(localStorage.getItem('squadtd-matches')||'[]');}catch(_){return[];}}
 function histHtml(){
