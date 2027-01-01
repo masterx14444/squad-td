@@ -273,7 +273,7 @@ tr.w td:first-child{color:var(--west);font-weight:700} tr.e td:first-child{color
 #fcard .fch{text-align:center}#fcard h3{margin:0;font-family:var(--font-display);font-size:28px;color:var(--fc)}#fcard .s{color:var(--fg);font-size:14px}
 #fcard .fut{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#fcard .fu{display:flex;flex-direction:column;align-items:center;gap:1px;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;padding:6px 2px;min-width:0;text-align:center}#fcard .fu b{font-size:12px;line-height:1.1}#fcard .fu small{font-size:11px;color:var(--muted)}
 #fcard .fpas2{font-size:14px;line-height:1.35;color:var(--fg);background:rgba(0,0,0,.25);border-left:3px solid var(--fc);border-radius:6px;padding:8px 10px}#fcard .fpas2 b{display:block;color:var(--fc);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
-#fcar{display:flex;flex-direction:column;gap:10px}#pick .chips{flex-wrap:wrap}#pick .chips .chip{padding:0 8px;font-size:15px;flex:1 1 22%;min-width:0}#dpick .chip{white-space:nowrap;font-size:13px;padding:0 3px}#fgo{width:100%}.fhead .s{font-size:14px}
+#pick #plpick .chip{flex:1 1 30%;padding:5px 3px;font-size:13px;line-height:1.15;min-height:46px;white-space:normal}#pick #plpick .chip b{font-size:18px;font-weight:400}#fcar{display:flex;flex-direction:column;gap:10px}#pick .chips{flex-wrap:wrap}#pick .chips .chip{padding:0 8px;font-size:15px;flex:1 1 22%;min-width:0}#dpick .chip{white-space:nowrap;font-size:13px;padding:0 3px}#fgo{width:100%}.fhead .s{font-size:14px}
 #mpgame .chip{padding:0 6px;font-size:14px;min-width:0;flex:1 1 auto}.fnav{display:flex;align-items:center;gap:8px}.fnav .chip{flex:0 0 48px;min-height:48px;font-size:20px}.fhead{flex:1;text-align:center;display:flex;flex-direction:column;gap:2px;min-width:0}.fhead h3{margin:0;font-family:var(--font-display);font-size:28px;text-wrap:balance}
 #fhero{display:flex;align-items:flex-end;justify-content:center;gap:2px;padding:14px 6px 10px;border-radius:12px;border:1.5px solid var(--line);background:radial-gradient(ellipse at 50% 85%,var(--panel-2),var(--panel) 70%)}#fhero .fh{display:block;line-height:0}#fhero .fh.mid{margin:0 4px}
 #fpas{text-align:center;color:var(--gold)!important;font-size:15px}.fdots{display:flex;justify-content:center;gap:7px}.fdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.fdots i.on{background:var(--gold)}
@@ -351,7 +351,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.116</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.117</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -739,8 +739,8 @@ function randMix(ok,rnd){const P=mixPool(ok),R=rnd||Math.random;if(!P.length)ret
 function mixOf(f){const m=parseMix(f);return m?{fac:'mix',mix:m}:{fac:f,mix:null};}
 function LU(lane,type){const sf=lane.mix&&lane.mix[type];return FACTIONS[sf||lane.fac].units[type];}
 function LSF(lane,type){return(lane.mix&&lane.mix[type])||lane.fac;}
-const PKEYS=['fac','mix','gold','myth','income','mines','workers','wspd','sent','loot','lost','fxI','ecoSpent','wg'];
-function newPlayer(fac){const mo=mixOf(fac);fac=mo.fac;return{fac,mix:mo.mix,gold:CFG.START_GOLD,myth:CFG.START_MYTH,income:0,mines:{gold:0,myth:0},workers:[],wspd:0,sent:{},loot:0,lost:0,fxI:[],ecoSpent:0,wg:0};}
+const PKEYS=['fac','mix','mm','gold','myth','income','mines','workers','wspd','sent','loot','lost','fxI','ecoSpent','wg'];
+function newPlayer(fac){const mo=mixOf(fac);fac=mo.fac;return{fac,mix:mo.mix,mm:'bal',gold:CFG.START_GOLD,myth:CFG.START_MYTH,income:0,mines:{gold:0,myth:0},workers:[],wspd:0,sent:{},loot:0,lost:0,fxI:[],ecoSpent:0,wg:0};}
 function newTeamLane(f0,f1){const L={units:[],enemies:[],pendingIn:[],pendS:[],kg:0,kingHp:CFG.KING_HP,leaked:0,kills:0,leaks:0,king:{w:0,a:0,r:0},kcd:0,kfx:0,cur:0,pl:[newPlayer(f0),newPlayer(f1)]};
  PKEYS.forEach(k=>Object.defineProperty(L,k,{get(){return this.pl[this.cur][k];},set(v){this.pl[this.cur][k]=v;},enumerable:false,configurable:true}));return L;}
 function pu(lane){return lane.pl?lane.units.filter(u=>u.own===lane.cur&&!u.bs):lane.units.filter(u=>!u.bs);}
@@ -750,9 +750,25 @@ function applyGeo(m4){if(m4){CFG.LANE_W=360;CFG.GRID_W=12;CFG.KING_X=180;CFG.COR
 function newGame4(f,diff){const ins=diff==='insane';if(ins)diff='hard';const r=newGame4b(f,diff);r.insane=ins;return r;}
 function newGame4b(f,diff){applyGeo(true);const order=makeOrder();CUR_ORDER=order;const ng={order,diff:diff||'normal',m4:1,wave:0,phase:'build',lanes:[newTeamLane(f[0],f[1]),newTeamLane(f[2],f[3])],winner:null,fightT:0,buildT:CFG.BUILD_TIME,history:[]};
  const sg={easy:200,normal:170,hard:140}[ng.diff],ag={easy:170,normal:250,hard:245}[ng.diff];ng.lanes[0].pl.forEach(P=>{P.gold=sg;});ng.lanes[1].pl.forEach(P=>{P.gold=ag;});return ng;}
-function newLane(fac){const mo=mixOf(fac);fac=mo.fac;return{fac,mix:mo.mix,units:[],enemies:[],pendingIn:[],gold:CFG.START_GOLD,myth:CFG.START_MYTH,kg:0,income:0,mines:{gold:0,myth:0},workers:[],wspd:0,fxI:[],kingHp:CFG.KING_HP,leaked:0,kills:0,leaks:0,king:{w:0,a:0,r:0},kcd:0,kfx:0};}
+function newLane(fac){const mo=mixOf(fac);fac=mo.fac;return{fac,mix:mo.mix,mm:'bal',units:[],enemies:[],pendingIn:[],gold:CFG.START_GOLD,myth:CFG.START_MYTH,kg:0,income:0,mines:{gold:0,myth:0},workers:[],wspd:0,fxI:[],kingHp:CFG.KING_HP,leaked:0,kills:0,leaks:0,king:{w:0,a:0,r:0},kcd:0,kfx:0};}
 function newGame(f0,f1,diff){const ins=diff==='insane';if(ins)diff='hard';const r=newGame_(f0,f1,diff);r.insane=ins;return r;}
 function newGame_(f0,f1,diff){applyGeo(false);const order=makeOrder();CUR_ORDER=order;const ng={order,diff:diff||'normal',wave:0,phase:'build',lanes:[newLane(f0||'natur'),newLane(f1||'elementar')],winner:null,fightT:0,buildT:CFG.BUILD_TIME,history:[]};const sg={easy:200,normal:170,hard:140}[ng.diff];if(sg)ng.lanes[0].gold=sg;{const ag={easy:170,normal:250,hard:270}[ng.diff];if(ag)ng.lanes[1].gold=ag;}return ng;}
+/* ---------- Strategiewahl vor dem Spiel (angelehnt an Mastermind aus Legion TD 2) ---------- */
+function planWorker(L,t){L.mines[t]++;L.workers.push({res:t,t:Math.random()*CFG.TRIP*0.4});}
+const PLANS=[
+ {id:'bal',n:'Ausgewogen',e:'⚖️',d:'Keine Änderung. Solider Start für jedes Volk.',s:'Standard'},
+ {id:'cash',n:'Bargeld',e:'💰',d:'+30 Gold sofort: mehr Einheiten schon in den ersten Wellen.',s:'+30 Gold',ap:L=>{L.gold+=30;}},
+ {id:'inv',n:'Investor',e:'📈',d:'+6 Einkommen in jeder Runde, dafür 40 Gold weniger zum Start.',s:'+6 Einkommen, −40 Gold',ap:L=>{L.gold-=40;L.income+=6;}},
+ {id:'arb',n:'Arbeiter-Rausch',e:'⛏️',d:'Du startest mit einem Gold- und einem Holz-Arbeiter, dafür 30 Gold weniger.',s:'2 Arbeiter, −30 Gold',ap:L=>{L.gold-=30;planWorker(L,'gold');planWorker(L,'myth');}},
+ {id:'burg',n:'Burg',e:'🏰',d:'Der König startet mit Rüstung 1 und Regeneration 1, dafür 45 Gold weniger. Im 2-gegen-2 gilt das für den gemeinsamen König.',s:'König-Ausbau, −45 Gold',ap:L=>{L.gold-=45;L.king.a=Math.min(CFG.KING_MAX,L.king.a+1);L.king.r=Math.min(CFG.KING_MAX,L.king.r+1);}},
+ {id:'kart',n:'Kartell',e:'🪵',d:'+40 Holz sofort: früh Söldner schicken und das Einkommen ausbauen.',s:'+40 Holz',ap:L=>{L.myth+=40;}},
+ {id:'yolo',n:'Draufgänger',e:'🔥',d:'+40 Gold sofort, aber der König startet mit 100 Leben weniger. Im 2-gegen-2 zählt jeder Draufgänger im Team.',s:'+40 Gold, König −100',ap:L=>{L.gold+=40;L.kingHp=Math.max(40,L.kingHp-100);}}
+];
+function planOk(id){return PLANS.some(p=>p.id===id);}
+function planOf(id){return PLANS.find(p=>p.id===id)||PLANS[0];}
+function planRand(R){R=R||Math.random;return PLANS[Math.floor(R()*PLANS.length)].id;}
+function applyPlan(g,l,id){const p=planOf(id),L=LP(g,l);L.mm=p.id;if(p.ap)p.ap(L);if(g.m4)g.lanes[l>>1].cur=0;return p.id;}
+function applyPlans(g,ids){const n=g.m4?4:2;ids=ids||[];for(let i=0;i<n;i++)applyPlan(g,i,planOk(ids[i])?ids[i]:'bal');return g;}
 let CUR_ORDER=WAVE_ORDER;
 function makeOrder(){const fixed={5:'boss',10:'bossplit',15:'urboss'},early=['swarm','normal','fast'],mid=['swarm','normal','fast','tanky','ranged','brecher','geist'],late=mid.concat(['jaeger','koloss','kriecher','schleicher','sprenger','eisen','priester','trommel']),o=[],mix=[];let tk=0;
  for(let w=1;w<=80;w++){
@@ -1292,7 +1308,11 @@ function storeSave(s){try{localStorage.setItem(SAVEKEY,JSON.stringify(s));}catch
 function gearTxt(u){const E=u.eq;if(!E)return'';const p=SLOTS.filter(k=>E[k]>=0).map(k=>SLN[k]+' '+TN[E[k]]);return p.length?'Ausrüstung: '+p.join(', '):'';}
 
 /* Mischarmee im UI: pf==='mix' + PMIX (Schluessel) + PMIXM (Rolle->Volk) */
-let PMIX='',PMIXM=null,MIXKIND=null,DRAFT={spec:'',left:2},CUST=null;
+let PMIX='',PMIXM=null,MIXKIND=null,DRAFT={spec:'',left:2},CUST=null,PLANOV=null;
+function curPlan(){const p=loadSave().plan;return p==='rnd'||planOk(p)?p:'bal';}
+function lanePlan(l){return l.pl?l.pl.map(P=>planName(P.mm)).join(' + '):planName(l.mm);}
+function planName(id){const p=planOf(id);return p.e+' '+p.n;}
+function planPick(id){const q=id==='rnd'?planRand():id;return planOk(q)?q:'bal';}
 function setPMix(sp){const m=parseMix(sp);if(!m)return false;PMIX=sp;PMIXM=m;const U={};MIXR.forEach(r=>{U[r]=FACTIONS[m[r]].units[r];});FACTIONS.mix.units=U;return true;}
 const pfK=()=>pf==='mix'?PMIX:pf;
 const SF=k=>pf==='mix'&&PMIXM?PMIXM[k]:pf;
@@ -1413,8 +1433,8 @@ function dailyDone(g,w){if(!g.daily)return'';const dd=loadDaily(),sc=Math.round(
 function weekInfo(d){d=d||new Date();const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=t.getUTCFullYear(),w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);return{key:y+'-W'+String(w).padStart(2,'0'),idx:Math.floor(t.getTime()/6048e5),w,y};}
 function weekDaysLeft(){const d=new Date(),day=d.getDay()||7;return 8-day;}
 function weeklyDef(wi){wi=wi||weekInfo();let h=0;for(const ch of 'wk'+wi.key)h=(h*131+ch.charCodeAt(0))>>>0;const R=()=>{h=(h*1664525+1013904223)>>>0;return h/4294967296;};
- const spec=randMix(null,R),aispec=randMix(null,R),m=DMODS[Math.floor(R()*DMODS.length)];
- return{key:wi.key,idx:wi.idx,w:wi.w,spec,pf:'mix',af:aispec,mod:m,diff:'hard',wk:1};}
+ const spec=randMix(null,R),aispec=randMix(null,R),m=DMODS[Math.floor(R()*DMODS.length)],plan=planRand(R),aplan=planRand(R);
+ return{key:wi.key,idx:wi.idx,w:wi.w,spec,pf:'mix',af:aispec,mod:m,plan,aplan,diff:'hard',wk:1};}
 function weeklyRec(wi){const dd=loadDaily();return dd.wk&&dd.wk.key===(wi||weekInfo()).key?dd.wk:null;}
 function weeklyStreak(){const dd=loadDaily(),wi=weekInfo();return dd.wkLast===wi.idx||dd.wkLast===wi.idx-1?(dd.wkStreak||0):0;}
 function weekScore(g,w){const hp=Math.round(Math.max(0,g.lanes[0].kingHp));return Math.round(g.wave*10+(w===0?60:0)+hp/CFG.KING_HP*20);}
@@ -1431,6 +1451,7 @@ function weekHtml(){const W=weeklyDef(),R=weeklyRec(),st=weeklyStreak(),dl=weekD
  return '<div class="hv"><h2>Wochen-Challenge · KW '+W.w+'</h2><p class="hint" style="margin-top:0">Für alle Spieler gilt diese Woche dieselbe Armee, derselbe Gegner und dieselbe Sonderregel. Spiele so oft du willst, dein bester Versuch zählt. Neue Woche ab Montag (noch '+dl+' Tag'+(dl===1?'':'e')+').</p>'
   +'<div class="sg"><div><b>'+(R&&R.best?R.best.sc:'–')+'</b><small>Bestwert</small></div><div><b>'+(R?R.tries:0)+'</b><small>Versuche</small></div><div><b>'+st+'</b><small>Wochen-Serie</small></div></div>'
   +'<div class="dxh">Sonderregel: '+W.mod.n+'</div><p class="hint" style="margin-top:0">'+W.mod.d+'. Schwierigkeit: Schwer, 15 Wellen.</p>'
+  +'<div class="dxh">Strategie: '+planName(W.plan)+'</div><p class="hint" style="margin-top:0">'+planOf(W.plan).d+(W.aplan!=='bal'?' Der Gegner startet mit: '+planName(W.aplan)+'.':'')+'</p>'
   +'<div class="dxh">Deine Armee ('+fs.length+' Völker)</div><div class="mxbx">'+mx.map(x=>mixRow(x)).join('')+'</div>'
   +'<div class="dxh">Gegner-Armee</div><p class="hint" style="margin:0 0 10px">'+as.join(' · ')+'</p>'
   +'<p class="hint">Erster Abschluss pro Woche: +100 Bonus-XP und +50 Erz. Punkte: Welle mal 10, Sieg +60, dazu bis zu 20 für das König-Leben.</p>'
@@ -1478,7 +1499,8 @@ function buildPick(){
   const p=$('pick');
   p.innerHTML='<div class="pkh"><h2>Neue Partie</h2><p id="savetxt"></p></div>'
    +'<div class="pkc"><div class="pkl">Schwierigkeit</div><div class="seg" id="dpick"></div><div class="pkd" id="dpdesc"></div>'
-   +'<div class="pkl" style="margin-top:10px">Spielende</div><div class="seg s2" id="mpick"></div></div>'
+   +'<div class="pkl" style="margin-top:10px">Spielende</div><div class="seg s2" id="mpick"></div>'
+   +'<div class="pkl" style="margin-top:10px">Strategie</div><div class="chips" id="plpick"></div><div class="pkd" id="pldesc"></div></div>'
    +'<h2 class="pkv">Wähle deine Armee</h2><div class="seg s3" id="pmode"></div><div id="fwrap"><div class="facg" id="fgrid"></div><div id="fcard"></div></div><div id="mixbox" class="mxbx" hidden></div>';
   buildMixUI();
   const DD={easy:['#7bd88f','Entspannt: Gegner schwächer, die KI baut wenig aus.'],normal:['#e9b949','Faire Herausforderung für die meisten Spieler.'],hard:['#ff9a3c','Stärkere KI mit Wirtschaftsbonus.'],insane:['#ff5a4a','Die KI lässt nichts durch und spart nicht.']};
@@ -1488,6 +1510,9 @@ function buildPick(){
   dsc();
   [['w15','Bis Welle 15','Ziel: alle 15 Wellen'],['endless','Endlos','Immer härter']].forEach(([k,l,d])=>{const b=document.createElement('button');b.id='mp-'+k;b.innerHTML='<span>'+l+'</span><small>'+d+'</small>';b.setAttribute('aria-pressed',String(k===gmode));
     b.addEventListener('click',()=>{gmode=k;CFG.ENDLESS=k==='endless';['w15','endless'].forEach(m=>$('mp-'+m).setAttribute('aria-pressed',String(m===k)));});$('mpick').appendChild(b);});
+  {const rp=()=>{const cur=curPlan();$('plpick').innerHTML=PLANS.map(q=>'<button type="button" class="chip" id="pl-'+q.id+'" data-pl="'+q.id+'" aria-pressed="'+(cur===q.id)+'"><b>'+q.e+'</b><br>'+q.n+'</button>').join('')+'<button type="button" class="chip" id="pl-rnd" data-pl="rnd" aria-pressed="'+(cur==='rnd')+'"><b>🎲</b><br>Zufall</button>';
+    const d=cur==='rnd'?'Zufall: bei jedem Start wird ein Plan gewürfelt.':planOf(cur).d;$('pldesc').textContent=d;$('pldesc').style.color=cur==='bal'?'':'var(--gold)';};
+   $('plpick').addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(!b)return;const sv=loadSave();sv.plan=b.dataset.pl;storeSave(sv);rp();});rp();window.__planRend=rp;}
   {let fi=0;const keys=()=>Object.keys(FACTIONS).map((k,i)=>[k,i]).sort((a,b)=>((FAC_LEVEL[a[0]]||0)-(FAC_LEVEL[b[0]]||0))||(a[1]-b[1])).map(a=>a[0]);
    {const K=keys(),ix=K.indexOf(typeof pf!=='undefined'?pf:'');if(ix>=0&&facUnlocked(K[ix]))fi=ix;}
    const rend=()=>{const K=keys();if(fi>=K.length)fi=0;const k=K[fi],f=FACTIONS[k],R=rolesOf(k),c=FACC[k]||'#8affc8';
@@ -2254,7 +2279,7 @@ const TABS=[['game','Spiel'],['waves','Wellen'],['stats','Einheiten'],['dex','Le
 function halfName(l,h){const k=mpGame?mpKind:'';if(l===0)return h===MEI?pname().toUpperCase():(k==='coop'?FRN().toUpperCase():'PARTNER (KI)');if(k==='vs4')return h===0?FRN().toUpperCase():'KI';return h===0?'KI A':'KI B';}
 function LOX(l){return g&&g.m4?(l-VIEW)*CFG.LANE_W:l*(CFG.LANE_W+RV);}
 function aiAll(g){aiSlots(g).forEach(l=>aiBuy(g,l));}
-function reset(){if(mpGame){msg('Im Duell gibt es keinen Neustart.',true);return;}WM_ON=!loadSave().wmOff;MEI=0;BUILD[0].x=24;autoMerc=null;CFG.ENDLESS=gmode==='endless';if(mode4){g=newGame4([pfK(),p2f,e1f,e2f],diff);VIEW=0;}else g=newGame(pfK(),af,diff);g.mixKind=pf==='mix'?MIXKIND:null;g.cardsOn=true;BUILD[1].x=CFG.KING_X;BUILD[2].x=mode4?104:154;if(DAILY&&!mode4)applyDaily(g,DAILY);aiAll(g);sel=null;page='build';openPanel=null;inspect=null;acc=0;$('over').hidden=true;msg('');closeModals();ui();}
+function reset(){if(mpGame){msg('Im Duell gibt es keinen Neustart.',true);return;}WM_ON=!loadSave().wmOff;MEI=0;BUILD[0].x=24;autoMerc=null;CFG.ENDLESS=gmode==='endless';if(mode4){g=newGame4([pfK(),p2f,e1f,e2f],diff);VIEW=0;}else g=newGame(pfK(),af,diff);g.mixKind=pf==='mix'?MIXKIND:null;g.cardsOn=true;{const pov=PLANOV;PLANOV=null;const wk=DAILY&&DAILY.wk,fx=!!(pov||DAILY),me=pov||(wk?DAILY.plan:DAILY?'bal':planPick(curPlan())),ai=()=>wk?DAILY.aplan:fx?'bal':planRand();g.plan=me;applyPlans(g,mode4?[me,ai(),ai(),ai()]:[me,ai()]);}BUILD[1].x=CFG.KING_X;BUILD[2].x=mode4?104:154;if(DAILY&&!mode4)applyDaily(g,DAILY);aiAll(g);sel=null;page='build';openPanel=null;inspect=null;acc=0;$('over').hidden=true;msg('');closeModals();ui();}
 function msg(t,err,ms){if(err){errAt=performance.now();Snd.sfx('err');}const m=$('msg');m.textContent=t||'';m.hidden=!t;m.className='toast'+(err?' err':'');clearTimeout(msgTimer);if(t)msgTimer=setTimeout(()=>{m.hidden=true;},ms||2500);}
 function countText(list){const c={};list.forEach(t=>c[t]=(c[t]||0)+1);return Object.keys(c).map(t=>c[t]+'× '+MERCS[t].name).join(', ');}
 function income(l){return CFG.BASE_INCOME+l.income;}
@@ -2401,7 +2426,7 @@ function renderScore(){
   let h='';
   if(scoreTab==='game'){
     h='<div class="tw"><table><thead><tr><th>Spieler</th><th>Kills</th><th>Leaks</th><th>Einkünfte</th><th>Wert</th></tr></thead><tbody>'+
-      g.lanes.map((l,i)=>'<tr class="'+(i?'e':'w')+'"><td>'+(i?'Ost · '+OPP():'West · '+pname())+'<br><small style="color:var(--muted);font-weight:500">'+FACTIONS[l.fac].name+'</small></td><td>'+(l.kills||0)+'</td><td>'+(l.leaks||0)+'</td><td>+'+income(l)+'</td><td>'+armyValue(l)+'</td></tr>').join('')+'</tbody></table></div>'+
+      g.lanes.map((l,i)=>'<tr class="'+(i?'e':'w')+'"><td>'+(i?'Ost · '+OPP():'West · '+pname())+'<br><small style="color:var(--muted);font-weight:500">'+FACTIONS[l.fac].name+' · '+lanePlan(l)+'</small></td><td>'+(l.kills||0)+'</td><td>'+(l.leaks||0)+'</td><td>+'+income(l)+'</td><td>'+armyValue(l)+'</td></tr>').join('')+'</tbody></table></div>'+
       '<div class="tw"><table><thead><tr><th>Spieler</th><th>König</th><th>Waffe</th><th>Rüstung</th><th>Regen.</th><th>Arbeiter</th></tr></thead><tbody>'+
       g.lanes.map((l,i)=>'<tr class="'+(i?'e':'w')+'"><td>'+(i?'Ost · '+OPP():'West · '+pname())+'</td><td>'+Math.max(0,Math.round(l.kingHp))+'</td><td>'+l.king.w+'</td><td>'+l.king.a+'</td><td>'+l.king.r+'</td><td>'+l.mines.gold+' / '+l.mines.myth+'</td></tr>').join('')+'</tbody></table></div>'+
       '<p class="hint">Kills: besiegte Gegner. Leaks: Gegner, die bis zum König durchkamen. Wert: Gold, das in die Armee investiert wurde.</p>';
@@ -2512,7 +2537,7 @@ function logMatch(){
     const my=mpSwap?1:0,me=g.lanes[my],ai=g.lanes[1-my],k='squadtd-matches',L=JSON.parse(localStorage.getItem(k)||'[]');
     const P=me.pl?me.pl[mpSwap?0:MEI]:me,Q=ai.pl?ai.pl[0]:ai;
     let st=null;try{st=matchStats();}catch(_){}
-    const e={t:Date.now(),win:g.winner===my?1:g.winner===1-my?0:0.5,wave:g.wave,fac:(P&&P.fac)||me.fac,opp:(Q&&Q.fac)||ai.fac,diff:g.insane?'insane':g.diff,v:VERSION,value:Math.round(armyValue(me)),eco:Math.round(me.ecoSpent||0),m:mode,k:Math.round(me.kingHp)};
+    const e={t:Date.now(),win:g.winner===my?1:g.winner===1-my?0:0.5,wave:g.wave,pl:(P&&P.mm)||'bal',fac:(P&&P.fac)||me.fac,opp:(Q&&Q.fac)||ai.fac,diff:g.insane?'insane':g.diff,v:VERSION,value:Math.round(armyValue(me)),eco:Math.round(me.ecoSpent||0),m:mode,k:Math.round(me.kingHp)};
     if(g.mixKind)e.mx=g.mixKind;
     if(g._t0)e.d=Math.min(10800,Math.round((Date.now()-g._t0)/1000));
     if(st){e.dm=st.tot;if(st.best&&st.best.v>0&&st.best.f&&st.best.t)e.bu=[st.best.f,st.best.t];}
@@ -2520,7 +2545,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-150)));}catch(_){}
 }
 
-const VERSION='2.116',VNAME='Wellen-Eigenschaften';
+const VERSION='2.117',VNAME='Strategiewahl';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2680,6 +2705,7 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.117 · Strategiewahl',['Neu: Vor jeder Partie wählst du eine Strategie, angelehnt an das „Mastermind“ aus Legion TD 2: Ausgewogen, Bargeld (+30 Gold), Investor (+6 Einkommen, −40 Gold), Arbeiter-Rausch (Gold- und Holz-Arbeiter gratis, −30 Gold), Burg (König mit Rüstung 1 und Regeneration 1, −45 Gold), Kartell (+40 Holz) und Draufgänger (+40 Gold, dafür König mit 100 Leben weniger). Oder lass den Zufall entscheiden.','Gilt in 1 gegen 1, im 2 gegen 2 und im Freunde-Raum: Dort wählt jeder Spieler seinen Plan, auch dein Freund. Im 2 gegen 2 teilen sich beide Partner den König, also gelten Burg und Draufgänger für das ganze Team.','Die KI wählt ebenfalls einen zufälligen Plan. Tutorial und Tages-Challenge starten immer mit Ausgewogen, in der Wochen-Challenge steht der Plan für alle fest.','Die Pläne wurden mit tausenden KI-Partien ausbalanciert: Keiner ist deutlich besser als die anderen.','Statistik zeigt jetzt deine Siegquote pro Strategie, dazu zwei neue Erfolge: „Plan geht auf“ und „Stratege“.']],
  ['2.116 · Wellen-Eigenschaften',['Neu: Manche Wellen (ab Welle 3, nie Boss, nie zwei hintereinander) haben eine Zusatzregel: Eilig, Zäh, Wütend, Überzahl, Regenerierend, Beutezug, Erschöpft oder Elite.','Die Eigenschaft steht schon in der Bauphase in der Wellenansage (Feld, Kopfzeile und Stand) und wird beim Start der Welle noch einmal eingeblendet.','Sie gilt für beide Seiten gleich, in 1 gegen 1, 2 gegen 2 und im Freunde-Duell. Dort entscheidet der Gastgeber, ob sie an sind.','In den Einstellungen unter „Spiel“ lässt sich das abschalten. Die Anleitung bleibt ohne Eigenschaften. Balance-Test: kein messbarer Unterschied bei Leaks und Siegquote.']],
  ['2.115 · Emotes',['Neu im Freunde-Duell (1 gegen 1, 2 gegen 2 mit und gegen Freund): Schnell-Nachrichten. Tippe oben rechts auf 💬 und wähle zum Beispiel „Gut gespielt!“, „Wow!“ oder „Brauche Hilfe!“.','Dein Freund sieht die Nachricht mit deinem Namen kurz oben im Spielfeld. Zwischen zwei Nachrichten liegen 2,5 Sekunden Pause.','Im Emote-Fenster kannst du Nachrichten vom Freund ausblenden. Die Einstellung bleibt gespeichert.']],
  ['2.114 · Wochen-Challenge',['Neu im Hauptmenü: Wochen-Challenge. Jede Kalenderwoche gilt für alle Spieler dieselbe Mischarmee gegen dieselbe Gegner-Armee, mit einer festen Sonderregel auf Schwer.','Spiele so oft du willst, dein bester Versuch zählt (Welle mal 10, Sieg +60, dazu König-Leben). Die Woche wechselt am Montag.','Erster Abschluss pro Woche: +100 Bonus-XP und +50 Erz. Dazu eine Wochen-Serie und der Erfolg Wochen-Champion.','Die Wochen-Challenge ist im Spielstand-Code enthalten und erscheint in der Statistik als eigene Spielart.']],
@@ -2799,7 +2825,7 @@ const NEWS=[
  ['2.000 · Grundlage',['Neue Karte, Befehlskarte unten rechts, Lexikon, Musik und Effekte','5 Völker, Söldner, König-Ausbau, Boss-Wellen']]
 ];
 let homeView='menu';
-let mpOff=[],mpCode='',mpRole='',mpPing=0,mpFac=null,mpDiff='hard',mpMode='w15',mpBuf={},mpApplied=0,mpLastSnap=0,mpSnapId=0,mpSent=[];
+let mpOff=[],mpCode='',mpRole='',mpPing=0,mpFac=null,mpPlan=null,mpDiff='hard',mpMode='w15',mpBuf={},mpApplied=0,mpLastSnap=0,mpSnapId=0,mpSent=[];
 let mpFN='Freund';function FRN(){try{const o=mpRoom&&mpRoom.peers().find(p=>!p.isMe&&p.kind==='viewer'),n=o&&o.presence&&o.presence.nm;if(n)mpFN=String(n).replace(/[<>&"'`]/g,'').trim().slice(0,14)||'Freund';}catch(e){}return mpFN;}
 function OPP(){return mpGame?FRN():'KI';}
 const MP_URL=location.href.split('#')[0].split('?')[0];
@@ -2870,7 +2896,7 @@ function mpHostCmd(m){
   }
   if(g.m4)g.lanes.forEach(l=>{l.cur=0;});
 }
-function mpBegin(role,myFac,oppFac,order,dif,md,kind,fs,gs){CFG.ENDLESS=md==='endless';
+function mpBegin(role,myFac,oppFac,order,dif,md,kind,fs,gs,pls){CFG.ENDLESS=md==='endless';
   mpKind=kind||'duel';const M=mpKind!=='duel';
   mpGame=role;if(parseMix(myFac)){setPMix(myFac);pf='mix';MIXKIND='mp';}else{pf=myFac;MIXKIND=null;}af=oppFac;speed=1;
   $('home').hidden=true;$('pick').hidden=true;$('play').hidden=false;$('over').hidden=true;
@@ -2881,6 +2907,7 @@ function mpBegin(role,myFac,oppFac,order,dif,md,kind,fs,gs){CFG.ENDLESS=md==='en
   BUILD[1].x=CFG.KING_X;BUILD[0].x=MEI?336:24;BUILD[2].x=M?(MEI?256:104):154;
   if(role==='guest'&&order){CUR_ORDER=order;g.order=order;}
   g.mp=1;g.mpm=mpKind;g.gs=M?(gs||1):1;if(!M)g.lanes.forEach(l=>{l.gold=CFG.START_GOLD;});
+  {const pa=Array.isArray(pls)?pls.slice(0,4).map(planPick):[];if(!M&&role==='guest')pa.reverse();g.plan=pa[M&&role==='guest'?(gs||1):0]||'bal';applyPlans(g,pa);}
   mpReady=[false,false];g.rdMine=false;sel=null;page='build';openPanel=null;inspect=null;acc=0;mpApplied=0;mpBuf={};
   closeModals();msg(mpKind==='coop'?'Team-Spiel gestartet. Du und dein Freund gegen zwei KIs.':mpKind==='vs4'?'2 gegen 2 gestartet. Du + KI gegen deinen Freund + KI.':(role==='host'?'Duell gestartet. Du bist West.':'Duell gestartet. Du spielst gegen deinen Freund.'));
   fit();ui();
@@ -2898,15 +2925,15 @@ function mpExit(){document.body.classList.remove('playing');mpClose();mpGame=nul
 function renderMpGame(show,host){
   const bx=$('mpgame');if(!bx)return;bx.hidden=!show;if(!show)return;
   const o=mpRoom&&mpRoom.peers().find(p=>!p.isMe&&p.kind==='viewer'),of=o&&o.presence&&o.presence.fac;
-  bx.innerHTML='<div class="dxh">Spielart</div><div class="chips">'+[['duel','1 gegen 1'],['coop','2 gegen 2: mit Freund'],['vs4','2 gegen 2: gegen Freund']].map(a=>'<button class="chip" data-mpkind="'+a[0]+'" aria-pressed="'+(mpKind===a[0])+'"'+(host?'':' disabled')+'>'+a[1]+'</button>').join('')+'</div><div class="dxh">Dein Volk</div><div class="chips">'+Object.keys(FACTIONS).map(k=>'<button class="chip" data-mpfac="'+k+'" aria-pressed="'+(mpFac===k)+'">'+FACTIONS[k].name+'</button>').join('')+'<button class="chip" data-mpfac="mix" aria-pressed="'+(!!parseMix(mpFac))+'">🎲 Mischarmee</button></div>'+(parseMix(mpFac)?'<p class="hint">Deine Armee: '+mixText(mpFac)+'. Nochmal auf Mischarmee tippen würfelt neu.</p>':'')+'<div class="dxh">Schwierigkeit der Wellen</div><div class="chips">'+[['easy','Leicht'],['normal','Normal'],['hard','Schwer']].map(a=>'<button class="chip" data-mpdiff="'+a[0]+'" aria-pressed="'+(mpDiff===a[0])+'"'+(host?'':' disabled')+'>'+a[1]+'</button>').join('')+'</div><div class="dxh">Spielende</div><div class="chips">'+[['w15','Bis Welle 15'],['endless','Endlos']].map(a=>'<button class="chip" data-mpmode="'+a[0]+'" aria-pressed="'+(mpMode===a[0])+'"'+(host?'':' disabled')+'>'+a[1]+'</button>').join('')+'</div>'
-    +'<p class="hint">'+(of&&facOk(of)?FRN()+' spielt: '+facName(of)+(parseMix(of)?' ('+mixText(of)+')':'')+'. ':'')+(host?'Wenn ihr beide bereit seid, starte das Spiel.':'Der Gastgeber startet gleich das Spiel.')+'</p>'
+  bx.innerHTML='<div class="dxh">Spielart</div><div class="chips">'+[['duel','1 gegen 1'],['coop','2 gegen 2: mit Freund'],['vs4','2 gegen 2: gegen Freund']].map(a=>'<button class="chip" data-mpkind="'+a[0]+'" aria-pressed="'+(mpKind===a[0])+'"'+(host?'':' disabled')+'>'+a[1]+'</button>').join('')+'</div><div class="dxh">Dein Volk</div><div class="chips">'+Object.keys(FACTIONS).map(k=>'<button class="chip" data-mpfac="'+k+'" aria-pressed="'+(mpFac===k)+'">'+FACTIONS[k].name+'</button>').join('')+'<button class="chip" data-mpfac="mix" aria-pressed="'+(!!parseMix(mpFac))+'">🎲 Mischarmee</button></div>'+(parseMix(mpFac)?'<p class="hint">Deine Armee: '+mixText(mpFac)+'. Nochmal auf Mischarmee tippen würfelt neu.</p>':'')+'<div class="dxh">Deine Strategie</div><div class="chips">'+PLANS.map(q=>'<button class="chip" data-mpplan="'+q.id+'" aria-pressed="'+((mpPlan||'bal')===q.id)+'">'+q.e+' '+q.n+'</button>').join('')+'<button class="chip" data-mpplan="rnd" aria-pressed="'+(mpPlan==='rnd')+'">🎲 Zufall</button></div><p class="hint">'+(mpPlan==='rnd'?'Zufall: dein Plan wird beim Start gewürfelt.':planOf(mpPlan||'bal').d)+'</p>'+'<div class="dxh">Schwierigkeit der Wellen</div><div class="chips">'+[['easy','Leicht'],['normal','Normal'],['hard','Schwer']].map(a=>'<button class="chip" data-mpdiff="'+a[0]+'" aria-pressed="'+(mpDiff===a[0])+'"'+(host?'':' disabled')+'>'+a[1]+'</button>').join('')+'</div><div class="dxh">Spielende</div><div class="chips">'+[['w15','Bis Welle 15'],['endless','Endlos']].map(a=>'<button class="chip" data-mpmode="'+a[0]+'" aria-pressed="'+(mpMode===a[0])+'"'+(host?'':' disabled')+'>'+a[1]+'</button>').join('')+'</div>'
+    +'<p class="hint">'+(of&&facOk(of)?FRN()+' spielt: '+facName(of)+(parseMix(of)?' ('+mixText(of)+')':'')+(o.presence.pl&&(planOk(o.presence.pl)||o.presence.pl==='rnd')?', Strategie '+(o.presence.pl==='rnd'?'Zufall':planOf(o.presence.pl).n):'')+'. ':'')+(host?'Wenn ihr beide bereit seid, starte das Spiel.':'Der Gastgeber startet gleich das Spiel.')+'</p>'
     +(host?'<button class="hbtn main" id="mp-start"><b>Spiel starten</b><small>'+(mpKind==='duel'?'1 gegen 1':mpKind==='coop'?'2 gegen 2: ihr gegen zwei KIs':'2 gegen 2: du + KI gegen Freund + KI')+', Bauphase beginnt sofort</small></button>':'');
   const sb=$('mp-start');if(sb)sb.addEventListener('click',()=>{if(!facOk(mpFac))mpFac=facOk(pfK())?pfK():'natur';
-    const o2=mpRoom.peers().find(p=>!p.isMe&&p.kind==='viewer'),f2=o2&&o2.presence&&o2.presence.fac,gf=(f2&&facOk(f2))?f2:'natur';const ks=Object.keys(FACTIONS).sort(()=>Math.random()-.5),mx=!!(parseMix(mpFac)||parseMix(gf)),A1=mx?randMix():ks[0],A2=mx?randMix():ks[1],fs=mpKind==='coop'?[mpFac,gf,A1,A2]:mpKind==='vs4'?[mpFac,A1,gf,A2]:null,gs=mpKind==='coop'?1:mpKind==='vs4'?2:1;
-    WM_ON=!loadSave().wmOff;mpBegin('host',mpFac,gf,undefined,mpDiff,mpMode,mpKind,fs,gs);
-    mpRoom.emit('start',{wm:WM_ON?1:0,df:mpDiff,md:mpMode,hf:mpFac,gf,o:Array.from(g.order),m:g.order.mix,k:mpKind,fs,gs}).catch(()=>{});});
+    const o2=mpRoom.peers().find(p=>!p.isMe&&p.kind==='viewer'),f2=o2&&o2.presence&&o2.presence.fac,gf=(f2&&facOk(f2))?f2:'natur';const ks=Object.keys(FACTIONS).sort(()=>Math.random()-.5),mx=!!(parseMix(mpFac)||parseMix(gf)),A1=mx?randMix():ks[0],A2=mx?randMix():ks[1],gp=planPick(o2&&o2.presence&&o2.presence.pl),hp=planPick(mpPlan||'bal'),ap1=planRand(),ap2=planRand(),pls=mpKind==='coop'?[hp,gp,ap1,ap2]:mpKind==='vs4'?[hp,ap1,gp,ap2]:[hp,gp],fs=mpKind==='coop'?[mpFac,gf,A1,A2]:mpKind==='vs4'?[mpFac,A1,gf,A2]:null,gs=mpKind==='coop'?1:mpKind==='vs4'?2:1;
+    WM_ON=!loadSave().wmOff;mpBegin('host',mpFac,gf,undefined,mpDiff,mpMode,mpKind,fs,gs,pls);
+    mpRoom.emit('start',{wm:WM_ON?1:0,df:mpDiff,md:mpMode,hf:mpFac,gf,o:Array.from(g.order),m:g.order.mix,k:mpKind,fs,gs,pls}).catch(()=>{});});
 }
-document.addEventListener('click',ev=>{const bk=ev.target.closest&&ev.target.closest('[data-mpkind]');if(bk&&mpRoom&&mpRole==='host'){mpKind=bk.dataset.mpkind;renderMpGame(true,true);return;}const bm=ev.target.closest&&ev.target.closest('[data-mpmode]');if(bm&&mpRoom&&mpRole==='host'){mpMode=bm.dataset.mpmode;renderMpGame(true,true);return;}const bd=ev.target.closest&&ev.target.closest('[data-mpdiff]');if(bd&&mpRoom&&mpRole==='host'){mpDiff=bd.dataset.mpdiff;renderMpGame(true,true);return;}const b=ev.target.closest&&ev.target.closest('[data-mpfac]');if(!b||!mpRoom)return;mpFac=b.dataset.mpfac==='mix'?draftRoll():b.dataset.mpfac;mpRoom.presence({fac:mpFac,nm:pname()}).catch(()=>{});renderMpGame(true,mpRole==='host');});
+document.addEventListener('click',ev=>{const bk=ev.target.closest&&ev.target.closest('[data-mpkind]');if(bk&&mpRoom&&mpRole==='host'){mpKind=bk.dataset.mpkind;renderMpGame(true,true);return;}const bm=ev.target.closest&&ev.target.closest('[data-mpmode]');if(bm&&mpRoom&&mpRole==='host'){mpMode=bm.dataset.mpmode;renderMpGame(true,true);return;}const bd=ev.target.closest&&ev.target.closest('[data-mpdiff]');if(bd&&mpRoom&&mpRole==='host'){mpDiff=bd.dataset.mpdiff;renderMpGame(true,true);return;}const bp=ev.target.closest&&ev.target.closest('[data-mpplan]');if(bp&&mpRoom){mpPlan=bp.dataset.mpplan;mpRoom.presence({fac:mpFac,pl:mpPlan,nm:pname()}).catch(()=>{});renderMpGame(true,mpRole==='host');return;}const b=ev.target.closest&&ev.target.closest('[data-mpfac]');if(!b||!mpRoom)return;mpFac=b.dataset.mpfac==='mix'?draftRoll():b.dataset.mpfac;mpRoom.presence({fac:mpFac,pl:mpPlan,nm:pname()}).catch(()=>{});renderMpGame(true,mpRole==='host');});
 async function mpEnter(code,role){
   mpClose();mpRole=role;mpCode=code;if(!mpFac)mpFac=pfK();
   let lib=null;try{lib=window.claude&&await window.claude.use('room');}catch(_){}
@@ -2924,11 +2951,11 @@ async function mpEnter(code,role){
   mpOff.push(r.on('pong',m=>{if(!m.isMe&&m.data&&m.data.ts){mpPing=Date.now()-m.data.ts;if(!mpGame)show();}}));
   mpOff.push(r.on('cmd',mpHostCmd));
   mpOff.push(r.on('emote',m=>{if(!m.isMe)emRecvMsg(m.data);}));
-  mpOff.push(r.on('start',m=>{if(m.isMe||role!=='guest'||!m.data)return;const d=m.data,ord=(d.o||[]).slice();ord.mix=d.m||[];WM_ON=d.wm===undefined?false:!!d.wm;mpBegin('guest',facOk(d.gf)?d.gf:(facOk(mpFac)?mpFac:'natur'),facOk(d.hf)?d.hf:'natur',ord,d.df,d.md,d.k,d.fs,d.gs);}));
+  mpOff.push(r.on('start',m=>{if(m.isMe||role!=='guest'||!m.data)return;const d=m.data,ord=(d.o||[]).slice();ord.mix=d.m||[];WM_ON=d.wm===undefined?false:!!d.wm;mpBegin('guest',facOk(d.gf)?d.gf:(facOk(mpFac)?mpFac:'natur'),facOk(d.hf)?d.hf:'natur',ord,d.df,d.md,d.k,d.fs,d.gs,d.pls);}));
   mpOff.push(r.on('snap',m=>{if(m.isMe||mpGame!=='guest'||!m.data)return;const d=m.data;let b=mpBuf[d.s];if(!b){mpBuf={};b=mpBuf[d.s]={n:d.n,p:[],c:0};}
     if(b.p[d.i]===undefined){b.p[d.i]=d.d;b.c++;}
     if(b.c===b.n&&d.s>mpApplied){mpApplied=d.s;try{mpApply(JSON.parse(b.p.join('')));}catch(e){}}}));
-  r.presence({role,fac:mpFac,nm:pname()}).catch(()=>{});
+  if(!mpPlan)mpPlan=curPlan();r.presence({role,fac:mpFac,pl:mpPlan,nm:pname()}).catch(()=>{});
   show();return true;
 }
 async function mpHost(){
@@ -2979,6 +3006,8 @@ function statsHtml(){
     const ok=Object.keys(O).sort((a,b)=>O[b].n-O[a].n);
     if(ok.length){h+='<div class="dxh">Gegner-Völker</div>'+ok.slice(0,8).map(k=>barRow(FACTIONS[k].name,O[k].n,O[k].w)).join('');
       const hard=ok.filter(k=>O[k].n>=3).sort((a,b)=>O[a].w/O[a].n-O[b].w/O[b].n)[0];if(hard&&O[hard].w/O[hard].n<0.6)h+='<p class="hint">Härtester Gegner bisher: <b>'+FACTIONS[hard].name+'</b> ('+Math.round(100*O[hard].w/O[hard].n)+' % Siege). Schau im Lexikon nach seinen Schwächen.</p>';}
+    const PS={};L.forEach(x=>{if(x.pl&&planOk(x.pl)&&x.m!=='tut'){const q=PS[x.pl]||(PS[x.pl]={n:0,w:0});q.n++;q.w+=x.win===1?1:0;}});const pk=Object.keys(PS).sort((a,b)=>PS[b].n-PS[a].n);
+    if(pk.length>1||(pk.length===1&&pk[0]!=='bal'))h+='<div class="dxh">Strategien (Siegquote)</div>'+pk.map(k=>barRow(planName(k),PS[k].n,PS[k].w)).join('');
     const mk=Object.keys(M).sort((a,b)=>M[b].n-M[a].n);
     if(mk.length)h+='<div class="dxh">Spielarten</div>'+mk.map(k=>barRow(MODE_N[k],M[k].n,M[k].w)).join('');
     const uk=Object.keys(U).sort((a,b)=>U[b]-U[a]).slice(0,5);
@@ -3151,6 +3180,8 @@ const ACH=[
  {id:'t2',n:'Teamgeist',d:'Gewinne eine 2-gegen-2-Partie.',ic:'👥',r:40,ok:A=>!!(A.c&&A.c.win&&(A.c.mode==='m2'||A.c.mode==='f2'))},
  {id:'mx1',n:'Bunte Mischung',d:'Gewinne mit einer Armee aus dem Zufalls-Draft.',ic:'🎲',r:40,ok:A=>!!(A.c&&A.c.win&&A.c.mx==='draft')||A.L.some(x=>x.win===1&&x.mx==='draft')},
  {id:'mx2',n:'Maßgeschneidert',d:'Gewinne mit einer selbst zusammengestellten Armee.',ic:'🧩',r:40,ok:A=>!!(A.c&&A.c.win&&A.c.mx==='own')||A.L.some(x=>x.win===1&&x.mx==='own')},
+ {id:'pn1',n:'Plan geht auf',d:'Gewinne eine Partie mit einer anderen Strategie als Ausgewogen.',ic:'🧠',r:30,ok:A=>!!(A.c&&A.c.win&&A.c.pl&&A.c.pl!=='bal')||A.L.some(x=>x.win===1&&x.pl&&x.pl!=='bal')},
+ {id:'pn5',n:'Stratege',d:'Gewinne mit 5 verschiedenen Strategien.',ic:'♟️',r:80,pr:A=>[A.nPL,5]},
  {id:'lv10',n:'Aufsteiger',d:'Erreiche Level 10.',ic:'📈',r:50,pr:A=>[A.lv,10]},
  {id:'lv25',n:'Meister',d:'Erreiche Level 25.',ic:'🏅',r:150,pr:A=>[A.lv,25]},
  {id:'tu',n:'Rekrut',d:'Schließe die Anleitung bei Feldwebel Schnauz ab.',ic:'🪖',r:15,ok:A=>A.sv.tut===1},
@@ -3160,12 +3191,12 @@ const ACH=[
 function achCtx(){
   const my=mpSwap?1:0,me=g.lanes[my],mode=matchMode();if(mode==='tut')return null;let st=null;try{st=matchStats();}catch(e){}
   const P=me.pl?me.pl[mpSwap?0:MEI]:me;
-  return{mode,win:g.winner===my,st,kf:me.kingHp/CFG.KING_HP,mines:me.mines||{gold:0,myth:0},sent:Object.values(me.sent||{}).reduce((a,b)=>a+(b|0),0),diff:g.insane?'insane':(g.diff||'normal'),hr:new Date().getHours(),wave:g.wave,dur:g._t0?(Date.now()-g._t0)/1000:0,fac:(P&&P.fac)||me.fac,mx:g.mixKind||null};
+  return{mode,win:g.winner===my,st,kf:me.kingHp/CFG.KING_HP,mines:me.mines||{gold:0,myth:0},sent:Object.values(me.sent||{}).reduce((a,b)=>a+(b|0),0),diff:g.insane?'insane':(g.diff||'normal'),hr:new Date().getHours(),wave:g.wave,dur:g._t0?(Date.now()-g._t0)/1000:0,fac:(P&&P.fac)||me.fac,mx:g.mixKind||null,pl:(P&&P.mm)||'bal'};
 }
 function achEnv(c){
   const sv=loadSave(),L=loadMatches();let run=0,br=0;L.forEach(x=>{if(x.win===1){run++;br=Math.max(br,run);}else run=0;});
   const best=sv.best||{},fw=sv.fw||{};
-  return{sv,L,c,run:br,bw:Math.max(0,...Object.values(best),0),ew:L.reduce((a,x)=>x.m==='endless'?Math.max(a,x.wave):a,0),streak:dailyStreak(),nF:Object.keys(best).filter(k=>best[k]>0&&FACTIONS[k]&&k!=='mix').length,nFW:Object.keys(fw).filter(k=>fw[k]>0&&FACTIONS[k]&&k!=='mix').length,lv:lvInfo(sv.xp).L};
+  return{sv,L,c,run:br,bw:Math.max(0,...Object.values(best),0),ew:L.reduce((a,x)=>x.m==='endless'?Math.max(a,x.wave):a,0),streak:dailyStreak(),nF:Object.keys(best).filter(k=>best[k]>0&&FACTIONS[k]&&k!=='mix').length,nFW:Object.keys(fw).filter(k=>fw[k]>0&&FACTIONS[k]&&k!=='mix').length,lv:lvInfo(sv.xp).L,nPL:(()=>{const S=new Set();L.forEach(x=>{if(x.win===1&&x.pl&&planOk(x.pl)&&x.m!=='tut')S.add(x.pl);});if(c&&c.win&&c.pl&&planOk(c.pl))S.add(c.pl);return S.size;})()};
 }
 function achDone(a,A){const u=A.sv.ach&&A.sv.ach[a.id];if(u)return true;if(a.ok)return !!a.ok(A);if(a.pr){const p=a.pr(A);return p[0]>=p[1];}return false;}
 function achCheck(c){
@@ -3718,7 +3749,7 @@ function tutTick(){
   tutShow();
 }
 setInterval(tutTick,250);
-function startTutorial(){DAILY=null;mode4=false;mpClose();mpGame=null;pf='natur';af='bestien';diff='easy';gmode='w15';CFG.ENDLESS=false;
+function startTutorial(){DAILY=null;PLANOV='bal';mode4=false;mpClose();mpGame=null;pf='natur';af='bestien';diff='easy';gmode='w15';CFG.ENDLESS=false;
  $('home').hidden=true;$('pick').hidden=true;$('play').hidden=false;document.body.classList.add('playing');reset();fit();
  CUR_ORDER[0]='fast';CUR_ORDER[1]='normal';CUR_ORDER[2]='geist';if(CUR_ORDER.mix){CUR_ORDER.mix[0]=[];CUR_ORDER.mix[1]=[];CUR_ORDER.mix[2]=[];}
  g._tut=1;WM_ON=false;g.lanes[0].gold+=110;TUT={i:0,bn:{}};tutShow();}
