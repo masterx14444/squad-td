@@ -352,7 +352,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.118</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.119</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -617,7 +617,12 @@ const CARDS=[
  {id:'beute',n:'Beutezug',tag:'sofort',d:g=>'+'+(40+8*g.wave)+' Gold und +'+Math.round(CFG.MYTH_PER_ROUND*1.5)+' Holz',ap:(g,P)=>{P.gold+=40+8*g.wave;P.myth+=Math.round(CFG.MYTH_PER_ROUND*1.5);}},
  {id:'genesung',n:'Königs-Genesung',tag:'sofort',d:()=>'König wird voll geheilt',ap:(g,P,l)=>{l.kingHp=CFG.KING_HP;}},
  {id:'plate',n:'Panzerplatten',tag:'dauerhaft',d:()=>'Alle Einheiten dauerhaft +6% Leben',perm:{k:'hp',v:.06}},
- {id:'handel2',n:'Schwarzmarkt',tag:'dauerhaft',d:()=>'+2 Einkommen pro Runde und sofort +40 Gold',ap:(g,P)=>{P.income+=2;P.gold+=40;}}
+ {id:'handel2',n:'Schwarzmarkt',tag:'dauerhaft',d:()=>'+2 Einkommen pro Runde und sofort +40 Gold',ap:(g,P)=>{P.income+=2;P.gold+=40;}},
+ /* Karten mit Kompromiss, angelehnt an die Legion-Zauber aus Legion TD 2 */
+ {id:'ritual',n:'Dunkles Ritual',tag:'sofort',d:g=>'+'+(130+22*g.wave)+' Gold, aber der König verliert 15% seines Lebens',ap:(g,P,l)=>{P.gold+=130+22*g.wave;l.kingHp=Math.min(l.kingHp,Math.max(CFG.KING_HP*0.12,l.kingHp-CFG.KING_HP*0.15));}},
+ {id:'invest',n:'Investition',tag:'dauerhaft',cost:g=>Math.max(10,35-2*g.wave),d:g=>'Kostet '+Math.max(10,35-2*g.wave)+' Gold und bringt dafür +12 Einkommen pro Runde dauerhaft',ap:(g,P)=>{P.income+=12;}},
+ {id:'pawn',n:'Pfandhaus',tag:'5 Wellen',d:()=>'+40 Gold. 5 Wellen lang erstattet Verkaufen 100% statt 70% und Verschieben kostet nichts',ap:(g,P)=>{P.gold+=40;},tmp:{k:'pawn',v:.3}},
+ {id:'aderlass',n:'Aderlass',tag:'dauerhaft',d:()=>'Der König verliert 10% seines Lebens, dafür alle Einheiten dauerhaft +14% Schaden',ap:(g,P,l)=>{l.kingHp=Math.min(l.kingHp,Math.max(CFG.KING_HP*0.12,l.kingHp-CFG.KING_HP*0.1));},perm:{k:'dmg',v:.14}}
 ];
 const MERCH=[
  {id:'m_heal',n:'Heiltrank-Händler',tag:'Händler',cost:g=>30+5*g.wave,d:g=>'Kosten '+(30+5*g.wave)+' Gold: König wird voll geheilt',ap:(g,P,l)=>{l.kingHp=CFG.KING_HP;}},
@@ -638,7 +643,7 @@ function spawnMerc(g,l,pi,type,paid){const lane=g.lanes[l],sp=mercSpot(g,l,pi,ty
  const nu={id:_id++,type,fac:lane.fac,fz:1,own:lane.pl?(pi||0):lane.cur,cx,cy,x:cx*CFG.CELL+CFG.CELL/2,y:CFG.GRID_Y+cy*CFG.CELL+CFG.CELL/2,hp:d.hp,maxhp:d.hp,cd:0,lvl:1,paid,bfs:lane.bf};
  if(g.phase==='fight')nu.mr=1;lane.units.push(nu);const st=ustats(nu);nu.maxhp=st.maxhp;nu.hp=st.maxhp;lane.mcN=(lane.mcN||0)+1;return true;}
 function applyCard(g,l,id,pi){const c=CARD_BY[id],lane=g.lanes[l],P=lane.pl?lane.pl[pi||0]:lane;lane.bf=lane.bf||[];
- if(c.cost)P.gold-=c.cost(g);
+ if(c.cost)P.gold=Math.max(0,P.gold-c.cost(g));
  if(c.merc)spawnMerc(g,l,pi,c.merc,c.cost(g));
  if(c.ap)c.ap(g,P,lane);
  if(c.tmp)[].concat(c.tmp).forEach(x=>lane.bf.push({k:x.k,v:x.v,left:5}));
@@ -646,7 +651,7 @@ function applyCard(g,l,id,pi){const c=CARD_BY[id],lane=g.lanes[l],P=lane.pl?lane
  lane.units.forEach(u=>{u.bfs=lane.bf;const s=ustats(u);u.maxhp=s.maxhp;u.hp=Math.max(u.hp,s.maxhp);});}
 function pickCards(){const a=CARDS.slice(),o=[];while(o.length<3){o.push(a.splice(Math.floor(Math.random()*a.length),1)[0].id);}return o;}
 function pickCard(g,l,i,pi){const key=(g.mp&&l===1&&g.mpm!=='coop')?'cards2':'cards',C=g[key];if(!C||C.pick!=null)return;const say=t=>{if(key==='cards2')g.cm2={t,n:((g.cm2&&g.cm2.n)||0)+1};else g.cardMsg=t;};if(i<0){C.pick='skip';say('Der Händler zieht weiter.');g[key]=null;return;}const id=C.opts[i],cc=CARD_BY[id],LP0=g.lanes[l],PP=LP0.pl?LP0.pl[pi||0]:LP0;if(!cc)return;if(cc.cost&&PP.gold<cc.cost(g))return;if(cc.merc&&!mercSpot(g,l,pi,cc.merc)){say('Kein freier Platz für den Söldner.');return;}C.pick=id;applyCard(g,l,id,pi);say((cc.cost?'Gekauft: ':'Karte gewählt: ')+cc.n+' – '+cc.d(g));g[key]=null;}
-function bfText(lane){const b=lane.bf||[];if(!b.length)return '';const m={dmg:'Schaden',hp:'Leben',rate:'Tempo',heal:'Heilung'},t={};b.forEach(x=>{const k=m[x.k]+(x.left<99?' ('+x.left+' W.)':'');t[k]=(t[k]||0)+x.v;});return Object.keys(t).map(k=>(t[k]>=0?'+':'')+Math.round(t[k]*100)+'% '+k).join(' · ');}
+function bfText(lane){const b=lane.bf||[];if(!b.length)return '';const m={dmg:'Schaden',hp:'Leben',rate:'Tempo',heal:'Heilung',pawn:'Verkaufserlös'},t={};b.forEach(x=>{const k=m[x.k]+(x.left<99?' ('+x.left+' W.)':'');t[k]=(t[k]||0)+x.v;});return Object.keys(t).map(k=>(t[k]>=0?'+':'')+Math.round(t[k]*100)+'% '+k).join(' · ');}
 function ustats(u){const s=ustats0(u),b=ubr(u);if(b){s.maxhp=Math.round(s.maxhp*(1+(b.hp||0)));s.dmg*=1+(b.dmg||0);s.heal*=1+(b.heal||0);s.rate*=1-(b.rate||0);s.range+=b.range||0;s.aoe=b.aoe||0;s.sp=b.sp||0;}
  const B=u.bfs;if(B&&B.length)for(const x of B){if(x.k==='dmg'){s.dmg*=1+x.v;if(s.heal)s.heal*=1+x.v;}else if(x.k==='heal'){if(s.heal)s.heal*=1+x.v;}else if(x.k==='hp')s.maxhp=Math.round(s.maxhp*(1+x.v));else if(x.k==='rate')s.rate*=1-x.v;}
  {const gw_=gbonus(u,'w'),ga_=gbonus(u,'a'),gs_=gbonus(u,'s');if(gw_){s.dmg*=1+gw_;if(s.heal)s.heal*=1+gw_;}if(ga_)s.maxhp=Math.round(s.maxhp*(1+ga_));if(gs_)s.rate*=1-gs_;}
@@ -821,13 +826,15 @@ function place(g,l,cx,cy,type){
  {const nu=lane.units[lane.units.length-1];if(g.phase==='fight')nu.mr=1;if(nu.bfs&&nu.bfs.length){const s=ustats(nu);nu.maxhp=s.maxhp;nu.hp=s.maxhp;}}
  return true;
 }
+function pawnV(lane){return (lane.bf||[]).reduce((a,x)=>a+(x.k==='pawn'&&x.left>0?x.v:0),0);}
+function sellRate(lane){return Math.min(1,CFG.SELL_RATE+pawnV(lane));}
 function sell(g,l,cx,cy){
  const lane=LP(g,l);if(!canBuild(g))return false;
  const u=unitAt(lane,cx,cy);if(!u)return false;if(lane.pl&&u.own!==lane.cur)return false;
- lane.gold+=Math.floor(u.paid*CFG.SELL_RATE);{const tv=u.tot||0;lane.stSold=(lane.stSold||0)+tv;if(tv>(lane.sbv||0)){lane.sbv=tv;lane.sbn=uname(u);lane.sbt=u.type;lane.sbf=u.fac;}}
+ lane.gold+=Math.floor(u.paid*sellRate(lane));{const tv=u.tot||0;lane.stSold=(lane.stSold||0)+tv;if(tv>(lane.sbv||0)){lane.sbv=tv;lane.sbn=uname(u);lane.sbt=u.type;lane.sbf=u.fac;}}
  lane.units.splice(lane.units.indexOf(u),1);return true;
 }
-function moveCost(lane,u){const d=LU(lane,u.type);return Math.ceil((u.paid||(d&&d.cost)||0)*0.25);}
+function moveCost(lane,u){if(pawnV(lane)>0)return 0;const d=LU(lane,u.type);return Math.ceil((u.paid||(d&&d.cost)||0)*0.25);}
 function moveUnit(g,l,x1,y1,x2,y2){
  const lane=LP(g,l);if(!canBuild(g))return'phase';
  const u=unitAt(lane,x1,y1);if(!u)return'none';if(lane.pl&&u.own!==lane.cur)return'none';
@@ -2353,7 +2360,7 @@ function cmds(){
     A[11]=back;
   }else if(page==='unit'&&inspect){
     const u=inspect,max=u.lvl>=CFG.MAX_LVL,fork=u.lvl===2&&!u.br&&!u.fz,uc=upCost(u);
-    const sellB={g:'✕',l:'+'+Math.floor((u.paid||0)*CFG.SELL_RATE),cc:'g',need:1,tip:{t:'Verkaufen',c:'+'+Math.floor((u.paid||0)*CFG.SELL_RATE)+' Gold',d:['Entfernt die Einheit.']},on:()=>{pendUp=null;sell(g,MEI,u.cx,u.cy);inspect=null;page='build';}};
+    const sellB={g:'✕',l:'+'+Math.floor((u.paid||0)*sellRate(me)),cc:'g',need:1,tip:{t:'Verkaufen',c:'+'+Math.floor((u.paid||0)*sellRate(me))+' Gold',d:['Entfernt die Einheit.']},on:()=>{pendUp=null;sell(g,MEI,u.cx,u.cy);inspect=null;page='build';}};
     A[8]=sellB;
     {const mc=moveCost(me,u),on2=movePend===u;A[7]={g:'⇄',l:on2?'Abbrechen':mc,cc:'g',need:1,act:on2,poor:!on2&&me.gold<mc,tip:{t:'Verschieben',c:mc+' Gold (25% vom bisher eingesetzten Gold)',d:['Tippe danach auf ein freies Feld deines Bauplatzes. Die Einheit behält Stufe und Zweig.','Nur in der Bauphase.']},on:()=>{fusePend=null;movePend=on2?null:u;msg(movePend?'Tippe auf ein freies Feld, wohin die Einheit soll.':'Verschieben abgebrochen.');}};}
     if(FACTIONS[u.fac].fuse&&!u.fz&&FZK[u.type]){const on_=fusePend===u;A[2]={g:'⊕',l:on_?'Abbrechen':FUSE_FEE,cc:'g',need:1,act:on_,poor:!on_&&me.gold<FUSE_FEE,tip:{t:'Verschmelzen',c:FUSE_FEE+' Gold',d:['Tippe danach auf eine Grundeinheit direkt daneben. Beide werden zu einer neuen Einheit.','Gleich + gleich: größere Version. Verschieden: ganz neue Einheit.','Steinling+Funkenwicht: Lavagolem · Steinling+Sporling: Moosgolem · Funkenwicht+Sporling: Zunderpilz']},on:()=>{movePend=null;fusePend=on_?null:u;msg(fusePend?'Tippe auf eine benachbarte Grundeinheit (grün markiert).':'Verschmelzen abgebrochen.');}};}
@@ -2557,7 +2564,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-150)));}catch(_){}
 }
 
-const VERSION='2.118',VNAME='Armeewert-Richtwert';
+const VERSION='2.119',VNAME='Risiko-Karten';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2717,6 +2724,7 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.119 · Risiko-Karten',['Vier neue Belohnungs-Karten nach Boss-Wellen, angelehnt an die Legion-Zauber aus Legion TD 2: Jede hat einen Preis.','Dunkles Ritual: viel Gold sofort, dafür verliert der König 15% seines Lebens. Aderlass: alle Einheiten dauerhaft +14% Schaden, dafür verliert der König 10% Leben.','Investition: kostet etwas Gold und bringt dauerhaft +12 Einkommen pro Runde. Pfandhaus: +40 Gold, dazu erstattet Verkaufen 5 Wellen lang 100% und Verschieben kostet nichts.','Alle Karten wurden mit KI-Partien gemessen, damit keine klar zu stark oder nutzlos ist. Gilt für 1 gegen 1, 2 gegen 2 und Freunde-Duell. Das Lexikon zeigt sie unter „Karten“.']],
  ['2.118 · Armeewert-Richtwert',['Neu in der Bauphase: Unten links im Spielfeld zeigt ein Balken deinen Armeewert (Summe der Kaufpreise deiner Einheiten) im Vergleich zu einem Richtwert für die nächste Welle. Die Farbe sagt dir sofort, wie es aussieht: Zu schwach, Knapp, Solide oder Sicher.','Der Richtwert kommt aus Messungen mit tausenden KI-Partien: Wer unter etwa 60 % davon blieb, ließ in den Tests fast immer Gegner durch, ab 110 % fast nie.','Er passt sich an Schwierigkeit, Wellen-Eigenschaften und den Spielmodus an. Im 2 gegen 2 zählt der Wert des ganzen Teams.','Tippe auf den Balken für eine Erklärung. In den Einstellungen lässt er sich abschalten, im Tutorial ist er aus.']],
  ['2.117 · Strategiewahl',['Neu: Vor jeder Partie wählst du eine Strategie, angelehnt an das „Mastermind“ aus Legion TD 2: Ausgewogen, Bargeld (+30 Gold), Investor (+6 Einkommen, −40 Gold), Arbeiter-Rausch (Gold- und Holz-Arbeiter gratis, −30 Gold), Burg (König mit Rüstung 1 und Regeneration 1, −45 Gold), Kartell (+40 Holz) und Draufgänger (+40 Gold, dafür König mit 100 Leben weniger). Oder lass den Zufall entscheiden.','Gilt in 1 gegen 1, im 2 gegen 2 und im Freunde-Raum: Dort wählt jeder Spieler seinen Plan, auch dein Freund. Im 2 gegen 2 teilen sich beide Partner den König, also gelten Burg und Draufgänger für das ganze Team.','Die KI wählt ebenfalls einen zufälligen Plan. Tutorial und Tages-Challenge starten immer mit Ausgewogen, in der Wochen-Challenge steht der Plan für alle fest.','Die Pläne wurden mit tausenden KI-Partien ausbalanciert: Keiner ist deutlich besser als die anderen.','Statistik zeigt jetzt deine Siegquote pro Strategie, dazu zwei neue Erfolge: „Plan geht auf“ und „Stratege“.']],
  ['2.116 · Wellen-Eigenschaften',['Neu: Manche Wellen (ab Welle 3, nie Boss, nie zwei hintereinander) haben eine Zusatzregel: Eilig, Zäh, Wütend, Überzahl, Regenerierend, Beutezug, Erschöpft oder Elite.','Die Eigenschaft steht schon in der Bauphase in der Wellenansage (Feld, Kopfzeile und Stand) und wird beim Start der Welle noch einmal eingeblendet.','Sie gilt für beide Seiten gleich, in 1 gegen 1, 2 gegen 2 und im Freunde-Duell. Dort entscheidet der Gastgeber, ob sie an sind.','In den Einstellungen unter „Spiel“ lässt sich das abschalten. Die Anleitung bleibt ohne Eigenschaften. Balance-Test: kein messbarer Unterschied bei Leaks und Siegquote.']],
