@@ -352,7 +352,7 @@ details.how ul{margin:6px 0 2px;padding-left:18px}
     <div class="modal-in">
       <div class="mhead"><strong style="flex:1;font-family:var(--font-display);font-size:18px">Menü</strong><button class="mx" id="menux" aria-label="Schließen">✕</button></div>
       <div class="mrow"><button id="speed">Tempo 1×</button><button id="restart">Neustart</button><button id="facbtn">Volk wählen</button><button id="homebtn">Hauptmenü</button></div>
-      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.122</span></div>
+      <div class="lab2" style="text-align:center;opacity:.7">Version <span id="vtxt">2.123</span></div>
       <div class="mrow"><button id="tmusic">Musik: an</button><button id="tsfx">Effekte: an</button></div>
       <details class="how" id="menuhow"></details>
       <div class="fb" id="fb">
@@ -936,12 +936,18 @@ function ksOf(lane){return lane.ks=lane.ks||{pots:0,bolt:0};}
 function buyKS(g,l,k){const lane=LP(g,l),ks=ksOf(lane);if(!canBuild(g))return'phase';
  if(k==='pot'&&ks.pots>=KSK.pot.max)return'max';if(k==='bolt'&&ks.bolt>=1)return'max';
  const c=KSK[k].cost;if(lane.gold<c)return'gold';lane.gold-=c;if(k==='pot')ks.pots++;else ks.bolt=1;return true;}
+/* Bollwerk (nach dem Sicherheitssystem aus SC2 Squadron TD): dauerhafte Passive fuer den gemeinsamen Koenig */
+const BW={stun:{n:'Betäubung',cost:100},dodge:{n:'Ausweichen',cost:110},shock:{n:'Schockwelle',cost:130}};
+function bwOf(lane){return lane.bw=lane.bw||{};}
+function buyBW(g,l,k){const lane=LP(g,l),d=BW[k];if(!d)return'none';if(!canBuild(g))return'phase';const bw=bwOf(lane);if(bw[k])return'max';if(lane.gold<d.cost)return'gold';lane.gold-=d.cost;bw[k]=1;return true;}
+function bwDodge(lane){return !!(lane.bw&&lane.bw.dodge&&Math.random()<0.18);}
 function usePotL(g,lane){const ks=ksOf(lane);if(ks.pots<=0||lane.kingHp>=CFG.KING_HP)return false;ks.pots--;lane.kingHp=Math.min(CFG.KING_HP,lane.kingHp+CFG.KING_HP*0.4);lane.kheal=0.8;return true;}
 function useBoltL(g,lane){const ks=ksOf(lane);if(ks.bolt!==1||g.phase!=='fight')return false;
  let from={x:CFG.KING_X,y:CFG.KING_Y},pool=lane.enemies.filter(e=>e.hp>0),hits=[],dmg=70+10*g.wave;
  for(let i=0;i<8&&pool.length;i++){pool.sort((a,b)=>Math.hypot(a.x-from.x,a.y-from.y)-Math.hypot(b.x-from.x,b.y-from.y));const e=pool.shift();const bs=e.type==='boss'||e.type==='urboss'||e.type==='bossplit';dealDmg(e,dmg*(1-0.08*i)*(bs?0.6:1),false);e.lf='king';hits.push({x:e.x,y:e.y});from=e;}
  if(!hits.length)return false;ks.bolt=2;lane.bolts={t:0.6,p:hits};return true;}
 function aiKSBuy(g,l){const lane=LP(g,l);if(lane===g.lanes[0]||g.mp)return;const ks=ksOf(lane);
+ if(g.wave>=7){const bw=bwOf(lane),k=['stun','shock','dodge'].find(q=>!bw[q]);if(k&&lane.gold>=BW[k].cost+120){lane.gold-=BW[k].cost;bw[k]=1;}}
  if(g.wave>=4&&!ks.bolt&&lane.gold>=KSK.bolt.cost+50){lane.gold-=KSK.bolt.cost;ks.bolt=1;}
  if(g.wave>=5&&ks.pots<2&&lane.gold>=KSK.pot.cost+60){lane.gold-=KSK.pot.cost;ks.pots++;}}
 function aiKS(g,lane){const ks=ksOf(lane);
@@ -1012,7 +1018,7 @@ function startFight(g){g.lanes.forEach(l=>{l.scr=0;});g.lanes.forEach(l=>l.units
 }
 function nearestL(list,x,y,air){let b=null,bd=1e9;for(let i=0;i<list.length;i++){const o=list[i];if(o.hp<=0||(!air&&o.air))continue;const dx=o.x-x,dy=o.y-y,d=dx*dx+dy*dy;if(d<bd){bd=d;b=o;}}return{o:b,d:b?Math.sqrt(bd):1e9};}
 function nearest(list,x,y){let b=null,bd=1e9;for(const o of list){const d=Math.hypot(o.x-x,o.y-y);if(d<bd){bd=d;b=o;}}return{o:b,d:bd};}
-function leak(lane,e){lane.kingHp-=e.leak*(lane.kshield>0?0.2:1);lane.leaked+=e.leak;}
+function leak(lane,e){if(bwDodge(lane))return;lane.kingHp-=e.leak*(lane.kshield>0?0.2:1);lane.leaked+=e.leak;}
 function stackMult(n){return n<=0?0:2-Math.pow(0.5,n-1);}
 function applyEff(o,name,src,dur){o.eff=o.eff||{};const m=o.eff[name]||(o.eff[name]={});m[src]=dur;}
 function effCount(o,name){const m=o.eff&&o.eff[name];if(!m)return 0;let n=0;for(const k in m)if(m[k]>0)n++;return n;}
@@ -1146,6 +1152,8 @@ function step(g,dt){
   if(!lane.lw&&g.phase==='fight'&&lane.kingHp>0&&lane.kingHp<CFG.KING_HP*0.3){lane.lw=1;lane.kshield=5;lane.lwfx=0.7;const bd=90+15*g.wave;lane.enemies.forEach(e=>{if(e.hp>0&&Math.hypot(e.x-CFG.KING_X,e.y-CFG.KING_Y)<=120){dealDmg(e,bd,false);e.fx=0.15;applyEff(e,'slow',-1,2);}});}
   if(lane.kfx>0)lane.kfx-=dt;
   lane.kcd-=dt;
+  if(lane.bw&&lane.bw.shock&&g.phase==='fight'){lane.bwT=(lane.bwT||0)-dt;if(lane.bwT<=0){const nr=lane.enemies.filter(e=>e.hp>0&&Math.hypot(e.x-CFG.KING_X,e.y-CFG.KING_Y)<=CFG.KING_RANGE+30);if(nr.length){nr.forEach(e=>{if(!e.imm)applyEff(e,'slow','kw',2.2);});lane.bwT=7;lane.bwfx=0.6;}else lane.bwT=0;}}
+  if(lane.bwfx>0)lane.bwfx-=dt;
   if(lane.bolts&&lane.bolts.t>0)lane.bolts.t-=dt;if(lane.kheal>0)lane.kheal-=dt;
   if(g.phase==='fight'&&lane!==g.lanes[0]&&!g.mp)aiKS(g,lane);
   if(lane.kcd<=0){
@@ -1156,6 +1164,7 @@ function step(g,dt){
     for(const e of live){if(hit.length>=3)break;if(e!==kn.o&&Math.hypot(e.x-kn.o.x,e.y-kn.o.y)<=28){dealDmg(e,kd*0.6,false);hit.push(e);}}
     for(const e of hit){if(e.hp<=0&&!e.kc){e.kc=1;e.kk=true;}}
     lane.kcd=CFG.KING_RATE;lane.kfx=0.15;lane.ktx=kn.o.x;lane.kty=kn.o.y;
+    if(lane.bw&&lane.bw.stun){lane.kn=(lane.kn||0)+1;if(lane.kn%4===0&&!kn.o.imm){if(kn.o.type==='boss'||kn.o.type==='urboss'||kn.o.type==='bossplit')applyEff(kn.o,'slow','kb',1.5);else applyEff(kn.o,'root','kb',1.5);}}
    }
   }
   for(const e of lane.enemies){
@@ -1201,7 +1210,7 @@ function step(g,dt){
     if(e.cd<=0){
      let dm=e.leak*(1+0.3*effMult(e,'dmgaura'))*Math.max(0.4,1-0.25*effMult(e,'curse'));
      if(e.stun){e.hits=(e.hits||0)+1;if(e.hits%e.stun===0)dm*=2;}
-     lane.kingHp-=dm*(1-kingArmor(lane))*(lane.kshield>0?0.2:1);
+     if(!bwDodge(lane))lane.kingHp-=dm*(1-kingArmor(lane))*(lane.kshield>0?0.2:1);
      if(e.merc){const sd=g.lanes[1-g.lanes.indexOf(lane)];if(sd){const SP=sd.pl?sd.pl[e.snd||0]:sd,VP=lane.pl?lane.pl[e.own||0]:lane;SP.gold+=1;SP.gg=(SP.gg||0)+1;SP.loot=(SP.loot||0)+1;const lo=Math.min(1,VP.gold);VP.gold-=lo;VP.lost=(VP.lost||0)+lo;VP.gl=(VP.gl||0)+lo;}}
      e.cd=e.rate;e.fx=0.15;e.tx=CFG.KING_X;e.ty=CFG.KING_Y;}
    }else if(!e.imm&&effCount(e,'root')>0){}else{
@@ -2402,6 +2411,9 @@ function cmds(){
       on:()=>{const r=buyKS(g,MEI,'bolt');if(r===true)msg('Kettenblitz gekauft. Im Kampf mit dem Blitz-Knopf auslösen.');else msgFail(r,KSK.bolt.cost);}};
      A[4]={g:'✚',l:ks.pots>=KSK.pot.max?'MAX':KSK.pot.cost,cc:'g',need:1,poor:ks.pots<KSK.pot.max&&me.gold<KSK.pot.cost,tip:{t:'Heiltrank ('+ks.pots+'/'+KSK.pot.max+')',c:ks.pots>=KSK.pot.max?'Voll':KSK.pot.cost+' Gold',d:['Heilt den König um 40% seines Lebens.','Bis zu 2 Tränke. Benutzen mit dem Trank-Knopf, jederzeit.']},
       on:()=>{const r=buyKS(g,MEI,'pot');if(r===true)msg('Heiltrank gekauft ('+ksOf(me).pots+'/'+KSK.pot.max+').');else msgFail(r,KSK.pot.cost);}};}
+    {const bw=bwOf(me),IC={stun:'⛓️',dodge:'💨',shock:'🌊'},TT={stun:['Jeder 4. Königsschuss hält sein Ziel 1,5 Sekunden fest.','Bosse werden nur verlangsamt. Hetzer und andere Immune nicht.'],dodge:['18% aller Treffer auf den König gehen ins Leere.','Gilt für Angriffe und durchgebrochene Gegner.'],shock:['Alle 7 Sekunden im Kampf bremst eine Welle um den König alle Gegner in Reichweite 2 Sekunden lang.','Wirkt nur, wenn Gegner nahe sind. Hetzer sind immun.']};
+     Object.keys(BW).forEach((k,j)=>{const on=!!bw[k],d=BW[k];A[5+j]={g:IC[k],l:on?'aktiv':d.cost,cc:'g',need:1,act:on,poor:!on&&me.gold<d.cost,tip:{t:'Bollwerk: '+d.n,c:on?'Schon aktiv':d.cost+' Gold',d:TT[k].concat(['Dauerhaft für den König, auch im 2-gegen-2 für das ganze Team.'])},
+       on:()=>{const r=buyBW(g,MEI,k);if(r===true)msg('Bollwerk: '+d.n+' aktiv.');else if(r==='max')msg('Schon aktiv.',true);else msgFail(r,d.cost);}};});}
     A[11]=back;
   }else if(page==='unit'&&inspect){
     const u=inspect,max=u.lvl>=CFG.MAX_LVL,fork=u.lvl===2&&!u.br&&!u.fz,uc=upCost(u);
@@ -2476,7 +2488,7 @@ function infoHtml(){
   }
   if(page==='haupt'){const r=rates(me);return '<b>Hauptgebäude</b><br>Arbeiter <span class="k">'+me.workers.length+'/'+(CFG.W_MAX*2)+'</span> · Tempo-Stufe <span class="k">'+me.wspd+'/'+CFG.W_SPD_MAX+'</span><br>Gold: <span class="k">'+me.mines.gold+'</span> Arbeiter (+'+r[0].toFixed(2)+'/s)<br>Holz: <span class="k">'+me.mines.myth+'</span> Arbeiter (+'+r[1].toFixed(2)+'/s)<br><span class="gd">Jede Fahrt bringt Gold oder Holz ans Lager.</span>';}
   if(page==='kaserne')return '<b>Kaserne</b><br>Söldner kosten Holz, erhöhen dein Einkommen und laufen zur KI. Stirbt einer, bekommt die KI Gold.<br><span class="gd">Doppeltippen = Auto-Senden. Im Kampf geschickte Söldner kommen in der nächsten Welle.</span>'+(autoMerc?'<br>Auto: <span class="k">'+MERCS[autoMerc].name+'</span>':'');
-  if(page==='koenig'){const kd=kingDesc();return '<b>König</b><br>Leben <span class="k">'+Math.max(0,Math.round(me.kingHp))+'/'+CFG.KING_HP+'</span><br>Waffe: <span class="k">'+kd.w+'</span> (Stufe '+me.king.w+')<br>Rüstung: <span class="k">'+kd.a+'</span> (Stufe '+me.king.a+')<br>Regeneration: <span class="k">'+kd.r+'</span> (Stufe '+me.king.r+')';}
+  if(page==='koenig'){const kd=kingDesc();return '<b>König</b><br>Leben <span class="k">'+Math.max(0,Math.round(me.kingHp))+'/'+CFG.KING_HP+'</span><br>Waffe: <span class="k">'+kd.w+'</span> (Stufe '+me.king.w+')<br>Rüstung: <span class="k">'+kd.a+'</span> (Stufe '+me.king.a+')<br>Regeneration: <span class="k">'+kd.r+'</span> (Stufe '+me.king.r+')'+(me.bw&&Object.keys(me.bw).some(k=>me.bw[k])?'<br>Bollwerk: <span class="k">'+Object.keys(BW).filter(k=>me.bw[k]).map(k=>BW[k].n).join(', ')+'</span>':'');}
   const mode=sel==='up'?'Upgrade-Modus: Einheit antippen.':sel==='sell'?'Verkaufs-Modus: Einheit antippen.':(sel?'Platzieren: <span class="k">'+FACTIONS[pf].units[sel].name+'</span> (nochmal tippen = abwählen)':'Keine Einheit gewählt (Tippen baut nichts).');
   return '<b>Baumeister</b><br>'+(chaosCur()?FACTIONS[chaosCur()].name+' (Chaos)':FACTIONS[pf].name)+'<br><span class="gd">'+(chaosCur()?FACTIONS[chaosCur()].passive:FACTIONS[pf].passive)+'</span><br>'+mode+'<br>Arbeiter: <span class="k">'+me.mines.gold+'</span> Gold (+'+rates(me)[0].toFixed(2)+'/s) · <span class="k">'+me.mines.myth+'</span> Holz (+'+rates(me)[1].toFixed(2)+'/s)<br>Tippe Gebäude oder Einheiten an.';
 }
@@ -2603,7 +2615,7 @@ function logMatch(){
     const my=mpSwap?1:0,me=g.lanes[my],ai=g.lanes[1-my],k='squadtd-matches',L=JSON.parse(localStorage.getItem(k)||'[]');
     const P=me.pl?me.pl[mpSwap?0:MEI]:me,Q=ai.pl?ai.pl[0]:ai;
     let st=null;try{st=matchStats();}catch(_){}
-    const e={t:Date.now(),win:g.winner===my?1:g.winner===1-my?0:0.5,wave:g.wave,pl:(P&&P.mm)||'bal',fac:g.chaos?'mix':((P&&P.fac)||me.fac),ch:g.chaos||'',opp:(Q&&Q.fac)||ai.fac,diff:g.insane?'insane':g.diff,v:VERSION,value:Math.round(armyValue(me)),eco:Math.round(me.ecoSpent||0),m:mode,k:Math.round(me.kingHp)};
+    const e={t:Date.now(),win:g.winner===my?1:g.winner===1-my?0:0.5,wave:g.wave,pl:(P&&P.mm)||'bal',fac:g.chaos?'mix':((P&&P.fac)||me.fac),ch:g.chaos||'',bw:Object.keys(me.bw||{}).filter(k=>me.bw[k]).length,opp:(Q&&Q.fac)||ai.fac,diff:g.insane?'insane':g.diff,v:VERSION,value:Math.round(armyValue(me)),eco:Math.round(me.ecoSpent||0),m:mode,k:Math.round(me.kingHp)};
     if(g.mixKind)e.mx=g.mixKind;
     if(g._t0)e.d=Math.min(10800,Math.round((Date.now()-g._t0)/1000));
     if(st){e.dm=st.tot;if(st.best&&st.best.v>0&&st.best.f&&st.best.t)e.bu=[st.best.f,st.best.t];}
@@ -2611,7 +2623,7 @@ function logMatch(){
     localStorage.setItem(k,JSON.stringify(L.slice(-150)));}catch(_){}
 }
 
-const VERSION='2.122',VNAME='Chaos';
+const VERSION='2.123',VNAME='Bollwerk';
 
 /* ---------- Sammlung: kosmetische Level-Belohnungen ---------- */
 const K0={l:'#3d4660',b:'#262c40',a:'#56648a',a2:'#7487b3',bt:'#caa24a',bt2:'#f0d27a',s1:'#4a5678',s2:'#6b7aa3',s3:'#8fa0cc',v:'#1c2236',e:'#7fe8ff',c:'#e8c25a',c2:'#fff3b0',sp:'#d8e8ff',fx:null,fc:'#fff'};
@@ -2797,6 +2809,7 @@ function topHtml(){const sv=loadSave(),DN={easy:'Leicht',normal:'Normal',hard:'S
  return '<div class="hv"><h2>Bestenlisten</h2><div class="costabs">'+tabs+'</div>'+body+'</div>';}
 document.addEventListener('click',ev=>{const lv=ev.target.closest&&ev.target.closest('[data-lbv]');if(lv){LB.view=lv.dataset.lbv==='all'?'all':'ss';lbRender();return;}const t=ev.target.closest&&ev.target.closest('[data-tt]');if(!t||homeView!=='top')return;topTab=t.dataset.tt;showHome();});
 const NEWS=[
+ ['2.123 · Bollwerk',['Neu im König-Menü: das Bollwerk, nach dem Sicherheitssystem aus der StarCraft-2-Map Squadron TD. Drei dauerhafte Passive für deinen König, jeweils einmal pro Partie kaufbar.','Betäubung (100 Gold): Jeder 4. Schuss des Königs hält sein Ziel 1,5 Sekunden fest. Bosse werden nur verlangsamt. Ausweichen (110 Gold): 18% aller Treffer auf den König gehen ins Leere. Schockwelle (130 Gold): Alle 7 Sekunden bremst eine Welle um den König alle nahen Gegner 2 Sekunden lang, mit sichtbarem Ring.','Im 2-gegen-2 gehört das Bollwerk dem ganzen Team, jeder kann es bezahlen. Auch im Freunde-Modus. Die KI kauft sich ab Welle 7 ebenfalls Passive, wenn sie reichlich Gold hat. Neuer Erfolg: Bollwerk komplett.','Das Bollwerk ist eine Investition gegen Durchbrüche: Lohnt sich vor allem, wenn regelmäßig Gegner zum König kommen.']],
  ['2.122 · Chaos-Modus',['Neu im Startbildschirm: Chaos-Modus, nach dem gleichnamigen Modus aus der StarCraft-2-Map Squadron TD. Jede Runde zeigt dein Shop die Einheiten eines anderen, zufälligen Volkes. Das gewählte Volk gilt für Welle 1, danach wechselt es. Auch die KI bekommt jede Runde ein eigenes Volk.','Gebaute Einheiten behalten ihre Kräfte und die Volks-Passive, du baust dir also über die Partie eine bunte Armee. Zu Beginn jeder Runde erscheint eine Meldung mit dem neuen Volk.','„Gleiches Chaos“: Alle, du und die Gegner, bauen jede Runde aus demselben zufälligen Volk. Das ist die faire Variante für Duelle.','Gilt in 1 gegen 1, 2 gegen 2 und im Freunde-Modus (der Gastgeber stellt es in der Lobby ein). Zwei neue Erfolge: Chaos gebändigt und Chaos-Meister. Tagesherausforderung, Wochen-Challenge und Anleitung laufen ohne Chaos.']],
  ['2.121 · Saisons',['Neu: Saisons. Jeder Kalendermonat ist eine Saison mit eigenem Saison-Rang für 1 gegen 1 und 2 gegen 2. Die Punkte laufen wie beim Gesamt-Rang (Sieg plus, Niederlage minus, je nach Schwierigkeit), zählen aber nur in diesem Monat. Das Profil zeigt Saison-Rang, Fortschrittsbalken, deinen höchsten Rang und die Belohnung, die du jetzt schon sicher hast.','Am Monatsende gibt es Erz nach deinem höchsten Saison-Rang, je Modus ab 5 Partien: Bronze 10, Silber 30, Gold 60, Platin 110, Diamant 170, Meister 250, Legende 400. Beim nächsten Start siehst du einen Hinweis im Hauptmenü, das Erz liegt dann schon im Arsenal. In der nächsten Saison startest du mit der Hälfte deiner Punkte, ein Rang muss also immer wieder neu verdient werden.','Bestenliste „Alle Spieler“: neuer Reiter mit der aktuellen Saison, daneben weiter die Gesamt-Liste. Frühere Saisons bleiben im Profil mit Rang und Belohnung stehen. Zwei neue Erfolge: Saison-Gold und Saison-Meister. Der Gesamt-Rang bleibt unverändert und schaltet weiter die Siegerposen frei.','Vorbild: Die Ranglisten in Legion TD 2 laufen ebenfalls in Saisons, damit es immer etwas zu erreichen gibt.']],
  ['2.120 · Partner-Hilfe',['Im 2v2 kannst du deinem Partner jetzt direkt helfen: Im Hauptgebäude gibt es zwei neue Knöpfe, 50 Gold oder 20 Holz an ihn zu schenken. Das geht in der Bauphase und im Kampf, solo gegen zwei KIs genauso wie im Freunde-Team und im Team-gegen-Team-Spiel.','Dein Partner sieht sofort die Meldung „… schenkt dir 50 Gold!“. In Legion TD 2 gehört genau dieses Ausgleichen zwischen Teamkameraden dazu: Wer gerade zu viel hat, hilft dem, der zu wenig hat.','Im Freunde-Team neu: 📍 Ping. Tippe den Knopf im Hauptgebäude und danach eine Stelle im Feld. Dein Freund sieht dort ein paar Sekunden einen pulsierenden Ring. Damit lässt sich ohne Tippen ansagen, wo ein Tank fehlt oder wo es eng wird. Wer keine Nachrichten vom Freund sehen will, schaltet sie wie die Schnellnachrichten aus.','Das Schenken ändert nichts an der Balance: Was einer abgibt, bekommt der andere.']],
@@ -2930,9 +2943,9 @@ function loadScript(src){return new Promise((ok,no)=>{const s=document.createEle
 function mpSay(t,cls){const e=$('mpstat');if(e){e.textContent=t;e.className='mpstat '+(cls||'');}}
 function mpClose(){mpOff.forEach(f=>{try{f();}catch(_){}});mpOff=[];try{if(mpRoom)mpRoom.leave();}catch(_){}mpRoom=null;mpCode='';mpRole='';}
 
-const _gf=giftPartner,_eq=equipUnit,_sg=spendGold,_mu=moveUnit,_pl=place,_se=sell,_up=upgrade,_bm=buyMine,_bw=buyWSpeed,_ku=kingUp,_sm=sendMerc,_bk=buyKS,_pc=pickCard;
+const _gf=giftPartner,_eq=equipUnit,_sg=spendGold,_mu=moveUnit,_pl=place,_se=sell,_up=upgrade,_bm=buyMine,_bw=buyWSpeed,_ku=kingUp,_sm=sendMerc,_bk=buyKS,_bb=buyBW,_pc=pickCard;
 function gw(name,f){return (G,l,...a)=>{const r=f(G,l,...a);if(mpGame==='guest'&&r===true&&mpRoom)mpRoom.emit('cmd',{c:name,a}).catch(()=>{});return r;};}
-const _fu=fuse;moveUnit=gw('move',_mu);equipUnit=gw('equip',_eq);spendGold=gw('spend',_sg);fuse=gw('fuse',_fu);place=gw('place',_pl);sell=gw('sell',_se);upgrade=gw('upgrade',_up);buyMine=gw('buyMine',_bm);buyWSpeed=gw('buyWSpeed',_bw);kingUp=gw('kingUp',_ku);sendMerc=gw('sendMerc',_sm);buyKS=gw('buyKS',_bk);giftPartner=gw('gift',_gf);
+const _fu=fuse;moveUnit=gw('move',_mu);equipUnit=gw('equip',_eq);spendGold=gw('spend',_sg);fuse=gw('fuse',_fu);place=gw('place',_pl);sell=gw('sell',_se);upgrade=gw('upgrade',_up);buyMine=gw('buyMine',_bm);buyWSpeed=gw('buyWSpeed',_bw);kingUp=gw('kingUp',_ku);sendMerc=gw('sendMerc',_sm);buyKS=gw('buyKS',_bk);buyBW=gw('buyBW',_bb);giftPartner=gw('gift',_gf);
 pickCard=function(G,l,i){if(mpGame==='guest'){if(mpRoom)mpRoom.emit('cmd',{c:'pickCard',a:[i]}).catch(()=>{});G.cards=null;return;}return _pc(G,l,i);};
 function packEnts(a){const ks=[],seen={};a.forEach(o=>{for(const k in o){if(k==='eff'||k==='bfs'||seen[k])continue;seen[k]=1;ks.push(k);}});return{k:ks,r:a.map(o=>ks.map(k=>{const v=o[k];return v===undefined?null:typeof v==='number'?Math.round(v*10)/10:v;}))};}
 function unpackEnts(old,pk){const m=new Map();(old||[]).forEach(o=>m.set(o.id,o));const ii=pk.k.indexOf('id'),xi=pk.k.indexOf('x'),yi=pk.k.indexOf('y');
@@ -2988,6 +3001,7 @@ function mpHostCmd(m){
     case 'pickCard':pickCard(g,GLN,a[0]|0,GP);break;
     case 'gift':_gf(g,GS,String(a[0]));break;
     case 'buyKS':_bk(g,GS,String(a[0]));break;
+    case 'buyBW':_bb(g,GS,String(a[0]));break;
     case 'usePot':usePotL(g,g.lanes[GLN]);break;
     case 'useBolt':useBoltL(g,g.lanes[GLN]);break;
     case 'ready':mpReady[1]=true;if(g.phase==='build'){if(mpReady[0])goFight(true);else msg('Dein Gegner ist bereit.');}break;
@@ -3287,6 +3301,7 @@ const ACH=[
  {id:'ss2',n:'Saison-Meister',d:'Beende eine Saison mit mindestens Meister als höchstem Rang.',ic:'🏆',r:150,ok:A=>(A.sv.sh||[]).some(h=>Math.max(h.p1|0,h.p4|0)>=1000)},
  {id:'ch1',n:'Chaos gebändigt',d:'Gewinne eine Partie im Chaos-Modus.',ic:'🌀',r:40,ok:A=>!!(A.c&&A.c.win&&A.c.ch)||A.L.some(x=>x.win===1&&x.ch&&x.m!=='tut')},
  {id:'ch5',n:'Chaos-Meister',d:'Gewinne 5 Partien im Chaos-Modus.',ic:'🌪️',r:90,pr:A=>[A.L.filter(x=>x.win===1&&x.ch&&x.m!=='tut').length,5]},
+ {id:'bw3',n:'Bollwerk komplett',d:'Schalte in einer Partie alle drei Bollwerk-Passive des Königs frei.',ic:'🏰',r:50,ok:A=>!!(A.c&&A.c.bw>=3)||A.L.some(x=>x.bw>=3)},
  {id:'pn5',n:'Stratege',d:'Gewinne mit 5 verschiedenen Strategien.',ic:'♟️',r:80,pr:A=>[A.nPL,5]},
  {id:'lv10',n:'Aufsteiger',d:'Erreiche Level 10.',ic:'📈',r:50,pr:A=>[A.lv,10]},
  {id:'lv25',n:'Meister',d:'Erreiche Level 25.',ic:'🏅',r:150,pr:A=>[A.lv,25]},
@@ -3297,7 +3312,7 @@ const ACH=[
 function achCtx(){
   const my=mpSwap?1:0,me=g.lanes[my],mode=matchMode();if(mode==='tut')return null;let st=null;try{st=matchStats();}catch(e){}
   const P=me.pl?me.pl[mpSwap?0:MEI]:me;
-  return{mode,win:g.winner===my,st,kf:me.kingHp/CFG.KING_HP,mines:me.mines||{gold:0,myth:0},sent:Object.values(me.sent||{}).reduce((a,b)=>a+(b|0),0),diff:g.insane?'insane':(g.diff||'normal'),hr:new Date().getHours(),wave:g.wave,dur:g._t0?(Date.now()-g._t0)/1000:0,fac:g.chaos?'mix':((P&&P.fac)||me.fac),ch:g.chaos||'',mx:g.mixKind||null,pl:(P&&P.mm)||'bal'};
+  return{mode,win:g.winner===my,st,kf:me.kingHp/CFG.KING_HP,mines:me.mines||{gold:0,myth:0},sent:Object.values(me.sent||{}).reduce((a,b)=>a+(b|0),0),diff:g.insane?'insane':(g.diff||'normal'),hr:new Date().getHours(),wave:g.wave,dur:g._t0?(Date.now()-g._t0)/1000:0,fac:g.chaos?'mix':((P&&P.fac)||me.fac),ch:g.chaos||'',bw:Object.keys(me.bw||{}).filter(k=>me.bw[k]).length,mx:g.mixKind||null,pl:(P&&P.mm)||'bal'};
 }
 function achEnv(c){
   const sv=loadSave(),L=loadMatches();let run=0,br=0;L.forEach(x=>{if(x.win===1){run++;br=Math.max(br,run);}else run=0;});
@@ -3590,6 +3605,7 @@ function draw(){
     const kx=CFG.KING_X,ky=CFG.KING_Y-6;
     if(g.phase==='build'){ctx.strokeStyle=team;ctx.globalAlpha=.18;ctx.lineWidth=1;ctx.setLineDash([3,4]);ctx.beginPath();ctx.arc(kx,ky,CFG.KING_RANGE,Math.PI,0);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;}
     if(lane.bolts&&lane.bolts.t>0){ctx.strokeStyle='#fff6a0';ctx.lineWidth=2.4;ctx.shadowColor='#ffe04a';ctx.shadowBlur=8;let px=kx,py=ky-6;lane.bolts.p.forEach(h=>{ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo((px+h.x)/2+(Math.random()-.5)*14,(py+h.y)/2+(Math.random()-.5)*14);ctx.lineTo(h.x,h.y);ctx.stroke();px=h.x;py=h.y;});ctx.shadowBlur=0;}
+    if(lane.bwfx>0){ctx.strokeStyle='#7fd0ff';ctx.globalAlpha=Math.min(1,lane.bwfx*1.6);ctx.lineWidth=3;ctx.beginPath();ctx.arc(kx,ky,10+(0.6-lane.bwfx)*(CFG.KING_RANGE+30)/0.6,0,7);ctx.stroke();ctx.globalAlpha=1;}
     if(lane.kheal>0){ctx.strokeStyle='#7bff9a';ctx.globalAlpha=Math.min(1,lane.kheal);ctx.lineWidth=2;ctx.beginPath();ctx.arc(kx,ky,16+(0.8-lane.kheal)*30,0,7);ctx.stroke();ctx.globalAlpha=1;}
     if(lane.kfx>0&&lane.ktx!==undefined){ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(kx,ky-6);ctx.lineTo(lane.ktx,lane.kty);ctx.stroke();}
     KPAL=(l===MEI)?kPal():null;bldKing(kx,ky,team,lane);KPAL=null;
